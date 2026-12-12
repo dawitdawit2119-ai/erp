@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mizan — Cooperative Credit-Readiness Platform | Partnership Proposal</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --accent: #0b6e4f;
+    --accent-light: #e8f3ef;
+    --muted: #5a6675;
+    --line: #d8dee6;
+    --warn: #8a6d00;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    line-height: 1.65;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    background: #fff;
+  }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 24px; margin-bottom: 32px; }
+  .doc-type { font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: bold; }
+  h1 { font-size: 30px; margin: 8px 0 4px; }
+  .subtitle { font-size: 17px; color: var(--muted); font-style: italic; }
+  .meta { font-family: Arial, sans-serif; font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+  .meta span { margin-right: 24px; }
+  h2 { font-size: 21px; color: var(--accent); margin: 36px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p { margin-bottom: 12px; }
+  ul, ol { margin: 0 0 14px 26px; }
+  li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 14.5px; }
+  th { background: var(--accent-light); text-align: left; padding: 9px 12px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid var(--line); }
+  td { padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; }
+  .callout {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 15.5px;
+  }
+  .stat-row { display: flex; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+  .stat {
+    flex: 1; min-width: 160px;
+    border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    padding: 14px 16px; text-align: center;
+  }
+  .stat .num { font-size: 24px; font-weight: bold; color: var(--accent); font-family: Arial, sans-serif; }
+  .stat .lbl { font-size: 12.5px; color: var(--muted); font-family: Arial, sans-serif; margin-top: 4px; }
+  .fill { background: #fff8e1; padding: 0 4px; color: var(--warn); font-family: Arial, sans-serif; font-size: 0.92em; }
+  .footnote { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 40px; padding-top: 14px; }
+  .sig-block { display: flex; gap: 48px; margin-top: 48px; }
+  .sig { flex: 1; }
+  .sig .line { border-bottom: 1px solid var(--ink); height: 40px; margin-bottom: 6px; }
+  .sig .who { font-size: 13px; font-family: Arial, sans-serif; color: var(--muted); }
+  @media print {
+    body { padding: 0; max-width: 100%; }
+    h2 { page-break-after: avoid; }
+    table, .callout, .stat-row { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="doc-type">Partnership Proposal — Confidential</div>
+  <h1>Mizan (ሚዛን)</h1>
+  <div class="subtitle">A Credit-Readiness Platform for Ethiopia's Cooperative Unions — a lending-data partnership between <span class="fill">[Bank Name — e.g., Cooperative Bank of Oromia]</span> and <span class="fill">[Your Company Name]</span></div>
+  <div class="meta">
+    <span><strong>Prepared for:</strong> <span class="fill">[Name, Title — e.g., Director, Agricultural &amp; Cooperative Banking]</span></span>
+    <span><strong>Prepared by:</strong> Dawit Workye, Founder</span>
+    <span><strong>Date:</strong> <span class="fill">[Date]</span></span>
+    <span><strong>Version:</strong> 1.0</span>
+  </div>
+</header>
+
+<h2>1. Executive Summary</h2>
+<p>Ethiopian banks face a structural problem: national policy directs them to expand agricultural lending, yet the primary vehicles of that expansion — cooperative unions and their member cooperatives — arrive at the loan desk with paper ledgers that no credit committee can underwrite. The result is documented by the National Bank of Ethiopia: <strong>only about 2% of the country's estimated ETB 2.58 trillion annual demand for agricultural finance is currently met</strong>, against a Ten-Year Development Plan target of <strong>ETB 881 billion in annual credit flow to agriculture by 2030</strong>.</p>
+<p><strong>Mizan</strong> closes the information gap that keeps that money from moving. It is an offline-first, Amharic-first record-keeping system through which a cooperative union runs its everyday operations — member registration, harvest collection, farmer payments, warehouse stock — and which converts those operations, automatically, into a standardized <strong>Union Credit File</strong>: verified membership rolls, seasonal collection volumes, cash-flow records, and payment histories in a format designed for a loan officer.</p>
+<div class="callout">
+  <strong>What we are proposing:</strong> a no-cost, one-season pilot partnership. The bank helps us define the Union Credit File to its underwriting standards and nominates one pilot union from its existing client pipeline; we deploy and operate Mizan at that union for a full collection season at our expense. The outcome is a template both parties can scale: every union running Mizan becomes an underwritable client for the bank.
+</div>
+<p>We are not asking the bank to buy software today. We are asking for its underwriting expertise, one nominated union, and a memorandum of understanding — so that what we build is, from its first line of code, something your credit committee can act on.</p>
+
+<h2>2. The Problem: Bankable Demand, Unbankable Records</h2>
+<div class="stat-row">
+  <div class="stat"><div class="num">~2%</div><div class="lbl">of ETB 2.58T annual agri-finance demand currently met (NBE)</div></div>
+  <div class="stat"><div class="num">ETB 881B</div><div class="lbl">Ten-Year Plan target for annual agri-credit by 2030</div></div>
+  <div class="stat"><div class="num">32% / 64% / 79%</div><div class="lbl">agriculture's share of GDP / employment / exports (NBE)</div></div>
+</div>
+<p>Agriculture received roughly 8% of bank loan disbursements in 2023–24 (24% including CBE's fertilizer financing) against its 32% contribution to GDP. The gap is not appetite — it is <em>information</em>. A typical cooperative union aggregates produce from thousands of smallholders through member cooperatives, handles tens of millions of birr in seasonal payments, and records nearly all of it in paper ledgers that are inconsistent, unauditable, and impossible to verify at underwriting speed. From a credit-risk standpoint, a productive union and a failing one look identical on paper — so both are declined, or both are lent to on collateral terms most unions cannot meet.</p>
+<p>Existing digital-agriculture initiatives — mobile payments, input e-vouchers, market-linkage platforms — digitize <em>transactions at the edges</em> of the cooperative system. None of them produce the thing a lender actually needs: a continuous, verifiable operational record of the union itself.</p>
+
+<h2>3. The Solution: Mizan</h2>
+<p>Mizan is deliberately narrow. It digitizes the three operations every union already performs daily, and generates one document from them.</p>
+<table>
+  <tr><th style="width:30%">Module</th><th>What it does</th><th style="width:32%">What the bank gets from it</th></tr>
+  <tr>
+    <td><strong>1. Member Registry</strong></td>
+    <td>Registers member cooperatives and farmers — names (Amharic and Latin script), Fayda digital ID where available, kebele/woreda location, farm size, crops.</td>
+    <td>Verified membership base; concentration and diversification view.</td>
+  </tr>
+  <tr>
+    <td><strong>2. Collection &amp; Payments</strong></td>
+    <td>Records every produce delivery at the collection point (weight, grade, price) with a farmer receipt, and every payment to farmers (telebirr, CBE Birr, bank transfer, cash).</td>
+    <td>Seasonal throughput, cash-flow rhythm, payment discipline — the union's real income statement, built transaction by transaction.</td>
+  </tr>
+  <tr>
+    <td><strong>3. Union Credit File</strong></td>
+    <td>One-click generation of a standardized, timestamped credit report over any period, in the structure defined with the bank during this partnership.</td>
+    <td>An underwritable file: activity volumes, payment history, inventory position, season-over-season trend — replacing weeks of manual verification.</td>
+  </tr>
+</table>
+<h3>Designed for Ethiopian field reality</h3>
+<ul>
+  <li><strong>Offline-first:</strong> collection points rarely have reliable connectivity. Mizan records locally and synchronizes when a connection is available.</li>
+  <li><strong>Amharic-first interface,</strong> with the Ethiopian calendar and Ethiopian time conventions throughout — built on our tested Ethiopian localization library, not translated as an afterthought.</li>
+  <li><strong>Ethiopian data structures:</strong> region/zone/woreda/kebele addressing, Ethiopian naming conventions, ETB-denominated flows, national ID (Fayda) fields.</li>
+  <li><strong>Audit integrity:</strong> every record is user-attributed and timestamped; reports are tamper-evident. The system is designed so that the data a loan officer sees is the data the clerk entered.</li>
+</ul>
+
+<h3>What the Union Credit File contains — mapped to standard underwriting requirements</h3>
+<p>The Credit File is designed around the documents Ethiopian lenders already ask cooperatives for — and around the points where cooperative applications most often fail:</p>
+<table>
+  <tr><th style="width:38%">Standard underwriting requirement</th><th>How Mizan satisfies or accelerates it</th></tr>
+  <tr><td>Audited financial statements (typically 2–3 fiscal years) — <em>the most common failure point for cooperatives</em></td><td>Continuous, timestamped transaction ledgers (collections, payments, inventory, receivables) exported in audit-ready form — shortening the external audit and eliminating multi-year record reconstruction.</td></tr>
+  <tr><td>Governance documentation: registration certificate, stamped bylaws, general-assembly minutes, borrowing resolution, authorized signatories</td><td>A governance document vault holding each artifact, timestamped, attached to the Credit File.</td></tr>
+  <tr><td>Verified membership and own-contribution/equity evidence</td><td>Digital member registry with share capital and patronage records per member and per primary cooperative.</td></tr>
+  <tr><td>Repayment capacity / cash-flow analysis</td><td>Season-by-season produce volumes, payment discipline, and margin history — actuals, not projections.</td></tr>
+  <tr><td>Collateral (movable): crops, inventory, receivables registrable under Proclamation 1147/2019; warehouse receipt financing</td><td>Inventory recorded by commodity, grade, quantity, and warehouse — in a classification suitable for movable-collateral registration and warehouse-receipt lending.</td></tr>
+  <tr><td>Credit reference standing; offtake evidence</td><td>Input-credit and repayment history captured per union; forward/offtake contracts registered and linked to expected cash flows.</td></tr>
+</table>
+
+<h2>4. Why This Partnership Works for the Bank</h2>
+<ol>
+  <li><strong>A pipeline of underwritable clients in a mandated growth segment.</strong> NBE directives require banks to allocate at least 5% of annual lending to agriculture against movable collateral, directed to cooperatives, unions, and SMEs. Each union operating on Mizan becomes a client the bank can assess in days rather than months — directly serving that mandate and the national agri-finance agenda.</li>
+  <li><strong>The model is already proven in Ethiopia.</strong> Transaction-record-based lending to cooperatives is established practice: credit is today being extended to primary cooperatives on the strength of digitally captured produce-delivery and payment histories. Mizan extends the same logic to the union level — deeper (full books, governance records, inventory) and lender-neutral.</li>
+  <li><strong>Risk reduction on existing cooperative exposure.</strong> For unions the bank already serves, continuous operational data replaces annual snapshots — earlier warning, better monitoring, stronger portfolio quality.</li>
+  <li><strong>The credit file is built to your standard, not ours.</strong> The bank's credit team defines what the Union Credit File must contain. The bank shapes the instrument it will later rely on — at no cost.</li>
+  <li><strong>First-mover position.</strong> The bank that defines this template first will hold the deepest data relationship with the cooperative sector as the ETB 881B/2030 policy push accelerates.</li>
+  <li><strong>No procurement, no cost, no integration burden in the pilot.</strong> The pilot requires no payment, no core-banking integration, and no exclusivity — only expertise and a nominated union.</li>
+</ol>
+
+<h2>5. The Pilot: One Union, One Season</h2>
+<table>
+  <tr><th style="width:22%">Phase</th><th style="width:20%">Timeline</th><th>Activities</th></tr>
+  <tr>
+    <td><strong>1. Specification</strong></td>
+    <td>Weeks 1–4</td>
+    <td>Working sessions with the bank's credit/agri team to define the Union Credit File contents and underwriting thresholds. Bank nominates one pilot union; we conduct the field assessment.</td>
+  </tr>
+  <tr>
+    <td><strong>2. Deployment</strong></td>
+    <td>Weeks 5–12</td>
+    <td>System configured for the union; clerks and collection-point staff trained (in Amharic/Afaan Oromo); member registration completed; devices provisioned by us.</td>
+  </tr>
+  <tr>
+    <td><strong>3. Live season</strong></td>
+    <td>One full collection season</td>
+    <td>All collections and farmer payments recorded through Mizan, with our field support. Monthly data summaries shared with the bank and the union.</td>
+  </tr>
+  <tr>
+    <td><strong>4. Credit File &amp; review</strong></td>
+    <td>Season close + 4 weeks</td>
+    <td>First full Union Credit File generated and presented to the bank's credit team for a live underwriting review. Joint evaluation against the success criteria below; decision on scale-up terms.</td>
+  </tr>
+</table>
+<h3>Success criteria (proposed, to be finalized jointly)</h3>
+<ul>
+  <li>≥ 90% of the pilot union's collections during the season recorded through the system;</li>
+  <li>A Union Credit File the bank's credit team confirms is materially sufficient for an underwriting decision;</li>
+  <li>Measured reduction in the bank's assessment effort versus its current process for a comparable union;</li>
+  <li>Union management willing to continue and to serve as a reference site.</li>
+</ul>
+<h3>What each party contributes</h3>
+<table>
+  <tr><th style="width:50%">The bank</th><th>We</th></tr>
+  <tr>
+    <td><ul style="margin-bottom:0">
+      <li>Credit-team input to define the Union Credit File (est. 3–4 working sessions)</li>
+      <li>Nomination of, and introduction to, one pilot union</li>
+      <li>A named liaison for the pilot period</li>
+      <li>Participation in the end-of-season underwriting review</li>
+    </ul></td>
+    <td><ul style="margin-bottom:0">
+      <li>All software development, configuration, and hosting</li>
+      <li>Field deployment, training, and season-long support at the union</li>
+      <li>Devices for collection points during the pilot</li>
+      <li>Monthly reporting to both the bank and the union</li>
+      <li>All pilot costs — no fee to the bank or the union</li>
+    </ul></td>
+  </tr>
+</table>
+
+<h2>6. After the Pilot: Commercial Model</h2>
+<p>If the pilot meets its criteria, we propose to agree scale-up terms in which the bank — not the cooperative — is the paying client, under one or a blend of:</p>
+<ul>
+  <li><strong>Per-union onboarding:</strong> a fixed fee for each union the bank nominates and we bring to credit-readiness;</li>
+  <li><strong>Platform subscription:</strong> an annual fee for the bank's dashboard access to its Mizan-monitored portfolio;</li>
+  <li><strong>Co-funded deployment:</strong> the bank subsidizes union subscriptions as a client-acquisition and risk-management cost.</li>
+</ul>
+<p>Indicative pricing will be tabled after the pilot, informed by the measured underwriting savings. We commit that pilot participation creates no obligation, and that the pilot union's data belongs to the union, shared with the bank under the consent terms agreed in the MOU.</p>
+
+<h2>7. About Us, Stated Plainly</h2>
+<p>We believe partnerships survive on candor, so: <strong>Mizan is at prototype stage.</strong> The data model, the offline-synchronization design, and a production-grade Ethiopian localization engine (calendar, time, Amharic interface, administrative geography) are built and tested; the full pilot system will be completed during Phase 1–2 of the timeline above — shaped by the bank's specification rather than ahead of it. We consider this sequencing a feature of the proposal, not a gap: the alternative is software built to guesses.</p>
+<table>
+  <tr><th style="width:30%">Item</th><th>Detail</th></tr>
+  <tr><td>Founder</td><td>Dawit Workye — software engineer (full-stack: TypeScript/Node, PostgreSQL, React/Next.js), Addis Ababa. <span class="fill">[Add 1–2 lines: notable work, education]</span></td></tr>
+  <tr><td>Team</td><td><span class="fill">[Names/roles of your 2–4 person team; note the agricultural domain advisor if you have one]</span></td></tr>
+  <tr><td>Legal status</td><td><span class="fill">[Registered company name, registration no., TIN — register before submitting if not yet done]</span></td></tr>
+  <tr><td>Technology</td><td>PostgreSQL, TypeScript/Node.js API, web dashboard, offline-capable Android field application; hosted in accordance with applicable Ethiopian data requirements.</td></tr>
+  <tr><td>Data protection</td><td>Farmer and cooperative data handled with member consent, in line with Ethiopia's personal data protection framework; the union owns its data.</td></tr>
+  <tr><td>Contact</td><td><span class="fill">[Professional email — use a company domain, not a personal address]</span> · <span class="fill">[Phone]</span></td></tr>
+</table>
+
+<h2>8. Requested Next Step</h2>
+<p>A 45-minute meeting with the bank's agricultural / cooperative banking team to walk through this proposal and a working demonstration of the field application. If the direction holds, we would aim to sign a pilot MOU within <span class="fill">[e.g., six weeks]</span>, in time to deploy before the <span class="fill">[e.g., 2019 E.C. main harvest]</span> collection season.</p>
+
+<div class="sig-block">
+  <div class="sig"><div class="line"></div><div class="who">Dawit Workye — Founder, <span class="fill">[Company]</span></div></div>
+  <div class="sig"><div class="line"></div><div class="who"><span class="fill">[Name, Title]</span> — <span class="fill">[Bank Name]</span></div></div>
+</div>
+
+<div class="footnote">
+  <strong>Sources for figures cited:</strong> National Bank of Ethiopia, <em>National Agricultural Finance Inclusion Roadmap / NAFIR</em> (2025) — agri-finance demand met (~2% of ETB 2,582 billion; ETB 52 billion excl. CBE fertilizer financing), Ten-Year Development Plan target of ETB 881 billion annual agri-credit by 2030, agriculture's 32% GDP / 64% employment / 79% export shares, and 8% (24% incl. fertilizer financing) share of 2023–24 bank loan disbursements. This document is confidential and intended solely for the named recipient.
+</div>
+
+</body>
+</html>

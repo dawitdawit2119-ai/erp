@@ -1,0 +1,43 @@
+import type { TranslationMap } from '../types.js';
+
+export const am: TranslationMap = {
+  'app.name': 'አግሪኮፕ',
+  'common.save': 'አስቀምጥ',
+  'common.cancel': 'ሰርዝ',
+  'common.delete': 'ሰርዝ',
+  'common.edit': 'አርም',
+  'common.search': 'ፈልግ',
+  'common.loading': 'በመጫን ላይ...',
+  'common.error': 'ስህተት',
+  'common.success': 'ተሳክቷል',
+  'common.confirm': 'አረጋግጥ',
+  'common.back': 'ተመለስ',
+  'common.next': 'ቀጣይ',
+  'common.yes': 'አዎ',
+  'common.no': 'አይ',
+
+  'member.title': 'አባላት',
+  'member.add': 'አባል ጨምር',
+  'member.name': 'ሙሉ ስም',
+  'member.phone': 'ስልክ ቁጥር',
+  'member.kebele': 'ቀበሌ',
+  'member.woreda': 'ወረዳ',
+  'member.zone': 'ዞን',
+  'member.region': 'ክልል',
+  'member.farmSize': 'የእርሻ መጠን (ሄክታር)',
+  'member.registrationDate': 'የምዝገባ ቀን',
+  'member.status': 'ሁኔታ',
+  'member.active': 'ንቁ',
+  'member.inactive': 'ንቁ ያልሆነ',
+
+  'produce.title': 'ምርት ስብሰባ',
+  'produce.weight': 'ክብደት (ኪ.ግ)',
+  'produce.grade': 'ደረጃ',
+  'produce.date': 'ቀን',
+
+  'payment.title': 'ክፍያ',
+  'payment.amount': 'መጠን (ብር)',
+  'payment.status.pending': 'በመጠበቅ ላይ',
+  'payment.status.completed': 'ተጠናቅቋል',
+  'payment.status.failed': 'አልተሳካም',
+};

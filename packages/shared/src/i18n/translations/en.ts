@@ -1,0 +1,43 @@
+import type { TranslationMap } from '../types.js';
+
+export const en: TranslationMap = {
+  'app.name': 'AgriCoop',
+  'common.save': 'Save',
+  'common.cancel': 'Cancel',
+  'common.delete': 'Delete',
+  'common.edit': 'Edit',
+  'common.search': 'Search',
+  'common.loading': 'Loading...',
+  'common.error': 'Error',
+  'common.success': 'Success',
+  'common.confirm': 'Confirm',
+  'common.back': 'Back',
+  'common.next': 'Next',
+  'common.yes': 'Yes',
+  'common.no': 'No',
+
+  'member.title': 'Members',
+  'member.add': 'Add Member',
+  'member.name': 'Full Name',
+  'member.phone': 'Phone Number',
+  'member.kebele': 'Kebele',
+  'member.woreda': 'Woreda',
+  'member.zone': 'Zone',
+  'member.region': 'Region',
+  'member.farmSize': 'Farm Size (hectares)',
+  'member.registrationDate': 'Registration Date',
+  'member.status': 'Status',
+  'member.active': 'Active',
+  'member.inactive': 'Inactive',
+
+  'produce.title': 'Produce Collection',
+  'produce.weight': 'Weight (kg)',
+  'produce.grade': 'Grade',
+  'produce.date': 'Date',
+
+  'payment.title': 'Payments',
+  'payment.amount': 'Amount (ETB)',
+  'payment.status.pending': 'Pending',
+  'payment.status.completed': 'Completed',
+  'payment.status.failed': 'Failed',
+};

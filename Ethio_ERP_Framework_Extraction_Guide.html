@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethio ERP Framework — Extraction & Expansion Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+    background: #fff;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 15mm;
+  }
+  @media print {
+    body { padding: 0; max-width: none; }
+    .page-break { page-break-before: always; }
+    .no-break { page-break-inside: avoid; }
+  }
+
+  /* Cover */
+  .cover {
+    text-align: center;
+    padding: 60px 20px 40px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #0d4f2b 0%, #1a7a42 50%, #2d9654 100%);
+    color: white;
+    border-radius: 12px;
+  }
+  .cover h1 { font-size: 32pt; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5px; }
+  .cover .subtitle { font-size: 16pt; font-weight: 300; margin-bottom: 30px; opacity: 0.9; }
+  .cover .meta { font-size: 10pt; opacity: 0.75; line-height: 1.8; }
+  .cover .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 20px;
+    padding: 6px 18px; margin: 4px; font-size: 9pt;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 18pt; color: #0d4f2b; border-bottom: 3px solid #2d9654;
+    padding-bottom: 6px; margin: 35px 0 15px; font-weight: 700;
+  }
+  h3 { font-size: 13pt; color: #1a7a42; margin: 22px 0 10px; font-weight: 700; }
+  h4 { font-size: 11pt; color: #0d4f2b; margin: 16px 0 8px; font-weight: 700; }
+
+  /* Text */
+  p { margin: 8px 0; }
+  strong { color: #0d4f2b; }
+  blockquote {
+    border-left: 4px solid #2d9654; background: #f0f8f0; padding: 12px 16px;
+    margin: 12px 0; border-radius: 0 6px 6px 0; font-style: italic;
+  }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9.5pt;
+  }
+  th {
+    background: #0d4f2b; color: white; padding: 8px 10px; text-align: left;
+    font-weight: 600; font-size: 9pt;
+  }
+  td { padding: 7px 10px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) { background: #f8faf8; }
+  tr:hover { background: #eef5ee; }
+
+  /* Code */
+  pre {
+    background: #1e1e2e; color: #cdd6f4; padding: 14px 16px; border-radius: 8px;
+    overflow-x: auto; font-size: 8.5pt; line-height: 1.5; margin: 12px 0;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    white-space: pre-wrap; word-wrap: break-word;
+  }
+  code {
+    background: #e8f0e8; color: #0d4f2b; padding: 2px 5px; border-radius: 3px;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 9.5pt;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  .keyword { color: #cba6f7; }
+  .string { color: #a6e3a1; }
+  .comment { color: #6c7086; font-style: italic; }
+  .type { color: #89b4fa; }
+
+  /* Lists */
+  ul, ol { margin: 8px 0 8px 24px; }
+  li { margin: 4px 0; }
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li { padding: 3px 0; }
+  .checklist li::before { content: "☐ "; color: #2d9654; font-weight: bold; }
+
+  /* Info boxes */
+  .box {
+    border-radius: 8px; padding: 14px 16px; margin: 14px 0;
+  }
+  .box-green { background: #e8f5e9; border-left: 4px solid #2d9654; }
+  .box-blue { background: #e3f2fd; border-left: 4px solid #1565c0; }
+  .box-orange { background: #fff3e0; border-left: 4px solid #e65100; }
+  .box-red { background: #ffebee; border-left: 4px solid #c62828; }
+  .box-purple { background: #f3e5f5; border-left: 4px solid #7b1fa2; }
+  .box-title { font-weight: 700; margin-bottom: 6px; font-size: 10pt; }
+
+  /* Diagram boxes */
+  .diagram {
+    background: #fafafa; border: 2px solid #e0e0e0; border-radius: 8px;
+    padding: 16px; margin: 14px 0; font-family: 'Cascadia Code', monospace;
+    font-size: 8.5pt; line-height: 1.4; white-space: pre; overflow-x: auto;
+  }
+
+  /* Section numbering tag */
+  .section-tag {
+    display: inline-block; background: #0d4f2b; color: white;
+    padding: 2px 10px; border-radius: 12px; font-size: 8pt;
+    font-weight: 600; margin-right: 8px; vertical-align: middle;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center; margin-top: 40px; padding-top: 20px;
+    border-top: 2px solid #e0e0e0; color: #888; font-size: 9pt;
+  }
+
+  /* TOC */
+  .toc { background: #f5f9f5; border-radius: 8px; padding: 20px 24px; margin: 20px 0; }
+  .toc h3 { margin-top: 0; }
+  .toc ol { margin-left: 20px; }
+  .toc li { margin: 5px 0; }
+  .toc a { color: #0d4f2b; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* Market map */
+  .market-card {
+    display: inline-block; vertical-align: top; width: 23%;
+    border: 1px solid #ddd; border-radius: 8px; padding: 12px;
+    margin: 4px; background: #fafafa; min-height: 160px;
+  }
+  .market-card h4 { font-size: 10pt; margin: 0 0 8px; color: #0d4f2b; }
+  .market-card ul { margin-left: 14px; font-size: 8.5pt; }
+
+  @media print {
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .box-green, .box-blue, .box-orange, .box-red, .box-purple {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== COVER PAGE ======================== -->
+<div class="cover">
+  <h1>Ethio ERP Framework</h1>
+  <div class="subtitle">Extraction & Market Expansion Guide</div>
+  <p style="font-size: 12pt; margin-bottom: 20px;">
+    How to extract a reusable ERP framework from AgriCoop ERP<br>
+    and scale it across Ethiopia, East Africa, and beyond
+  </p>
+  <div>
+    <span class="badge">Framework Extraction</span>
+    <span class="badge">NGO & Government</span>
+    <span class="badge">East Africa Expansion</span>
+    <span class="badge">Module Marketplace</span>
+  </div>
+  <div class="meta" style="margin-top: 24px;">
+    Version 1.0 &nbsp;|&nbsp; May 2026<br>
+    AgriCoop ERP — Strategic Technical Document<br>
+    Confidential — Internal Use Only
+  </div>
+</div>
+
+<!-- ======================== TOC ======================== -->
+<div class="toc">
+  <h3>Table of Contents</h3>
+  <ol>
+    <li><a href="#s1">Prerequisites — When You're Ready</a></li>
+    <li><a href="#s2">Architecture Overview — What Gets Extracted</a></li>
+    <li><a href="#s3">Phase 1: Identify Framework Boundaries</a></li>
+    <li><a href="#s4">Phase 2: Decouple Domain Logic from Infrastructure</a></li>
+    <li><a href="#s5">Phase 3: Extract Core Libraries</a></li>
+    <li><a href="#s6">Phase 4: Build the Module System</a></li>
+    <li><a href="#s7">Phase 5: Create the CLI & Scaffolding Tools</a></li>
+    <li><a href="#s8">Phase 6: Documentation & Developer Experience</a></li>
+    <li><a href="#s9">Phase 7: Package & Distribute</a></li>
+    <li><a href="#s10">Phase 8: Monetization Setup</a></li>
+    <li><a href="#s11">Market Expansion — NGOs, Government & Ag-Tech Startups</a></li>
+    <li><a href="#s12">East Africa Expansion Strategy</a></li>
+    <li><a href="#s13">Industry-Specific Framework Configurations</a></li>
+    <li><a href="#s14">Partner & Ecosystem Development</a></li>
+    <li><a href="#s15">Extraction & Expansion Checklist</a></li>
+  </ol>
+</div>
+
+<div class="box box-red">
+  <div class="box-title">When to use this guide</div>
+  After AgriCoop ERP is in production with real cooperatives (target: 6-12 months after launch). Do <strong>NOT</strong> attempt extraction before you have at least 3-5 cooperatives using the system. You need real-world feedback to know which abstractions are correct.
+</div>
+
+<!-- ======================== SECTION 1 ======================== -->
+<div class="page-break"></div>
+<h2 id="s1"><span class="section-tag">01</span> Prerequisites — When You're Ready</h2>
+
+<p>Do NOT extract until ALL of these are true:</p>
+
+<ul class="checklist">
+  <li>AgriCoop ERP is running in production</li>
+  <li>At least 3-5 cooperatives are actively using it</li>
+  <li>You've gone through at least 2 harvest cycles (to validate crop/collection workflows)</li>
+  <li>You've handled real offline sync conflicts and fixed the edge cases</li>
+  <li>You've integrated with at least 2 payment providers (Telebirr, CBE Birr)</li>
+  <li>The Ge'ez calendar has survived a Pagume period (13th month) without bugs</li>
+  <li>You've onboarded at least 1 cooperative WITHOUT your direct involvement</li>
+  <li>You've identified patterns you copy-pasted or wished were reusable</li>
+</ul>
+
+<div class="box box-orange">
+  <div class="box-title">Why wait?</div>
+  Premature abstraction is the #1 killer of frameworks. If you extract too early, you'll design for imaginary problems. Real production usage reveals the real boundaries.
+</div>
+
+<!-- ======================== SECTION 2 ======================== -->
+<h2 id="s2"><span class="section-tag">02</span> Architecture Overview — What Gets Extracted</h2>
+
+<div class="diagram">BEFORE (monolith — AgriCoop ERP)
+┌──────────────────────────────────────────────┐
+│  AgriCoop ERP (single application)           │
+│                                              │
+│  ┌─────────┐ ┌──────────┐ ┌──────────────┐  │
+│  │ Ge'ez   │ │ Offline  │ │ SMS/USSD     │  │
+│  │ Calendar│ │ Sync     │ │ Gateway      │  │
+│  ├─────────┤ ├──────────┤ ├──────────────┤  │
+│  │ ERCA    │ │ Member   │ │ Produce      │  │
+│  │ Tax     │ │ Mgmt     │ │ Collection   │  │
+│  ├─────────┤ ├──────────┤ ├──────────────┤  │
+│  │ Auth &  │ │ Reports  │ │ Export &     │  │
+│  │ Tenancy │ │ Engine   │ │ Compliance   │  │
+│  └─────────┘ └──────────┘ └──────────────┘  │
+└──────────────────────────────────────────────┘
+
+AFTER (framework + modules)
+┌──────────────────────────────────────────────┐
+│  Ethio ERP Framework (reusable core)         │
+│                                              │
+│  ┌─────────┐ ┌──────────┐ ┌──────────────┐  │
+│  │ Ge'ez   │ │ Offline  │ │ SMS/USSD     │  │
+│  │ Calendar│ │ Sync     │ │ Gateway      │  │
+│  ├─────────┤ ├──────────┤ ├──────────────┤  │
+│  │ ERCA    │ │ Multi-   │ │ Ethiopian    │  │
+│  │ Tax     │ │ Tenant   │ │ Payments     │  │
+│  ├─────────┤ ├──────────┤ ├──────────────┤  │
+│  │ Auth &  │ │ Report   │ │ Module       │  │
+│  │ Roles   │ │ Engine   │ │ Loader       │  │
+│  └─────────┘ └──────────┘ └──────────────┘  │
+├──────────────────────────────────────────────┤
+│  Modules (installable packages)              │
+│  @ethio/members  @ethio/produce  @ethio/     │
+│  @ethio/export   @ethio/hr       finance     │
+│  @ethio/credit   @ethio/cupping  @ethio/     │
+│                                  inventory   │
+└──────────────────────────────────────────────┘</div>
+
+<div class="box box-green">
+  <div class="box-title">The Result</div>
+  <p>AgriCoop ERP becomes just one "app" built on the framework (Framework + all 25 modules configured). Other people build their own apps — e.g., "Coffee Trader Pro" = Framework + cupping + export + finance modules only.</p>
+</div>
+
+<!-- ======================== SECTION 3 ======================== -->
+<div class="page-break"></div>
+<h2 id="s3"><span class="section-tag">03</span> Phase 1: Identify Framework Boundaries</h2>
+
+<h3>Step 1.1: Categorize Every File</h3>
+<table>
+  <tr><th>Category</th><th>Description</th><th>Goes Where</th></tr>
+  <tr><td><strong>Core</strong></td><td>Would ANY Ethiopian business app need this?</td><td>Framework</td></tr>
+  <tr><td><strong>Domain</strong></td><td>Specific to agriculture/cooperatives?</td><td>Module</td></tr>
+  <tr><td><strong>App</strong></td><td>Specific to AgriCoop ERP configuration?</td><td>Stays in app</td></tr>
+</table>
+
+<h3>Step 1.2: The Extraction Rule</h3>
+<blockquote>
+  "If someone was building an Ethiopian <strong>hotel management system</strong>, would they need this?"
+  <br><br>
+  <strong>Yes</strong> → Framework core (Ge'ez calendar, ERCA tax, offline sync, SMS, payments, auth)<br>
+  <strong>No</strong> → Module or app-level code
+</blockquote>
+
+<h3>Step 1.3: Map Your Components</h3>
+<table>
+  <tr><th>Component</th><th>Category</th><th>Depends On</th><th>Extract To</th></tr>
+  <tr><td>GeezCalendar</td><td>Core</td><td>None</td><td>@ethio/calendar</td></tr>
+  <tr><td>EthiopianTime</td><td>Core</td><td>None</td><td>@ethio/calendar</td></tr>
+  <tr><td>OfflineSyncEngine</td><td>Core</td><td>DB layer</td><td>@ethio/offline</td></tr>
+  <tr><td>ERCATaxCalculator</td><td>Core</td><td>Calendar</td><td>@ethio/tax</td></tr>
+  <tr><td>TelebirrPayment</td><td>Core</td><td>None</td><td>@ethio/payments</td></tr>
+  <tr><td>MemberRegistration</td><td>Domain</td><td>Auth, Calendar</td><td>@ethio/members</td></tr>
+  <tr><td>ProduceCollection</td><td>Domain</td><td>Inventory, Members</td><td>@ethio/produce</td></tr>
+  <tr><td>CoffeeGrading</td><td>Domain</td><td>Quality</td><td>@ethio/cupping</td></tr>
+  <tr><td>CoopDashboardLayout</td><td>App</td><td>Reports</td><td>Not extracted</td></tr>
+</table>
+
+<!-- ======================== SECTION 4 ======================== -->
+<h2 id="s4"><span class="section-tag">04</span> Phase 2: Decouple Domain Logic from Infrastructure</h2>
+
+<h3>Step 2.1: The Dependency Rule</h3>
+<div class="diagram">App → Modules → Framework Core
+      ↓ OK       ↓ OK
+      Uses core   Uses nothing above it
+
+Framework Core → Modules  ✗ NEVER
+Modules → App             ✗ NEVER</div>
+
+<h3>Step 2.2: Create Interfaces / Contracts</h3>
+<pre><code><span class="comment">// Framework defines the contract</span>
+<span class="keyword">interface</span> <span class="type">EthioModule</span> {
+  name: <span class="type">string</span>;
+  version: <span class="type">string</span>;
+  dependencies: <span class="type">string</span>[];
+  entities: <span class="type">EntityDefinition</span>[];       <span class="comment">// Database</span>
+  migrations: <span class="type">Migration</span>[];
+  routes: <span class="type">RouteDefinition</span>[];         <span class="comment">// API</span>
+  menuItems: <span class="type">MenuItem</span>[];              <span class="comment">// UI</span>
+  pages: <span class="type">PageDefinition</span>[];
+  permissions: <span class="type">Permission</span>[];          <span class="comment">// Access Control</span>
+  syncConfig: <span class="type">SyncConfig</span>;             <span class="comment">// Offline</span>
+  onInstall(): <span class="type">Promise</span>&lt;<span class="type">void</span>&gt;;
+  onUninstall(): <span class="type">Promise</span>&lt;<span class="type">void</span>&gt;;
+  onUpgrade(fromVersion: <span class="type">string</span>): <span class="type">Promise</span>&lt;<span class="type">void</span>&gt;;
+}</code></pre>
+
+<h3>Step 2.3: Shared State → Event Bus</h3>
+<pre><code><span class="comment">// Instead of direct imports between modules, use events:</span>
+framework.events.emit(<span class="string">'produce.collected'</span>, {
+  memberId: <span class="string">'123'</span>, weight: <span class="string">50</span>, grade: <span class="string">'A'</span>
+});
+
+<span class="comment">// Finance module listens:</span>
+framework.events.on(<span class="string">'produce.collected'</span>, <span class="keyword">async</span> (data) =&gt; {
+  <span class="keyword">await</span> createPayment(data.memberId, calculateAmount(data));
+});</code></pre>
+
+<!-- ======================== SECTION 5 ======================== -->
+<div class="page-break"></div>
+<h2 id="s5"><span class="section-tag">05</span> Phase 3: Extract Core Libraries</h2>
+
+<h3>Extraction Order</h3>
+<table>
+  <tr><th>Round</th><th>Package</th><th>Description</th><th>Dependencies</th></tr>
+  <tr><td rowspan="3"><strong>1</strong></td><td><code>@ethio/calendar</code></td><td>Ge'ez calendar + Ethiopian time</td><td>None</td></tr>
+  <tr><td><code>@ethio/i18n</code></td><td>Amharic translations, number formatting</td><td>None</td></tr>
+  <tr><td><code>@ethio/address</code></td><td>Kebele/Woreda/Zone/Region hierarchy</td><td>None</td></tr>
+  <tr><td rowspan="3"><strong>2</strong></td><td><code>@ethio/tax</code></td><td>ERCA tax engine</td><td>calendar</td></tr>
+  <tr><td><code>@ethio/payments</code></td><td>Telebirr, CBE Birr, Amole</td><td>None</td></tr>
+  <tr><td><code>@ethio/sms</code></td><td>SMS/USSD/IVR gateway</td><td>None</td></tr>
+  <tr><td rowspan="3"><strong>3</strong></td><td><code>@ethio/offline</code></td><td>Offline sync engine, conflict resolution</td><td>DB layer</td></tr>
+  <tr><td><code>@ethio/auth</code></td><td>Authentication, multi-tenant, roles</td><td>offline</td></tr>
+  <tr><td><code>@ethio/reports</code></td><td>Report engine with Amharic/Ge'ez support</td><td>calendar, i18n</td></tr>
+  <tr><td rowspan="2"><strong>4</strong></td><td><code>@ethio/core</code></td><td>Module loader, event bus, plugin system</td><td>All above</td></tr>
+  <tr><td><code>@ethio/cli</code></td><td>CLI tool for scaffolding</td><td>core</td></tr>
+</table>
+
+<h3>Package Structure</h3>
+<div class="diagram">packages/calendar/
+├── src/
+│   ├── index.ts              # Public API exports
+│   ├── geez-calendar.ts      # Core calendar logic
+│   ├── ethiopian-time.ts     # Time conversion
+│   ├── date-converter.ts     # Gregorian ↔ Ge'ez
+│   ├── fiscal-year.ts        # Ethiopian fiscal year
+│   └── types.ts              # TypeScript types
+├── tests/
+│   ├── calendar.test.ts
+│   ├── time.test.ts
+│   ├── converter.test.ts
+│   └── fiscal-year.test.ts
+├── package.json
+├── tsconfig.json
+├── README.md
+└── LICENSE</div>
+
+<!-- ======================== SECTION 6 ======================== -->
+<h2 id="s6"><span class="section-tag">06</span> Phase 4: Build the Module System</h2>
+
+<h3>Module Loader (App Configuration)</h3>
+<pre><code><span class="keyword">export default</span> defineConfig({
+  name: <span class="string">'AgriCoop ERP'</span>,
+  modules: [
+    <span class="string">'@ethio/members'</span>,  <span class="string">'@ethio/produce'</span>,  <span class="string">'@ethio/finance'</span>,
+    <span class="string">'@ethio/inventory'</span>, <span class="string">'@ethio/export'</span>,   <span class="string">'@ethio/hr'</span>,
+    <span class="string">'@ethio/cupping'</span>,   <span class="string">'@ethio/credit'</span>,   <span class="string">'@ethio/insurance'</span>,
+  ],
+  database: { provider: <span class="string">'postgresql'</span>, offline: { enabled: <span class="keyword">true</span>, engine: <span class="string">'sqlite'</span> } },
+  localization: { defaultLanguage: <span class="string">'am'</span>, calendar: <span class="string">'geez'</span>, currency: <span class="string">'ETB'</span> },
+  payments: { providers: [<span class="string">'telebirr'</span>, <span class="string">'cbe-birr'</span>] },
+});</code></pre>
+
+<h3>Auto-Generated Features per Module</h3>
+<div class="box box-green">
+  <div class="box-title">When a module is installed, the framework auto-generates:</div>
+  ✓ Database tables (with Ge'ez date columns) &nbsp;
+  ✓ API endpoints registered &nbsp;
+  ✓ Menu items added to sidebar<br>
+  ✓ Permissions added to role manager &nbsp;
+  ✓ Offline sync configured &nbsp;
+  ✓ SMS commands registered<br>
+  ✓ Audit trail enabled &nbsp;
+  ✓ Search index updated
+</div>
+
+<!-- ======================== SECTION 7 ======================== -->
+<div class="page-break"></div>
+<h2 id="s7"><span class="section-tag">07</span> Phase 5: CLI & Scaffolding Tools</h2>
+
+<h3>CLI Commands</h3>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>npx create-ethio-app my-app</code></td><td>Create a new app</td></tr>
+  <tr><td><code>ethio add @ethio/members</code></td><td>Install a module</td></tr>
+  <tr><td><code>ethio remove @ethio/cupping</code></td><td>Remove a module</td></tr>
+  <tr><td><code>ethio generate module hotel-rooms</code></td><td>Generate custom module scaffolding</td></tr>
+  <tr><td><code>ethio migrate</code></td><td>Run database migrations</td></tr>
+  <tr><td><code>ethio dev</code></td><td>Start development server</td></tr>
+  <tr><td><code>ethio dev --offline</code></td><td>Start with offline mode simulation</td></tr>
+  <tr><td><code>ethio build</code></td><td>Build for production</td></tr>
+  <tr><td><code>ethio deploy</code></td><td>Deploy to production</td></tr>
+</table>
+
+<h3>Interactive Setup</h3>
+<pre><code>$ npx create-ethio-app
+
+  ╔═══════════════════════════════════════╗
+  ║   Ethio ERP Framework                 ║
+  ║   Build Ethiopian Business Apps       ║
+  ╚═══════════════════════════════════════╝
+
+  ? App name: my-coffee-trader
+  ? What type of business?
+    ❯ Agricultural Cooperative
+      Commercial Farm / Trading Company
+      Hotel / Hospitality / Manufacturing
+      NGO / Development Organization
+      Government Office
+      Custom
+
+  ? Select modules to install:
+    ◉ Members / Customers     ◉ Finance & Accounting
+    ◉ Inventory               ◯ Produce Collection
+    ◉ HR & Payroll            ◯ Export & Compliance
+
+  ? Enable offline mode? Yes
+  ? Payment providers? Telebirr, CBE Birr
+  ? Default language? Amharic
+
+  Creating my-coffee-trader...
+  ✓ Project created     ✓ 5 modules installed
+  ✓ Database configured ✓ Offline sync enabled</code></pre>
+
+<!-- ======================== SECTION 8 ======================== -->
+<h2 id="s8"><span class="section-tag">08</span> Phase 6: Documentation & Developer Experience</h2>
+
+<div class="diagram">docs/
+├── getting-started/
+│   ├── installation.md           ├── quick-start.md (5-minute tutorial)
+│   ├── first-module.md           └── deployment.md
+├── core-concepts/
+│   ├── modules.md                ├── offline-sync.md
+│   ├── geez-calendar.md          ├── ethiopian-time.md
+│   ├── multi-tenancy.md          ├── events.md
+│   └── permissions.md
+├── guides/
+│   ├── custom-module.md          ├── payment-integration.md
+│   ├── sms-ussd.md               ├── reports.md
+│   ├── tax-configuration.md      └── deployment-rural.md
+├── api-reference/
+│   ├── framework-api.md          ├── module-api.md
+│   ├── calendar-api.md           └── sync-api.md
+└── examples/
+    ├── agricultural-coop/        ├── coffee-trader/
+    ├── hotel-management/         └── ngo-project/</div>
+
+<p><strong>Developer Portal:</strong> Interactive playground (try Ge'ez calendar in browser), module marketplace, showcase of apps built with the framework, community forum (Discord/Telegram).</p>
+
+<!-- ======================== SECTION 9 ======================== -->
+<div class="page-break"></div>
+<h2 id="s9"><span class="section-tag">09</span> Phase 7: Package & Distribute</h2>
+
+<h3>Repository Structure (Monorepo)</h3>
+<div class="diagram">ethio-erp/
+├── packages/                          # Framework Core
+│   ├── core/       @ethio/core        │ cli/        @ethio/cli
+│   ├── calendar/   @ethio/calendar    │ tax/        @ethio/tax
+│   ├── payments/   @ethio/payments    │ offline/    @ethio/offline
+│   ├── sms/        @ethio/sms         │ auth/       @ethio/auth
+│   ├── reports/    @ethio/reports     │ i18n/       @ethio/i18n
+│   └── address/    @ethio/address
+│
+├── modules/                           # Installable Modules
+│   ├── members/    (free)      │ finance/     (free)
+│   ├── inventory/  (free)      │ hr/          (free)
+│   ├── produce/    (free)      │ export/      (premium)
+│   ├── cupping/    (premium)   │ credit/      (premium)
+│   ├── insurance/  (premium)   │ ai/          (premium)
+│   └── carbon/     (premium)
+│
+├── apps/agricoop/                     # AgriCoop ERP (built on framework)
+├── docs/                              # Documentation website
+├── examples/                          # Example apps
+└── create-ethio-app/                  # npx create-ethio-app</div>
+
+<!-- ======================== SECTION 10 ======================== -->
+<h2 id="s10"><span class="section-tag">10</span> Phase 8: Monetization Setup</h2>
+
+<h3>Pricing Tiers</h3>
+<table>
+  <tr><th></th><th>Community<br><small>Free</small></th><th>Business<br><small>$49/mo</small></th><th>Enterprise<br><small>$199/mo</small></th><th>Government<br><small>Custom</small></th></tr>
+  <tr><td>Modules</td><td>5 basic</td><td>All 25</td><td>All 25</td><td>All + custom</td></tr>
+  <tr><td>Support</td><td>Community</td><td>Email</td><td>Priority</td><td>On-site + SLA</td></tr>
+  <tr><td>Tenancy</td><td>Single</td><td>Multi-tenant</td><td>Multi + Union</td><td>Custom</td></tr>
+  <tr><td>Offline</td><td>Basic</td><td>Full sync</td><td>Full sync</td><td>Full sync</td></tr>
+  <tr><td>AI Features</td><td>—</td><td>—</td><td>Included</td><td>Included</td></tr>
+  <tr><td>White-label</td><td>—</td><td>—</td><td>Yes</td><td>Yes + source</td></tr>
+  <tr><td><strong>Target</strong></td><td>Solo devs</td><td>Small coops</td><td>Unions, farms</td><td>Min. of Agri., NGOs</td></tr>
+</table>
+
+<h3>Revenue Streams</h3>
+<table>
+  <tr><th>Stream</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+  <tr><td>AgriCoop ERP SaaS</td><td>Primary</td><td>Primary</td><td>Major</td></tr>
+  <tr><td>Enterprise licenses</td><td>—</td><td>Starting</td><td>Major</td></tr>
+  <tr><td>Premium modules</td><td>—</td><td>Starting</td><td>Growing</td></tr>
+  <tr><td>Implementation consulting</td><td>Side</td><td>Growing</td><td>Major</td></tr>
+  <tr><td>Training & certification</td><td>—</td><td>—</td><td>Starting</td></tr>
+  <tr><td>Government contracts</td><td>—</td><td>—</td><td>Major</td></tr>
+</table>
+
+<!-- ======================== SECTION 11 ======================== -->
+<div class="page-break"></div>
+<h2 id="s11"><span class="section-tag">11</span> Market Expansion — NGOs, Government & Ag-Tech Startups</h2>
+
+<p>The framework isn't just for cooperatives. Once extracted, it serves <strong>every organization</strong> operating in Ethiopia's agricultural and rural economy.</p>
+
+<h3>11.1 Target Market Segments</h3>
+<table>
+  <tr><th>Cooperatives (Origin)</th><th>Government (Big Contracts)</th><th>NGOs & Donors</th><th>Ag-Tech Startups</th></tr>
+  <tr>
+    <td>Primary coops<br>Unions<br>Federations<br>Commercial farms</td>
+    <td>Min. of Agriculture<br>Min. of Trade<br>Regional Agri. bureaus<br>ATA<br>ECX<br>Coop. Agency</td>
+    <td>USAID<br>GIZ<br>World Bank<br>Gates Foundation<br>JICA<br>TechnoServe<br>Oxfam<br>IFAD</td>
+    <td>Coffee exporters<br>Sesame traders<br>Input suppliers<br>Ag-fintech<br>Logistics cos.<br>Marketplace apps</td>
+  </tr>
+  <tr>
+    <td><strong>~90,000 coops<br>~2,500 unions</strong></td>
+    <td><strong>~50 gov bodies<br>11 regions</strong></td>
+    <td><strong>~200+ active<br>ag programs</strong></td>
+    <td><strong>~100+ startups</strong></td>
+  </tr>
+</table>
+
+<h3>11.2A — NGOs & International Development Organizations</h3>
+
+<div class="box box-blue">
+  <div class="box-title">The NGO Problem</div>
+  NGOs spend <strong>$200K-500K</strong> per project on custom software. It dies when the project ends. The next NGO builds it again from scratch.
+</div>
+
+<table>
+  <tr><th>NGO Requirement</th><th>Framework Feature</th><th>Module</th></tr>
+  <tr><td>Beneficiary registration</td><td>Member management + custom fields</td><td>@ethio/members</td></tr>
+  <tr><td>Input distribution tracking</td><td>Inventory + distribution workflow</td><td>@ethio/inventory</td></tr>
+  <tr><td>Impact measurement (KPIs)</td><td>Dashboard + custom metrics</td><td>@ethio/analytics</td></tr>
+  <tr><td>GPS-tagged farm plots</td><td>Farm & plot management</td><td>@ethio/farms</td></tr>
+  <tr><td>Offline data collection</td><td>Offline-first architecture</td><td>@ethio/offline</td></tr>
+  <tr><td>Donor reporting (USAID, EU)</td><td>Report engine + templates</td><td>@ethio/reports</td></tr>
+  <tr><td>Multi-language</td><td>i18n framework</td><td>@ethio/i18n</td></tr>
+  <tr><td>EUDR compliance proof</td><td>Traceability chain</td><td>@ethio/compliance</td></tr>
+  <tr><td>M&E (Monitoring & Evaluation)</td><td>New module needed</td><td>@ethio/monitoring</td></tr>
+</table>
+
+<div class="box box-green no-break">
+  <div class="box-title">New Module: @ethio/monitoring — M&E Framework</div>
+  <ul>
+    <li>Logical framework (logframe) builder</li>
+    <li>Indicator tracking (output, outcome, impact)</li>
+    <li>Baseline → midline → endline surveys</li>
+    <li>Donor report generation (USAID, EU, World Bank formats)</li>
+    <li>Theory of Change mapping</li>
+    <li>Beneficiary outcome tracking</li>
+  </ul>
+</div>
+
+<h4>How to sell to NGOs:</h4>
+<pre><code>Problem:  Every USAID/GIZ project builds a custom app from scratch.
+          Costs $200K-500K. Dies when project ends.
+
+Solution: "Use Ethio ERP Framework. Install the modules you need.
+          Your $200K custom build becomes a $20K configuration.
+          Data survives beyond the project."
+
+Pricing:  Per-project license ($5K-20K) or annual subscription
+          Implementation consulting ($200-500/day)
+          Training for field staff ($50-100/person)</code></pre>
+
+<h3>11.2B — Government Digitization Projects</h3>
+
+<div class="box box-purple">
+  <div class="box-title">Government Deployment Model</div>
+</div>
+
+<div class="diagram">Federal Level:  Ministry of Agriculture — master instance
+                ↕ Data flows up, policies flow down
+Regional Level: 11 regional agricultural bureaus — regional instances
+                ↕ Aggregated reports up, targets down
+Zone Level:     ~75 zone offices — zone instances
+                ↕ Cooperative data up, directives down
+Woreda Level:   ~1,000 woreda offices — woreda instances (OFFLINE)
+                ↕ Farmer data entry, collection records
+Kebele Level:   ~18,000 kebeles — mobile/tablet data capture
+                (fully offline, syncs when connectivity available)
+
+Total: ~20,000+ deployment points</div>
+
+<table>
+  <tr><th>Government Requirement</th><th>Framework Feature</th><th>Module</th></tr>
+  <tr><td>National farmer registry</td><td>Member management at scale</td><td>@ethio/members</td></tr>
+  <tr><td>Cooperative monitoring</td><td>Governance + compliance</td><td>@ethio/governance</td></tr>
+  <tr><td>Subsidy distribution</td><td>Credit + payment system</td><td>@ethio/subsidy</td></tr>
+  <tr><td>Tax collection (ERCA)</td><td>Tax engine</td><td>@ethio/tax</td></tr>
+  <tr><td>Regional → Federal reporting</td><td>Union/federation hierarchy</td><td>@ethio/union</td></tr>
+  <tr><td>Kebele-level aggregation</td><td>Address hierarchy + reports</td><td>@ethio/address</td></tr>
+  <tr><td>Works offline in rural woredas</td><td>Offline-first architecture</td><td>@ethio/offline</td></tr>
+  <tr><td>Audit trail</td><td>Built into framework</td><td>@ethio/core</td></tr>
+</table>
+
+<h4>How to sell to government:</h4>
+<pre><code>Problem:  5 disconnected systems (or paper) at each level.
+          No real-time visibility from kebele to federal.
+
+Solution: "One framework, one data model, offline at every level.
+          Kebele → woreda → zone → region → federal dashboard.
+          All in Amharic. All offline-capable."
+
+Pricing:  National license ($500K-2M multi-year)
+          Per-region implementation ($50K-100K)
+          Annual maintenance ($100K-200K/year)
+          Training per woreda ($500-1000)</code></pre>
+
+<div class="page-break"></div>
+<h3>11.2C — Ag-Tech Startups</h3>
+
+<table>
+  <tr><th>Startup Type</th><th>They Build</th><th>Framework Gives Them</th></tr>
+  <tr><td>Coffee exporter app</td><td>Buyer matching, contracts</td><td>Cupping, grading, traceability, compliance, tax</td></tr>
+  <tr><td>Ag-fintech (farmer loans)</td><td>Credit scoring, loan products</td><td>Member registry, farm data, payment rails, offline</td></tr>
+  <tr><td>Input marketplace</td><td>Product catalog, ordering</td><td>Farmer profiles, SMS notifications, delivery tracking</td></tr>
+  <tr><td>Precision agriculture</td><td>Satellite imagery, AI models</td><td>Farm plots with GPS, yield history, crop calendar</td></tr>
+  <tr><td>Crop insurance platform</td><td>Risk models, policies</td><td>Farmer data, weather integration, payment processing</td></tr>
+  <tr><td>Farm management SaaS</td><td>Planning, task management</td><td>Ge'ez calendar, worker mgmt, equipment tracking</td></tr>
+</table>
+
+<h4>How to sell to startups:</h4>
+<pre><code>Problem:  Every ag-tech startup spends 6 months building:
+          Ethiopian payment integration, SMS gateway, offline capability,
+          Ge'ez calendar, Amharic UI... before writing their actual product.
+
+Solution: "npm install @ethio/core @ethio/payments @ethio/sms @ethio/calendar
+          Start building your product on day 1, not month 7."
+
+Pricing:  Free tier for early-stage (community modules only)
+          Business $49/mo (full access)
+          Revenue share option (0.5-1% GMV for marketplaces)</code></pre>
+
+<h3>11.3 Framework Presets Per Segment</h3>
+<pre><code><span class="comment">// NGO project</span>
+<span class="keyword">export default</span> defineConfig({
+  preset: <span class="string">'ngo'</span>,
+  name: <span class="string">'USAID Coffee Value Chain Project'</span>,
+  modules: [<span class="string">'@ethio/members'</span>, <span class="string">'@ethio/farms'</span>, <span class="string">'@ethio/monitoring'</span>, <span class="string">'@ethio/compliance'</span>],
+  reporting: { donorFormats: [<span class="string">'usaid'</span>, <span class="string">'eu'</span>, <span class="string">'world-bank'</span>] },
+});
+
+<span class="comment">// Government office</span>
+<span class="keyword">export default</span> defineConfig({
+  preset: <span class="string">'government'</span>,
+  name: <span class="string">'Jimma Zone Agricultural Office'</span>,
+  tier: <span class="string">'zone'</span>,  <span class="comment">// federal | regional | zone | woreda | kebele</span>
+  parentInstance: <span class="string">'https://oromia-agri.gov.et'</span>,
+  localization: { defaultLanguage: <span class="string">'om'</span> }, <span class="comment">// Oromifa for Oromia region</span>
+});
+
+<span class="comment">// Ag-tech startup</span>
+<span class="keyword">export default</span> defineConfig({
+  preset: <span class="string">'startup'</span>,
+  name: <span class="string">'BunaConnect'</span>,
+  modules: [<span class="string">'@ethio/members'</span>, <span class="string">'@ethio/cupping'</span>, <span class="string">'@ethio/marketplace'</span>],
+  branding: { whiteLabel: <span class="keyword">true</span>, primaryColor: <span class="string">'#2D5016'</span> },
+});</code></pre>
+
+<!-- ======================== SECTION 12 ======================== -->
+<div class="page-break"></div>
+<h2 id="s12"><span class="section-tag">12</span> East Africa Expansion Strategy</h2>
+
+<h3>12.1 Expansion Roadmap</h3>
+<table>
+  <tr><th>Phase</th><th>Timeline</th><th>Markets</th><th>Revenue Target</th></tr>
+  <tr><td><strong>1</strong></td><td>Year 1-3</td><td>Ethiopia (prove everything)</td><td>$500K-2M/year</td></tr>
+  <tr><td><strong>2</strong></td><td>Year 3-4</td><td>Kenya & Rwanda (closest markets, strong tech)</td><td>+$300K-1M/year</td></tr>
+  <tr><td><strong>3</strong></td><td>Year 4-5</td><td>Tanzania & Uganda (larger ag sectors)</td><td>+$500K-1.5M/year</td></tr>
+  <tr><td><strong>4</strong></td><td>Year 5-7</td><td>South Sudan, Somalia, Djibouti, Burundi</td><td>+$200K-500K/year</td></tr>
+  <tr><td><strong>5</strong></td><td>Year 7+</td><td>West Africa & Southern Africa</td><td>Potentially $5M+/year</td></tr>
+</table>
+
+<h3>12.2 What Changes Per Country</h3>
+<table>
+  <tr><th>Component</th><th>Ethiopia</th><th>Kenya</th><th>Rwanda</th><th>Tanzania</th><th>Uganda</th></tr>
+  <tr><td><strong>Calendar</strong></td><td>Ge'ez (13 mo)</td><td>Gregorian</td><td>Gregorian</td><td>Gregorian</td><td>Gregorian</td></tr>
+  <tr><td><strong>Time</strong></td><td>Ethiopian</td><td>EAT (UTC+3)</td><td>CAT (UTC+2)</td><td>EAT</td><td>EAT</td></tr>
+  <tr><td><strong>Language</strong></td><td>Amharic, Oromifa</td><td>Swahili, EN</td><td>Kinyarwanda</td><td>Swahili, EN</td><td>Luganda, EN</td></tr>
+  <tr><td><strong>Currency</strong></td><td>ETB (Birr)</td><td>KES</td><td>RWF</td><td>TZS</td><td>UGX</td></tr>
+  <tr><td><strong>Tax</strong></td><td>ERCA</td><td>KRA</td><td>RRA</td><td>TRA</td><td>URA</td></tr>
+  <tr><td><strong>Mobile $</strong></td><td>Telebirr, CBE</td><td>M-Pesa, Airtel</td><td>MTN MoMo</td><td>M-Pesa, Tigo</td><td>MTN MoMo</td></tr>
+  <tr><td><strong>Key Crops</strong></td><td>Coffee, teff</td><td>Tea, flowers</td><td>Coffee, tea</td><td>Cashew, sisal</td><td>Coffee, cotton</td></tr>
+  <tr><td><strong>Coops</strong></td><td>~90,000</td><td>~25,000</td><td>~10,000</td><td>~15,000</td><td>~20,000</td></tr>
+</table>
+
+<h3>12.3 Multi-Country Architecture</h3>
+<pre><code><span class="comment">// Country-aware through locale packs</span>
+<span class="comment">// @ethio/locale-et — Ethiopia (default)</span>
+<span class="comment">// @ethio/locale-ke — Kenya</span>
+<span class="comment">// @ethio/locale-rw — Rwanda</span>
+
+<span class="keyword">interface</span> <span class="type">LocalePack</span> {
+  country: <span class="type">string</span>;
+  languages: <span class="type">Language</span>[];
+  calendar: <span class="type">CalendarSystem</span>;        <span class="comment">// Ge'ez or Gregorian</span>
+  timeSystem: <span class="type">TimeSystem</span>;          <span class="comment">// Ethiopian or standard</span>
+  currency: <span class="type">CurrencyConfig</span>;
+  taxEngine: <span class="type">TaxEngine</span>;            <span class="comment">// ERCA, KRA, RRA, etc.</span>
+  paymentProviders: <span class="type">Provider</span>[];    <span class="comment">// Telebirr, M-Pesa, MTN MoMo</span>
+  addressHierarchy: <span class="type">Level</span>[];      <span class="comment">// Kebele/Woreda or County/Ward</span>
+}
+
+<span class="comment">// Usage — everything auto-configures:</span>
+<span class="keyword">export default</span> defineConfig({
+  locale: <span class="string">'@ethio/locale-ke'</span>,
+  name: <span class="string">'Kenya Dairy Cooperative System'</span>,
+});</code></pre>
+
+<h3>12.4 East Africa Market Sizing</h3>
+<table>
+  <tr><th></th><th>Coops & Farms</th><th>NGO Projects</th><th>Government</th><th>Startups</th></tr>
+  <tr><td>Ethiopia</td><td>90,000</td><td>200+</td><td>Federal + 11 regions</td><td>100+</td></tr>
+  <tr><td>Kenya</td><td>25,000</td><td>150+</td><td>47 counties</td><td>200+</td></tr>
+  <tr><td>Rwanda</td><td>10,000</td><td>100+</td><td>5 provinces</td><td>50+</td></tr>
+  <tr><td>Tanzania</td><td>15,000</td><td>120+</td><td>31 regions</td><td>80+</td></tr>
+  <tr><td>Uganda</td><td>20,000</td><td>130+</td><td>135 districts</td><td>70+</td></tr>
+  <tr style="background: #e8f5e9; font-weight: bold;">
+    <td>TOTAL</td><td>160,000+ coops</td><td>700+ projects</td><td>200+ gov bodies</td><td>500+ startups</td>
+  </tr>
+</table>
+
+<div class="box box-green no-break">
+  <div class="box-title">Revenue Projections</div>
+  <strong>At 2% penetration:</strong> ~$1.4M/year<br>
+  <strong>At 10% penetration (Year 5-7):</strong> ~$7M/year<br>
+  <strong>At 20% penetration (Year 7-10):</strong> ~$14M/year
+</div>
+
+<h3>12.5 Rebranding for Africa</h3>
+<div class="box box-blue no-break">
+  <strong>Recommendation:</strong> Keep <code>@ethio</code> npm scope (it's your origin story). Market as <strong>"Ethio ERP — Built in Ethiopia, Made for Africa"</strong>
+</div>
+
+<!-- ======================== SECTION 13 ======================== -->
+<div class="page-break"></div>
+<h2 id="s13"><span class="section-tag">13</span> Industry-Specific Framework Configurations</h2>
+
+<p>The framework isn't limited to agriculture. Any Ethiopian/East African industry that needs offline-first, Ethiopian localization, and SMS interfaces can use it.</p>
+
+<h3>13.1 Pre-Built Industry Presets</h3>
+<table>
+  <tr><th>Preset</th><th>CLI Command</th></tr>
+  <tr><td>Agriculture</td><td><code>ethio create my-app --preset=agriculture</code></td></tr>
+  <tr><td>Healthcare</td><td><code>ethio create my-app --preset=healthcare</code></td></tr>
+  <tr><td>Education</td><td><code>ethio create my-app --preset=education</code></td></tr>
+  <tr><td>Microfinance</td><td><code>ethio create my-app --preset=microfinance</code></td></tr>
+  <tr><td>Logistics</td><td><code>ethio create my-app --preset=logistics</code></td></tr>
+  <tr><td>Hospitality</td><td><code>ethio create my-app --preset=hospitality</code></td></tr>
+  <tr><td>Manufacturing</td><td><code>ethio create my-app --preset=manufacturing</code></td></tr>
+  <tr><td>Retail</td><td><code>ethio create my-app --preset=retail</code></td></tr>
+  <tr><td>NGO</td><td><code>ethio create my-app --preset=ngo</code></td></tr>
+  <tr><td>Government</td><td><code>ethio create my-app --preset=government</code></td></tr>
+</table>
+
+<h3>13.2 Industry Module Packs</h3>
+<table>
+  <tr><th>Industry</th><th>Modules Included</th><th>Target Users</th></tr>
+  <tr><td><strong>Agriculture</strong></td><td>members, produce, farms, cupping, export, credit, insurance, carbon</td><td>Cooperatives, farms, exporters</td></tr>
+  <tr><td><strong>Healthcare</strong></td><td>patients, appointments, pharmacy, lab, billing, referral</td><td>Rural clinics, hospitals</td></tr>
+  <tr><td><strong>Education</strong></td><td>students, courses, grades, attendance, fees, library</td><td>Schools, universities</td></tr>
+  <tr><td><strong>Microfinance</strong></td><td>members, savings, loans, credit-scoring, collections</td><td>MFIs, SACCOs, VSLAs</td></tr>
+  <tr><td><strong>Logistics</strong></td><td>vehicles, trips, manifests, warehouses, tracking, fuel</td><td>Transport companies</td></tr>
+  <tr><td><strong>Hospitality</strong></td><td>guests, rooms, reservations, restaurant, housekeeping</td><td>Hotels, lodges</td></tr>
+  <tr><td><strong>Manufacturing</strong></td><td>bom, production, quality, warehouse, procurement</td><td>Factories</td></tr>
+  <tr><td><strong>Retail</strong></td><td>products, pos, customers, loyalty, suppliers, stock</td><td>Shops, supermarkets</td></tr>
+  <tr><td><strong>NGO</strong></td><td>beneficiaries, programs, monitoring, compliance, donor-reports</td><td>Development orgs</td></tr>
+  <tr><td><strong>Government</strong></td><td>citizens, services, permits, inspections, census</td><td>Woreda/zone offices</td></tr>
+</table>
+
+<h3>13.3 Shared Core — The Framework's True Value</h3>
+
+<div class="box box-green">
+  <div class="box-title">13 Modules Every Ethiopian Business App Needs</div>
+  <table>
+    <tr><td><code>@ethio/calendar</code></td><td>Ge'ez calendar</td><td><code>@ethio/i18n</code></td><td>Amharic + multi-language</td></tr>
+    <tr><td><code>@ethio/tax</code></td><td>ERCA tax engine</td><td><code>@ethio/payments</code></td><td>Telebirr, CBE Birr</td></tr>
+    <tr><td><code>@ethio/sms</code></td><td>SMS/USSD gateway</td><td><code>@ethio/offline</code></td><td>Offline-first sync</td></tr>
+    <tr><td><code>@ethio/auth</code></td><td>Auth + multi-tenant</td><td><code>@ethio/reports</code></td><td>Report engine</td></tr>
+    <tr><td><code>@ethio/address</code></td><td>Ethiopian addresses</td><td><code>@ethio/documents</code></td><td>Document & ID mgmt</td></tr>
+    <tr><td><code>@ethio/hr</code></td><td>HR & Payroll (ERCA)</td><td><code>@ethio/finance</code></td><td>Accounting & ledger</td></tr>
+    <tr><td><code>@ethio/inventory</code></td><td>Stock management</td><td colspan="2"></td></tr>
+  </table>
+</div>
+
+<!-- ======================== SECTION 14 ======================== -->
+<div class="page-break"></div>
+<h2 id="s14"><span class="section-tag">14</span> Partner & Ecosystem Development</h2>
+
+<h3>14.1 Developer Ecosystem Timeline</h3>
+<table>
+  <tr><th>Period</th><th>Milestone</th></tr>
+  <tr><td>Year 1-2</td><td>You build everything yourself</td></tr>
+  <tr><td>Year 2-3</td><td>Open-source core, attract first contributors</td></tr>
+  <tr><td>Year 3-4</td><td>Certified partner program (consulting firms)</td></tr>
+  <tr><td>Year 4-5</td><td>Module marketplace (third-party modules)</td></tr>
+  <tr><td>Year 5+</td><td>Self-sustaining ecosystem — others build more modules than you</td></tr>
+</table>
+
+<h3>14.2 Partnership Types</h3>
+<table>
+  <tr><th>Partner Type</th><th>What They Do</th><th>Revenue Model</th></tr>
+  <tr><td><strong>Implementation Partners</strong></td><td>Deploy & customize for clients</td><td>They charge clients, you get license fee</td></tr>
+  <tr><td><strong>Module Developers</strong></td><td>Build industry-specific modules</td><td>Revenue share (70% dev / 30% you)</td></tr>
+  <tr><td><strong>Technology Partners</strong></td><td>Integrate APIs (M-Pesa, Telebirr)</td><td>Free — mutual benefit</td></tr>
+  <tr><td><strong>NGO/Donor Partners</strong></td><td>Fund development of features</td><td>They fund dev, module joins framework</td></tr>
+  <tr><td><strong>Academic Partners</strong></td><td>Research, student projects</td><td>Free — builds talent pipeline</td></tr>
+  <tr><td><strong>Government Partners</strong></td><td>Mandate for digitization</td><td>License + implementation revenue</td></tr>
+</table>
+
+<h3>14.3 NGO Funding Strategy</h3>
+<div class="box box-blue no-break">
+  <div class="box-title">How NGOs Fund Your Framework Development</div>
+  <p><strong>Step 1:</strong> Pitch to USAID/GIZ: "Your projects keep building custom tools that die after 3 years. Fund us to build [module] and every future project benefits."</p>
+  <p><strong>Step 2:</strong> They fund @ethio/monitoring. You build it. They use it. It becomes part of the framework.</p>
+  <p><strong>Step 3:</strong> The next NGO uses the same module — pays less. You earn recurring revenue.</p>
+  <p><strong>Step 4:</strong> Repeat for @ethio/compliance, @ethio/carbon, @ethio/satellite.</p>
+  <p><em>Donors fund features that become public goods. You monetize support & premium tiers.</em></p>
+</div>
+
+<h3>14.4 Certification Program</h3>
+<table>
+  <tr><th>Level</th><th>Exam Fee</th><th>Skills</th></tr>
+  <tr><td><strong>Level 1:</strong> Associate</td><td>$100</td><td>Configure apps, use CLI, deploy modules</td></tr>
+  <tr><td><strong>Level 2:</strong> Developer</td><td>$250</td><td>Build custom modules, offline sync, payment integration</td></tr>
+  <tr><td><strong>Level 3:</strong> Architect</td><td>$500</td><td>Multi-tenant design, government-scale deployment, train others</td></tr>
+</table>
+<p><strong>Target:</strong> 500 certified developers by Year 3, 2,000 by Year 5. These developers become your sales force.</p>
+
+<h3>14.5 Community Channels</h3>
+<table>
+  <tr><th>Channel</th><th>Purpose</th><th>When</th></tr>
+  <tr><td>GitHub</td><td>Source code, issues, PRs</td><td>Day 1</td></tr>
+  <tr><td>Telegram</td><td>Ethiopian developer community</td><td>Day 1</td></tr>
+  <tr><td>YouTube</td><td>Tutorials (Amharic + English)</td><td>Year 1</td></tr>
+  <tr><td>Discord</td><td>International community</td><td>Year 2</td></tr>
+  <tr><td>Local Meetups</td><td>Addis Ababa developer events</td><td>Year 1</td></tr>
+  <tr><td>EthioDevCon</td><td>Annual framework conference</td><td>Year 3</td></tr>
+  <tr><td>University Program</td><td>CS curriculum integration</td><td>Year 2</td></tr>
+  <tr><td>Hackathons</td><td>"Build on Ethio ERP" events</td><td>Year 2</td></tr>
+</table>
+
+<h3>14.6 Competitive Moat — Why No One Can Copy You</h3>
+<div class="box box-green">
+  <table>
+    <tr><th>#</th><th>Moat</th><th>Why It's Hard to Replicate</th></tr>
+    <tr><td>1</td><td><strong>First Mover</strong></td><td>No Ethiopian ERP framework exists. You define the category.</td></tr>
+    <tr><td>2</td><td><strong>Localization Depth</strong></td><td>Ge'ez calendar, Ethiopian time, ERCA tax — deep in architecture, not bolted on.</td></tr>
+    <tr><td>3</td><td><strong>Offline-First</strong></td><td>Entire data layer built for it. Retrofitting offline into cloud-first is nearly impossible.</td></tr>
+    <tr><td>4</td><td><strong>Domain Knowledge</strong></td><td>Coffee cupping, ECX grades, cooperative governance — can't Google this.</td></tr>
+    <tr><td>5</td><td><strong>Network Effects</strong></td><td>100+ coops on your framework → their data formats become the standard.</td></tr>
+    <tr><td>6</td><td><strong>Developer Ecosystem</strong></td><td>500+ certified devs → massive switching costs for companies.</td></tr>
+    <tr><td>7</td><td><strong>Government Lock-in</strong></td><td>Ministry standardizes on your framework → every woreda must use it. 10-year lock.</td></tr>
+  </table>
+</div>
+
+<!-- ======================== SECTION 15 ======================== -->
+<div class="page-break"></div>
+<h2 id="s15"><span class="section-tag">15</span> Extraction & Expansion Checklist</h2>
+
+<h3>Pre-Extraction</h3>
+<ul class="checklist">
+  <li>AgriCoop ERP is in production with real users</li>
+  <li>At least 2 harvest cycles completed</li>
+  <li>Offline sync battle-tested</li>
+  <li>Ge'ez calendar survived Pagume</li>
+  <li>At least 3 cooperatives using the system</li>
+  <li>Payment integrations working in production</li>
+  <li>You can identify clear boundaries between core and domain</li>
+</ul>
+
+<h3>Phase 1-2: Boundaries & Decoupling</h3>
+<ul class="checklist">
+  <li>Every file categorized as Core / Domain / App</li>
+  <li>Component dependency map created</li>
+  <li>No circular dependencies between modules</li>
+  <li>Framework core has zero imports from domain modules</li>
+  <li>All module communication goes through events</li>
+  <li>Interfaces/contracts defined for module structure</li>
+</ul>
+
+<h3>Phase 3: Extract Libraries</h3>
+<ul class="checklist">
+  <li>@ethio/calendar extracted and published</li>
+  <li>@ethio/i18n extracted and published</li>
+  <li>@ethio/address extracted and published</li>
+  <li>@ethio/tax extracted and published</li>
+  <li>@ethio/payments extracted and published</li>
+  <li>@ethio/sms extracted and published</li>
+  <li>@ethio/offline extracted and published</li>
+  <li>@ethio/auth extracted and published</li>
+  <li>@ethio/reports extracted and published</li>
+  <li>Each package has >90% test coverage and its own README</li>
+</ul>
+
+<h3>Phase 4-5: Module System & CLI</h3>
+<ul class="checklist">
+  <li>Module loader implemented</li>
+  <li>Module definition interface finalized</li>
+  <li>Event bus implemented</li>
+  <li>Auto-migration, auto-routes, auto-menu, auto-permissions</li>
+  <li><code>create-ethio-app</code> scaffolding works</li>
+  <li><code>ethio add/remove/generate</code> commands work</li>
+  <li><code>ethio dev/build/migrate</code> commands work</li>
+</ul>
+
+<h3>Phase 6-8: Docs, Distribution & Business</h3>
+<ul class="checklist">
+  <li>Getting started guide (&lt; 5 minutes to hello world)</li>
+  <li>Core concepts documented</li>
+  <li>API reference complete</li>
+  <li>At least 2 example apps (besides AgriCoop)</li>
+  <li>Monorepo set up (turborepo or nx)</li>
+  <li>All packages published to npm under @ethio scope</li>
+  <li>Premium module licensing implemented</li>
+  <li>Pricing tiers defined and payment processing live</li>
+  <li>Landing page / marketing site deployed</li>
+</ul>
+
+<h3>Phase 9: Market Expansion</h3>
+<ul class="checklist">
+  <li>NGO preset configuration created</li>
+  <li>Government preset configuration created</li>
+  <li>Startup preset configuration created</li>
+  <li>@ethio/monitoring (M&E) module built</li>
+  <li>@ethio/subsidy module built</li>
+  <li>@ethio/regulatory module built</li>
+  <li>@ethio/marketplace module built</li>
+  <li>Donor report templates (USAID, EU, World Bank)</li>
+  <li>At least 1 NGO project using the framework</li>
+  <li>At least 1 government office using the framework</li>
+  <li>At least 1 startup building on the framework</li>
+</ul>
+
+<h3>Phase 10: East Africa</h3>
+<ul class="checklist">
+  <li>Framework refactored for multi-country support</li>
+  <li>@ethio/locale-ke (Kenya pack) built</li>
+  <li>@ethio/locale-rw (Rwanda pack) built</li>
+  <li>M-Pesa integration module built</li>
+  <li>Country-specific tax engines (KRA, RRA)</li>
+  <li>At least 1 deployment outside Ethiopia</li>
+  <li>Swahili language support added</li>
+</ul>
+
+<h3>Phase 11: Ecosystem</h3>
+<ul class="checklist">
+  <li>Certification program launched (Level 1, 2, 3)</li>
+  <li>At least 10 certified developers (non-employee)</li>
+  <li>Module marketplace live</li>
+  <li>At least 3 third-party modules published</li>
+  <li>Implementation partner program active</li>
+  <li>At least 2 industry presets beyond agriculture</li>
+  <li>YouTube tutorial series (Amharic + English)</li>
+  <li>First hackathon or community event held</li>
+</ul>
+
+<!-- ======================== KEY PRINCIPLES ======================== -->
+<div class="page-break"></div>
+<h2>Key Principles — Read This When You're Tempted to Shortcut</h2>
+
+<div class="box box-orange">
+  <ol>
+    <li style="margin:8px 0;"><strong>Extract, don't design.</strong> Every framework component should come FROM working AgriCoop code, not from imagination.</li>
+    <li style="margin:8px 0;"><strong>One at a time.</strong> Extract @ethio/calendar first. Make sure it works standalone. Then extract @ethio/tax. Don't try to extract everything at once.</li>
+    <li style="margin:8px 0;"><strong>Real apps prove frameworks.</strong> After extracting, rebuild AgriCoop ERP using the framework. If you can't rebuild your own app on your own framework, it's not ready.</li>
+    <li style="margin:8px 0;"><strong>Three users minimum.</strong> Before calling any component "stable," at least 3 different apps should use it.</li>
+    <li style="margin:8px 0;"><strong>Keep offline sacred.</strong> Every framework feature must work offline. If a feature requires internet, it's optional, never core.</li>
+    <li style="margin:8px 0;"><strong>Amharic first, English second.</strong> The framework's default locale should be Amharic. English is the translation.</li>
+    <li style="margin:8px 0;"><strong>Don't compete with Odoo's strengths.</strong> Odoo is great for European/American businesses. You own Ethiopian + Agricultural + Offline. That's your moat.</li>
+  </ol>
+</div>
+
+<!-- ======================== TIMELINE ======================== -->
+<h2>The Complete Timeline</h2>
+
+<div class="diagram" style="font-size: 9pt;">
+              BUILD                    EXTRACT               SCALE
+          ┌──────────────┐      ┌──────────────────┐    ┌───────────────────┐
+          │              │      │                  │    │                   │
+Year 1-2  │ AgriCoop ERP │      │                  │    │                   │
+          │ in production│      │                  │    │                   │
+          │ with real    │      │                  │    │                   │
+          │ cooperatives │      │                  │    │                   │
+          │              │      │                  │    │                   │
+Year 2-3  │              │ ───► │ Extract Ethio    │    │                   │
+          │              │      │ ERP Framework    │    │                   │
+          │              │      │ Open-source core │    │                   │
+          │              │      │                  │    │                   │
+Year 3-4  │              │      │ NGO & Gov        │ ──►│ Kenya & Rwanda    │
+          │              │      │ deployments      │    │ expansion         │
+          │              │      │                  │    │                   │
+Year 4-5  │              │      │ Module           │    │ Tanzania & Uganda │
+          │              │      │ marketplace      │    │ 500+ certified    │
+          │              │      │                  │    │ developers        │
+          │              │      │                  │    │                   │
+Year 5-7  │              │      │                  │    │ Pan-African ERP   │
+          │              │      │                  │    │ framework leader  │
+          │              │      │                  │    │ $5M-14M revenue   │
+          └──────────────┘      └──────────────────┘    └───────────────────┘
+
+              But it all starts with ONE THING: build AgriCoop ERP.
+</div>
+
+<!-- ======================== FOOTER ======================== -->
+<div class="footer">
+  <p><strong>Ethio ERP Framework — Extraction & Market Expansion Guide</strong></p>
+  <p>Version 1.0 &nbsp;|&nbsp; May 2026 &nbsp;|&nbsp; Confidential</p>
+  <p style="margin-top: 10px; font-size: 8pt;">
+    This document should be revisited after AgriCoop ERP reaches production.<br>
+    Many decisions will become clearer once you've built the actual application.<br>
+    The market expansion and East Africa sections are strategic direction — validate against reality as you grow.
+  </p>
+</div>
+
+</body>
+</html>

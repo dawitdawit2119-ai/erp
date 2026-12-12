@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriCoop ERP - SDLC Documentation</title>
+<style>
+  @media print {
+    body { margin: 0; font-size: 11px; }
+    .page-break { page-break-before: always; }
+    table { page-break-inside: avoid; }
+    .print-btn { display: none; }
+    .diagram-box { font-size: 10px; }
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #fff;
+  }
+  .cover {
+    text-align: center;
+    padding: 100px 40px;
+    border: 3px solid #0d47a1;
+    margin-bottom: 60px;
+  }
+  .cover h1 { font-size: 34px; color: #0d47a1; margin-bottom: 10px; }
+  .cover h2 { font-size: 20px; color: #1565c0; font-weight: 400; margin-bottom: 30px; }
+  .cover .subtitle { font-size: 15px; color: #555; margin-bottom: 5px; }
+  .cover .date { font-size: 13px; color: #888; margin-top: 30px; }
+  h1 { color: #0d47a1; border-bottom: 2px solid #0d47a1; padding-bottom: 8px; font-size: 24px; margin-top: 50px; }
+  h2 { color: #1565c0; font-size: 19px; margin-top: 35px; }
+  h3 { color: #1976d2; font-size: 16px; margin-top: 25px; }
+  h4 { color: #1e88e5; font-size: 14px; margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th { background: #e3f2fd; color: #0d47a1; padding: 8px 10px; text-align: left; border: 1px solid #bbdefb; font-weight: 600; }
+  td { padding: 7px 10px; border: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) { background: #fafafa; }
+  .diagram-box {
+    background: #263238;
+    color: #e0e0e0;
+    padding: 18px;
+    border-radius: 6px;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 15px 0;
+  }
+  .diagram-box .comment { color: #78909c; }
+  .diagram-box .keyword { color: #80cbc4; }
+  .diagram-box .actor { color: #ffcc80; }
+  .diagram-box .state { color: #a5d6a7; }
+  .diagram-box .arrow { color: #90caf9; }
+  .info-box {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    padding: 12px 18px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+  }
+  .req-box {
+    background: #f3e5f5;
+    border-left: 4px solid #7b1fa2;
+    padding: 12px 18px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+  }
+  .uc-box {
+    background: #fff8e1;
+    border: 1px solid #ffc107;
+    padding: 15px 18px;
+    margin: 12px 0;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .uc-box h4 { margin-top: 0; color: #f57f17; }
+  .toc {
+    background: #f5f5f5;
+    padding: 25px 35px;
+    border-radius: 8px;
+    margin: 30px 0;
+  }
+  .toc h2 { margin-top: 0; color: #0d47a1; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 4px; font-size: 14px; }
+  .toc a { color: #1565c0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  ul, ol { padding-left: 25px; }
+  li { margin-bottom: 3px; }
+  .print-btn {
+    position: fixed; bottom: 30px; right: 30px;
+    background: #0d47a1; color: white; border: none;
+    padding: 14px 28px; font-size: 16px; border-radius: 50px;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000;
+  }
+  .print-btn:hover { background: #1565c0; }
+  .version-table td:first-child { font-weight: 600; width: 120px; }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF</button>
+
+<!-- ===================== COVER PAGE ===================== -->
+<div class="cover">
+  <h1>AgriCoop ERP</h1>
+  <h2>Software Development Life Cycle (SDLC) Documentation</h2>
+  <p class="subtitle">Software Requirements Specification (SRS)</p>
+  <p class="subtitle">Use Case Analysis &bull; State Diagrams &bull; Sequence Diagrams</p>
+  <p class="subtitle">System Architecture &bull; Data Flow &bull; ERD &bull; Class Diagrams</p>
+  <p class="date">Document Version: 2.0</p>
+  <p class="date">Date: Ginbot 12, 2018 E.C. (May 20, 2026 G.C.)</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ===================== DOCUMENT CONTROL ===================== -->
+<h1>Document Control</h1>
+<table class="version-table">
+  <tr><td>Document Title</td><td>AgriCoop ERP &mdash; SDLC Documentation</td></tr>
+  <tr><td>Version</td><td>2.0</td></tr>
+  <tr><td>Date</td><td>Ginbot 12, 2018 E.C. / May 20, 2026 G.C.</td></tr>
+  <tr><td>Status</td><td>Draft</td></tr>
+  <tr><td>Classification</td><td>Confidential</td></tr>
+</table>
+
+<h2>Revision History</h2>
+<table>
+  <tr><th>Version</th><th>Date</th><th>Author</th><th>Description</th></tr>
+  <tr><td>1.0</td><td>2026-05-20</td><td>AgriCoop Team</td><td>Initial draft &mdash; complete SDLC documentation</td></tr>
+  <tr><td>2.0</td><td>2026-05-20</td><td>AgriCoop Team</td><td>Added 10 new modules: Credit, Transport, Quality Lab, Market Intelligence, Union Management, AI, Complaints, Sustainability, Insurance, Documents</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ===================== TABLE OF CONTENTS ===================== -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#srs">Software Requirements Specification (SRS)</a>
+      <ol>
+        <li>Introduction &amp; Purpose</li>
+        <li>Functional Requirements</li>
+        <li>Non-Functional Requirements</li>
+        <li>System Constraints</li>
+        <li>Assumptions &amp; Dependencies</li>
+      </ol>
+    </li>
+    <li><a href="#usecase">Use Case Analysis</a>
+      <ol>
+        <li>Actor Identification</li>
+        <li>Use Case Diagram</li>
+        <li>Use Case Specifications</li>
+      </ol>
+    </li>
+    <li><a href="#activity">Activity Diagrams</a></li>
+    <li><a href="#sequence">Sequence Diagrams</a></li>
+    <li><a href="#state">State Diagrams</a></li>
+    <li><a href="#architecture">System Architecture</a>
+      <ol>
+        <li>High-Level Architecture</li>
+        <li>Component Diagram</li>
+        <li>Deployment Diagram</li>
+        <li>Technology Stack</li>
+      </ol>
+    </li>
+    <li><a href="#dfd">Data Flow Diagrams (DFD)</a></li>
+    <li><a href="#erd">Entity Relationship Diagram (ERD)</a></li>
+    <li><a href="#class">Class Diagrams</a></li>
+    <li><a href="#data">Data Dictionary</a></li>
+    <li><a href="#api">API Specification</a></li>
+    <li><a href="#testing">Test Plan</a></li>
+  </ol>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                1. SOFTWARE REQUIREMENTS SPECIFICATION          -->
+<!-- ============================================================ -->
+<h1 id="srs">1. Software Requirements Specification (SRS)</h1>
+
+<h2>1.1 Introduction &amp; Purpose</h2>
+<p>This SRS document defines the functional and non-functional requirements for AgriCoop ERP &mdash; an integrated enterprise resource planning system for Ethiopian agricultural cooperatives and commercial farms. The system digitizes the entire agricultural value chain from farmer registration through export documentation.</p>
+
+<h3>1.1.1 Scope</h3>
+<p>The system encompasses 15 modules: Member Management, Produce Collection, Inventory &amp; Warehouse, Farm &amp; Plot Management, Worker Management, Financial Management, HR &amp; Payroll, Sales &amp; Contracts, Export Management, Farmer Portal (SMS/USSD), Buyer Portal, Governance &amp; Compliance, Dashboard &amp; Analytics, Equipment Management, and Certification Management.</p>
+
+<h3>1.1.2 Definitions &amp; Acronyms</h3>
+<table>
+  <tr><th>Term</th><th>Definition</th></tr>
+  <tr><td>ERCA</td><td>Ethiopian Revenue and Customs Authority</td></tr>
+  <tr><td>EUDR</td><td>EU Deforestation Regulation (2023/1115)</td></tr>
+  <tr><td>ECX</td><td>Ethiopia Commodity Exchange</td></tr>
+  <tr><td>ETB</td><td>Ethiopian Birr (currency)</td></tr>
+  <tr><td>USSD</td><td>Unstructured Supplementary Service Data (phone-based menu)</td></tr>
+  <tr><td>IVR</td><td>Interactive Voice Response</td></tr>
+  <tr><td>Fayda</td><td>Ethiopia's national biometric digital ID system</td></tr>
+  <tr><td>WHT</td><td>Withholding Tax</td></tr>
+  <tr><td>VAT</td><td>Value Added Tax</td></tr>
+  <tr><td>PSSSA</td><td>Private Sector Social Security Agency (pension)</td></tr>
+  <tr><td>CLU</td><td>Coffee Liquoring Unit (quality certificate)</td></tr>
+  <tr><td>ECTA</td><td>Ethiopian Coffee and Tea Authority</td></tr>
+</table>
+
+<h2>1.2 Functional Requirements</h2>
+
+<h3>FR-100: Member Management</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-101</td><td>System shall register members with name (Ge'ez script), Fayda ID, phone, kebele, woreda, and zone</td><td>Must</td></tr>
+  <tr><td>FR-102</td><td>System shall record member land plots with GPS coordinates (polygon) for EUDR traceability</td><td>Must</td></tr>
+  <tr><td>FR-103</td><td>System shall track member share/equity contributions and calculate dividends</td><td>Must</td></tr>
+  <tr><td>FR-104</td><td>System shall generate and print membership cards with QR code</td><td>Should</td></tr>
+  <tr><td>FR-105</td><td>System shall manage membership status transitions: active, inactive, suspended, deceased</td><td>Must</td></tr>
+  <tr><td>FR-106</td><td>System shall set and enforce per-member credit limits for input distribution</td><td>Must</td></tr>
+  <tr><td>FR-107</td><td>System shall support member search by name (Amharic), ID, phone number, or Fayda scan</td><td>Must</td></tr>
+  <tr><td>FR-108</td><td>System shall record family/dependent information for inheritance and transfer</td><td>Should</td></tr>
+</table>
+
+<h3>FR-200: Produce Collection &amp; Tracking</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-201</td><td>System shall record produce delivery: farmer ID, weight, grade, crop type, date</td><td>Must</td></tr>
+  <tr><td>FR-202</td><td>System shall support digital scale integration (USB/Bluetooth) for auto weight capture</td><td>Should</td></tr>
+  <tr><td>FR-203</td><td>System shall assign unique lot/batch number to each delivery for traceability</td><td>Must</td></tr>
+  <tr><td>FR-204</td><td>System shall print receipt in Amharic with farmer name, date, weight, grade, estimated payment</td><td>Must</td></tr>
+  <tr><td>FR-205</td><td>System shall auto-send SMS confirmation to farmer upon produce delivery</td><td>Must</td></tr>
+  <tr><td>FR-206</td><td>System shall calculate estimated payment using current price per kg per grade</td><td>Must</td></tr>
+  <tr><td>FR-207</td><td>System shall support quality grading with visual photo reference guide</td><td>Must</td></tr>
+  <tr><td>FR-208</td><td>System shall generate daily collection summary: total kg, by grade, by farmer count</td><td>Must</td></tr>
+  <tr><td>FR-209</td><td>System shall manage harvest seasons with open/close dates</td><td>Must</td></tr>
+  <tr><td>FR-210</td><td>System shall support produce collection workflow entirely offline</td><td>Must</td></tr>
+  <tr><td>FR-211</td><td>System shall log and track quality/weight disputes with resolution workflow</td><td>Should</td></tr>
+</table>
+
+<h3>FR-300: Inventory &amp; Warehouse Management</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-301</td><td>System shall manage multiple warehouses with location, capacity, and type</td><td>Must</td></tr>
+  <tr><td>FR-302</td><td>System shall verify weight at receiving against weight at dispatch and flag discrepancies</td><td>Must</td></tr>
+  <tr><td>FR-303</td><td>System shall track processing stages with input/output weight and conversion ratios</td><td>Must</td></tr>
+  <tr><td>FR-304</td><td>System shall manage input inventory (seeds, fertilizer, chemicals) with expiry tracking</td><td>Must</td></tr>
+  <tr><td>FR-305</td><td>System shall support stock transfers between warehouses with documentation</td><td>Must</td></tr>
+  <tr><td>FR-306</td><td>System shall record and categorize stock losses (spoilage, theft, shrinkage)</td><td>Must</td></tr>
+  <tr><td>FR-307</td><td>System shall support physical stock count reconciliation</td><td>Should</td></tr>
+  <tr><td>FR-308</td><td>System shall maintain full lot traceability: farm plot &rarr; farmer &rarr; lot &rarr; warehouse &rarr; export</td><td>Must</td></tr>
+</table>
+
+<h3>FR-400: Farm &amp; Plot Management (Commercial Farm Mode)</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-401</td><td>System shall register farms with plots defined by GPS polygons</td><td>Must</td></tr>
+  <tr><td>FR-402</td><td>System shall record field activities per plot: planting, fertilizing, spraying, weeding, irrigation</td><td>Must</td></tr>
+  <tr><td>FR-403</td><td>System shall track input usage per plot for certification compliance</td><td>Must</td></tr>
+  <tr><td>FR-404</td><td>System shall record harvest per plot with yield per hectare calculation</td><td>Must</td></tr>
+  <tr><td>FR-405</td><td>System shall calculate production cost per kg of finished product</td><td>Must</td></tr>
+  <tr><td>FR-406</td><td>System shall compare season-over-season yield and cost per plot</td><td>Should</td></tr>
+</table>
+
+<h3>FR-500: Financial Management</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-501</td><td>System shall maintain double-entry bookkeeping with pre-configured Ethiopian chart of accounts</td><td>Must</td></tr>
+  <tr><td>FR-502</td><td>System shall maintain individual farmer accounts: produce value, input credits, payments, balance</td><td>Must</td></tr>
+  <tr><td>FR-503</td><td>System shall calculate and process farmer payments with deductions (inputs, loans, service charge)</td><td>Must</td></tr>
+  <tr><td>FR-504</td><td>System shall integrate with Telebirr, CBE Birr for digital payments</td><td>Must</td></tr>
+  <tr><td>FR-505</td><td>System shall auto-calculate VAT (15%) on taxable sales and purchases</td><td>Must</td></tr>
+  <tr><td>FR-506</td><td>System shall auto-calculate WHT (2%) and generate WHT certificates</td><td>Must</td></tr>
+  <tr><td>FR-507</td><td>System shall generate monthly VAT return in ERCA-compatible format</td><td>Must</td></tr>
+  <tr><td>FR-508</td><td>System shall support multi-currency (ETB, USD, EUR) with exchange rate tracking</td><td>Must</td></tr>
+  <tr><td>FR-509</td><td>System shall track forex compliance: 50% conversion rule for exporters</td><td>Must</td></tr>
+  <tr><td>FR-510</td><td>System shall manage loans (borrowing and lending) with repayment schedules</td><td>Must</td></tr>
+  <tr><td>FR-511</td><td>System shall generate financial statements: balance sheet, income statement, cash flow</td><td>Must</td></tr>
+  <tr><td>FR-512</td><td>System shall support bank reconciliation</td><td>Must</td></tr>
+  <tr><td>FR-513</td><td>System shall use Ethiopian fiscal year (Hamle 1 &ndash; Sene 30) as primary</td><td>Must</td></tr>
+</table>
+
+<h3>FR-600: HR &amp; Payroll</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-601</td><td>System shall calculate income tax using July 2025 Ethiopian tax brackets (6 brackets, 0-35%)</td><td>Must</td></tr>
+  <tr><td>FR-602</td><td>System shall calculate pension: 7% employee + 11% employer on gross up to 15,000 ETB</td><td>Must</td></tr>
+  <tr><td>FR-603</td><td>System shall generate Amharic payslips</td><td>Must</td></tr>
+  <tr><td>FR-604</td><td>System shall support piece-rate worker payment calculation (per kg harvested)</td><td>Must</td></tr>
+  <tr><td>FR-605</td><td>System shall calculate overtime per Labour Proclamation 1156/2019</td><td>Must</td></tr>
+  <tr><td>FR-606</td><td>System shall track employee attendance, leave balances, and leave requests</td><td>Must</td></tr>
+</table>
+
+<h3>FR-700: Sales &amp; Contract Management</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-701</td><td>System shall maintain buyer registry with TIN verification</td><td>Must</td></tr>
+  <tr><td>FR-702</td><td>System shall display available stock to registered buyers in real-time</td><td>Must</td></tr>
+  <tr><td>FR-703</td><td>System shall support purchase order and counter-offer negotiation workflow</td><td>Must</td></tr>
+  <tr><td>FR-704</td><td>System shall generate digital sales contracts with all terms</td><td>Must</td></tr>
+  <tr><td>FR-705</td><td>System shall generate invoices in Amharic and English with VAT/WHT</td><td>Must</td></tr>
+  <tr><td>FR-706</td><td>System shall track payment status: pending, partial, complete, overdue</td><td>Must</td></tr>
+  <tr><td>FR-707</td><td>System shall support recurring/standing supply orders</td><td>Should</td></tr>
+</table>
+
+<h3>FR-800: Export Management</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-801</td><td>System shall generate EUDR traceability reports with GPS coordinates of all contributing farms</td><td>Must</td></tr>
+  <tr><td>FR-802</td><td>System shall track all 20 export document steps with status (pending/applied/received)</td><td>Must</td></tr>
+  <tr><td>FR-803</td><td>System shall auto-generate commercial invoice, packing list from sales contract</td><td>Must</td></tr>
+  <tr><td>FR-804</td><td>System shall track shipping: warehouse &rarr; dry port &rarr; Djibouti port &rarr; vessel</td><td>Must</td></tr>
+  <tr><td>FR-805</td><td>System shall record container number, seal number, vessel name, Bill of Lading</td><td>Must</td></tr>
+  <tr><td>FR-806</td><td>System shall alert when export document deadlines are approaching or overdue</td><td>Must</td></tr>
+</table>
+
+<h3>FR-900: Farmer Portal</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-901</td><td>System shall provide USSD interface for farmer balance inquiry</td><td>Must</td></tr>
+  <tr><td>FR-902</td><td>System shall send automatic SMS for: delivery confirmation, payment, season announcements</td><td>Must</td></tr>
+  <tr><td>FR-903</td><td>System shall support USSD menu in Amharic, Oromiffa, and Tigrinya</td><td>Must</td></tr>
+  <tr><td>FR-904</td><td>System shall provide IVR (voice) interface for illiterate farmers</td><td>Could</td></tr>
+</table>
+
+<h3>FR-1000: Agricultural Credit & Advance Payments</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1001</td><td>System shall calculate farmer credit score based on delivery history, repayment record, land size, and tenure</td><td>Must</td></tr>
+  <tr><td>FR-1002</td><td>System shall issue advance payments with configurable credit limits per score tier</td><td>Must</td></tr>
+  <tr><td>FR-1003</td><td>System shall automatically deduct outstanding advances from farmer payments at collection</td><td>Must</td></tr>
+  <tr><td>FR-1004</td><td>System shall track input credits (seeds, fertilizer) distributed to farmers with repayment schedule</td><td>Must</td></tr>
+  <tr><td>FR-1005</td><td>System shall send SMS reminders for overdue repayments and escalate after configurable period</td><td>Should</td></tr>
+  <tr><td>FR-1006</td><td>System shall generate credit portfolio reports: aging analysis, default rate, collection efficiency</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1100: Transport & Logistics</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1101</td><td>System shall maintain a vehicle registry with capacity, condition, and maintenance schedule</td><td>Must</td></tr>
+  <tr><td>FR-1102</td><td>System shall create trip plans with origin, destination, driver, and loading manifest</td><td>Must</td></tr>
+  <tr><td>FR-1103</td><td>System shall verify weight at destination and flag discrepancies from loading manifest</td><td>Must</td></tr>
+  <tr><td>FR-1104</td><td>System shall track fuel consumption per vehicle and calculate cost per quintal transported</td><td>Should</td></tr>
+  <tr><td>FR-1105</td><td>System shall support optional GPS tracking via driver's mobile phone</td><td>Could</td></tr>
+  <tr><td>FR-1106</td><td>System shall allocate transport costs to lots/contracts for margin analysis</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1200: Quality Lab & Cupping</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1201</td><td>System shall register quality samples linked to lots, farms, and farmers for traceability</td><td>Must</td></tr>
+  <tr><td>FR-1202</td><td>System shall record moisture testing, defect counts, and screen size grading</td><td>Must</td></tr>
+  <tr><td>FR-1203</td><td>System shall support full SCA cupping scorecard (11 attributes, 100-point scale)</td><td>Must</td></tr>
+  <tr><td>FR-1204</td><td>System shall auto-assign ECX grade (1-9) based on physical and cup quality scores</td><td>Must</td></tr>
+  <tr><td>FR-1205</td><td>System shall generate printable quality certificates linked to lot traceability</td><td>Must</td></tr>
+  <tr><td>FR-1206</td><td>System shall analyze quality trends by farmer, region, altitude, and season</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1300: Market Intelligence</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1301</td><td>System shall import daily ECX commodity prices automatically</td><td>Must</td></tr>
+  <tr><td>FR-1302</td><td>System shall track international commodity prices (ICO coffee, global sesame)</td><td>Should</td></tr>
+  <tr><td>FR-1303</td><td>System shall send SMS price alerts when prices cross configured thresholds</td><td>Should</td></tr>
+  <tr><td>FR-1304</td><td>System shall display price trend charts with historical data</td><td>Should</td></tr>
+  <tr><td>FR-1305</td><td>System shall calculate margin based on current market price vs. cooperative cost basis</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1400: Cooperative Union & Federation</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1401</td><td>System shall provide union-level dashboard aggregating all member cooperatives' metrics</td><td>Must</td></tr>
+  <tr><td>FR-1402</td><td>System shall show aggregated inventory across all cooperatives by commodity and grade</td><td>Must</td></tr>
+  <tr><td>FR-1403</td><td>System shall track inter-cooperative produce transfers with full documentation</td><td>Must</td></tr>
+  <tr><td>FR-1404</td><td>System shall generate consolidated financial reports across member cooperatives</td><td>Must</td></tr>
+  <tr><td>FR-1405</td><td>System shall manage union-level export contracts with allocation across cooperatives</td><td>Must</td></tr>
+  <tr><td>FR-1406</td><td>System shall rank cooperatives by delivery volume, quality, and financial health</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1500: AI-Powered Features</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1501</td><td>System shall predict expected harvest yields per farmer/region using historical data</td><td>Could</td></tr>
+  <tr><td>FR-1502</td><td>System shall detect anomalous patterns (weight spikes, grade disputes, unusual payments)</td><td>Should</td></tr>
+  <tr><td>FR-1503</td><td>System shall forecast commodity prices based on historical trends and seasonal patterns</td><td>Could</td></tr>
+  <tr><td>FR-1504</td><td>System shall predict farmer churn risk based on delivery patterns and payment satisfaction</td><td>Could</td></tr>
+  <tr><td>FR-1505</td><td>System shall generate anomaly alerts when data deviates from expected patterns</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1600: Complaint & Dispute Resolution</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1601</td><td>System shall allow farmers to submit complaints via USSD (e.g., *123*3#)</td><td>Must</td></tr>
+  <tr><td>FR-1602</td><td>System shall categorize complaints (weight, grade, payment, input, other) and auto-assign to responsible person</td><td>Must</td></tr>
+  <tr><td>FR-1603</td><td>System shall auto-escalate unresolved complaints: 48hr to manager, 7 days to union</td><td>Must</td></tr>
+  <tr><td>FR-1604</td><td>System shall send SMS to farmer when complaint is resolved with summary of action</td><td>Must</td></tr>
+  <tr><td>FR-1605</td><td>System shall provide complaint analytics dashboard: volume, categories, resolution time, recurring issues</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1700: Sustainability & Carbon Credits</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1701</td><td>System shall record shade tree count, species, and canopy coverage per farm plot</td><td>Should</td></tr>
+  <tr><td>FR-1702</td><td>System shall calculate carbon footprint per lot (farm, transport, processing emissions)</td><td>Should</td></tr>
+  <tr><td>FR-1703</td><td>System shall track carbon credit certification process: baseline, verification, issuance</td><td>Could</td></tr>
+  <tr><td>FR-1704</td><td>System shall generate sustainability reports for international buyers (Rainforest Alliance, Fair Trade)</td><td>Should</td></tr>
+  <tr><td>FR-1705</td><td>System shall assign per-farmer sustainability score based on practices and environmental data</td><td>Could</td></tr>
+</table>
+
+<h3>FR-1800: Crop Insurance</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1801</td><td>System shall manage farmer insurance enrollment through the cooperative with bulk enrollment</td><td>Should</td></tr>
+  <tr><td>FR-1802</td><td>System shall track insurance premium payments and optionally deduct from farmer payments</td><td>Should</td></tr>
+  <tr><td>FR-1803</td><td>System shall submit crop loss claims with supporting evidence (photos, GPS, loss estimate)</td><td>Should</td></tr>
+  <tr><td>FR-1804</td><td>System shall receive and record weather-index insurance automatic payouts via provider API</td><td>Could</td></tr>
+  <tr><td>FR-1805</td><td>System shall track claim status from submission through assessment to payout</td><td>Should</td></tr>
+</table>
+
+<h3>FR-1900: Document & ID Management</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>FR-1901</td><td>System shall capture and store farmer ID cards, land certificates via phone camera</td><td>Must</td></tr>
+  <tr><td>FR-1902</td><td>System shall cross-reference land certificates with GPS plot data for EUDR compliance</td><td>Must</td></tr>
+  <tr><td>FR-1903</td><td>System shall store all contracts, certifications, and receipts digitally with search capability</td><td>Must</td></tr>
+  <tr><td>FR-1904</td><td>System shall alert 90/60/30 days before any document or certification expires</td><td>Should</td></tr>
+  <tr><td>FR-1905</td><td>System shall cache documents locally on device for offline access with sync</td><td>Must</td></tr>
+</table>
+
+<h2>1.3 Non-Functional Requirements</h2>
+
+<table>
+  <tr><th>ID</th><th>Category</th><th>Requirement</th></tr>
+  <tr><td>NFR-01</td><td>Performance</td><td>Offline transaction recording shall complete within 3 seconds</td></tr>
+  <tr><td>NFR-02</td><td>Performance</td><td>Web dashboard shall load within 5 seconds on 3G connection</td></tr>
+  <tr><td>NFR-03</td><td>Performance</td><td>SMS delivery shall occur within 30 seconds of triggering event</td></tr>
+  <tr><td>NFR-04</td><td>Scalability</td><td>System shall support 100+ cooperatives and 500,000+ farmer records</td></tr>
+  <tr><td>NFR-05</td><td>Scalability</td><td>System shall support 500+ concurrent users per cooperative instance</td></tr>
+  <tr><td>NFR-06</td><td>Availability</td><td>Cloud services shall maintain 99.5% uptime</td></tr>
+  <tr><td>NFR-07</td><td>Availability</td><td>Core features shall function 100% offline with eventual sync</td></tr>
+  <tr><td>NFR-08</td><td>Security</td><td>All data shall be encrypted at rest (AES-256) and in transit (TLS 1.3)</td></tr>
+  <tr><td>NFR-09</td><td>Security</td><td>System shall enforce role-based access control (RBAC) with 12 roles</td></tr>
+  <tr><td>NFR-10</td><td>Security</td><td>All transactions shall have immutable audit trail (user, timestamp, action, before/after)</td></tr>
+  <tr><td>NFR-11</td><td>Usability</td><td>Clerk interface shall use icon-based UI operable with minimal literacy</td></tr>
+  <tr><td>NFR-12</td><td>Usability</td><td>System shall support Amharic (Ge'ez script), Oromiffa, Tigrinya, and English</td></tr>
+  <tr><td>NFR-13</td><td>Usability</td><td>Ethiopian calendar shall be the primary date system with Gregorian as secondary</td></tr>
+  <tr><td>NFR-14</td><td>Reliability</td><td>Offline sync shall handle conflict resolution without data loss</td></tr>
+  <tr><td>NFR-15</td><td>Reliability</td><td>System shall perform daily automated backups</td></tr>
+  <tr><td>NFR-16</td><td>Portability</td><td>Clerk app shall run on Android 8.0+ devices with 2GB RAM minimum</td></tr>
+  <tr><td>NFR-17</td><td>Compliance</td><td>System shall comply with ERCA tax regulations (VAT, WHT, income tax)</td></tr>
+  <tr><td>NFR-18</td><td>Compliance</td><td>System shall generate EUDR-compliant traceability data per EU Regulation 2023/1115</td></tr>
+</table>
+
+<h2>1.4 System Constraints</h2>
+<ul>
+  <li>Internet connectivity unreliable in rural Ethiopia (~35% national penetration)</li>
+  <li>Frequent power outages require battery-powered device operation</li>
+  <li>Most farmers are illiterate &mdash; farmer-facing interface limited to SMS/USSD/IVR</li>
+  <li>Foreign exchange restrictions limit international software/service purchases</li>
+  <li>Telebirr and CBE Birr API availability and reliability</li>
+  <li>Device constraints: clerks use low-end Android tablets/phones</li>
+</ul>
+
+<h2>1.5 Assumptions &amp; Dependencies</h2>
+<ul>
+  <li>Telebirr/CBE Birr APIs are available for integration</li>
+  <li>SMS gateway service is available in Ethiopia (e.g., Africa's Talking, Twilio alternative)</li>
+  <li>USSD service can be provisioned through Ethio Telecom</li>
+  <li>Cooperatives have at least one literate staff member (clerk) with a smartphone or tablet</li>
+  <li>GPS capability available on clerk's mobile device for plot coordinate capture</li>
+  <li>Ethiopian tax law brackets as of July 2025 Proclamation 1395/2025 remain current</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                2. USE CASE ANALYSIS                           -->
+<!-- ============================================================ -->
+<h1 id="usecase">2. Use Case Analysis</h1>
+
+<h2>2.1 Actor Identification</h2>
+
+<table>
+  <tr><th>Actor</th><th>Type</th><th>Description</th></tr>
+  <tr><td>Farmer</td><td>Primary (External)</td><td>Cooperative member who delivers produce and receives payments. Interacts via SMS/USSD only.</td></tr>
+  <tr><td>Clerk</td><td>Primary (Internal)</td><td>Cooperative staff who records produce collection, registers members, distributes inputs.</td></tr>
+  <tr><td>Warehouse Keeper</td><td>Primary (Internal)</td><td>Manages warehouse stock, receiving, processing stages, and dispatching.</td></tr>
+  <tr><td>Cooperative Manager</td><td>Primary (Internal)</td><td>Oversees operations, approves payments, sets prices, manages staff.</td></tr>
+  <tr><td>Accountant</td><td>Primary (Internal)</td><td>Manages finances, payroll, tax filing, bank reconciliation.</td></tr>
+  <tr><td>Union Admin</td><td>Primary (Internal)</td><td>Oversees multiple cooperatives, consolidates exports, distributes revenue.</td></tr>
+  <tr><td>Farm Manager</td><td>Primary (Internal)</td><td>Manages commercial farm plots, activities, workers, and harvest.</td></tr>
+  <tr><td>Field Supervisor</td><td>Primary (Internal)</td><td>Records daily field activities, worker attendance, harvest data.</td></tr>
+  <tr><td>Buyer (Exporter)</td><td>Primary (External)</td><td>Purchases produce for international market, manages export documentation.</td></tr>
+  <tr><td>Buyer (Local)</td><td>Primary (External)</td><td>Purchases produce for domestic market consumption.</td></tr>
+  <tr><td>Government Inspector</td><td>Secondary (External)</td><td>Read-only access for tax audit, cooperative compliance inspection.</td></tr>
+  <tr><td>System Admin</td><td>Supporting (Internal)</td><td>Manages system configuration, user accounts, permissions.</td></tr>
+  <tr><td>Telebirr API</td><td>System (External)</td><td>External payment processing system.</td></tr>
+  <tr><td>SMS Gateway</td><td>System (External)</td><td>External SMS/USSD delivery system.</td></tr>
+  <tr><td>ERCA System</td><td>System (External)</td><td>External tax authority system for compliance.</td></tr>
+</table>
+
+<h2>2.2 Use Case Diagram</h2>
+
+<div class="diagram-box">
+                          AgriCoop ERP System Boundary
+ ╔══════════════════════════════════════════════════════════════════════════╗
+ ║                                                                         ║
+ ║  ┌──────────────────────────── COOPERATIVE MODE ───────────────────────┐ ║
+ ║  │                                                                     │ ║
+ ║  │  (UC-01) Register Member ◄────────── Clerk                         │ ║
+ ║  │  (UC-02) Collect Produce ◄────────── Clerk                         │ ║
+ ║  │  (UC-03) Distribute Inputs ◄──────── Clerk                         │ ║
+ ║  │  (UC-04) Pay Farmer ◄──────────────── Accountant / Manager         │ ║
+ ║  │  (UC-05) Record Sale ◄────────────── Accountant                    │ ║
+ ║  │  (UC-06) Manage Season ◄───────────── Manager                      │ ║
+ ║  │  (UC-07) Set Produce Price ◄──────── Manager                       │ ║
+ ║  │  (UC-08) Approve Payment ◄────────── Manager                       │ ║
+ ║  │  (UC-09) Calculate Dividend ◄─────── Accountant                    │ ║
+ ║  │  (UC-10) Record Governance ◄──────── Manager                       │ ║
+ ║  │                                                                     │ ║
+ ║  └─────────────────────────────────────────────────────────────────────┘ ║
+ ║                                                                         ║
+ ║  ┌───────────────────────── COMMERCIAL FARM MODE ─────────────────────┐ ║
+ ║  │                                                                     │ ║
+ ║  │  (UC-11) Manage Farm Plots ◄──────── Farm Manager                  │ ║
+ ║  │  (UC-12) Record Field Activity ◄──── Field Supervisor              │ ║
+ ║  │  (UC-13) Record Harvest ◄─────────── Field Supervisor              │ ║
+ ║  │  (UC-14) Manage Workers ◄─────────── Farm Manager                  │ ║
+ ║  │  (UC-15) Analyze Production Cost ◄── Farm Manager                  │ ║
+ ║  │  (UC-16) Manage Certifications ◄──── Farm Manager                  │ ║
+ ║  │  (UC-17) Manage Equipment ◄────────── Farm Manager                 │ ║
+ ║  │                                                                     │ ║
+ ║  └─────────────────────────────────────────────────────────────────────┘ ║
+ ║                                                                         ║
+ ║  ┌──────────────────────────── SHARED MODULES ────────────────────────┐ ║
+ ║  │                                                                     │ ║
+ ║  │  (UC-18) Manage Inventory ◄───────── Warehouse Keeper              │ ║
+ ║  │  (UC-19) Process Produce ◄────────── Warehouse Keeper              │ ║
+ ║  │  (UC-20) Process Payroll ◄────────── Accountant                    │ ║
+ ║  │  (UC-21) File Tax Return ◄────────── Accountant                    │ ║
+ ║  │  (UC-22) Reconcile Bank ◄─────────── Accountant                    │ ║
+ ║  │  (UC-23) Manage Loan ◄────────────── Accountant                    │ ║
+ ║  │  (UC-24) Generate Reports ◄────────── Manager / Accountant         │ ║
+ ║  │                                                                     │ ║
+ ║  │  (UC-25) Browse Stock ◄──────────── Buyer                          │ ║
+ ║  │  (UC-26) Place Purchase Order ◄──── Buyer                          │ ║
+ ║  │  (UC-27) Negotiate Price ◄────────── Buyer / Manager               │ ║
+ ║  │  (UC-28) Sign Contract ◄───────────── Buyer / Manager              │ ║
+ ║  │  (UC-29) Track Export Docs ◄──────── Buyer / Union Admin           │ ║
+ ║  │  (UC-30) Generate EUDR Report ◄──── Union Admin / Farm Manager     │ ║
+ ║  │  (UC-31) Track Shipment ◄─────────── Buyer                         │ ║
+ ║  │                                                                     │ ║
+ ║  │  (UC-32) Check Balance (USSD) ◄──── Farmer                         │ ║
+ ║  │  (UC-33) View Deliveries (USSD) ◄── Farmer                         │ ║
+ ║  │  (UC-34) Inspect Compliance ◄─────── Government Inspector          │ ║
+ ║  │                                                                     │ ║
+ ║  │  (UC-35) View Dashboard ◄─────────── Manager / Union Admin         │ ║
+ ║  │  (UC-36) Manage Users ◄──────────── System Admin                   │ ║
+ ║  │                                                                     │ ║
+ ║  └─────────────────────────────────────────────────────────────────────┘ ║
+ ╚═════════════════════════════════════════════════════════════════════════╝
+
+ External Systems:
+   [Telebirr API] ──── used by UC-04, UC-20
+   [SMS Gateway]  ──── used by UC-02, UC-04, UC-32, UC-33
+   [ERCA System]  ──── used by UC-21
+   [ECX]          ──── used by UC-07
+</div>
+
+<h2>2.3 Use Case Specifications</h2>
+
+<!-- UC-01 -->
+<div class="uc-box">
+  <h4>UC-01: Register New Member</h4>
+  <table>
+    <tr><td><strong>Actor</strong></td><td>Clerk</td></tr>
+    <tr><td><strong>Precondition</strong></td><td>Clerk is logged in. Farmer is present with ID and land documents.</td></tr>
+    <tr><td><strong>Trigger</strong></td><td>Farmer requests to join cooperative.</td></tr>
+    <tr><td><strong>Main Flow</strong></td><td>
+      1. Clerk selects "Register Member"<br>
+      2. Clerk scans Fayda ID or enters farmer details manually<br>
+      3. System validates no duplicate member exists<br>
+      4. Clerk enters land plot details with GPS coordinates<br>
+      5. Clerk records membership fee and share contribution payment<br>
+      6. System generates unique member ID (COOP-YYYY-NNNN)<br>
+      7. System saves record and prints membership card<br>
+      8. System sends SMS confirmation to farmer
+    </td></tr>
+    <tr><td><strong>Alternative Flow</strong></td><td>
+      3a. Duplicate detected: System shows existing member record, asks clerk to confirm or cancel<br>
+      4a. GPS not available: Clerk enters approximate coordinates manually, flags for later GPS capture
+    </td></tr>
+    <tr><td><strong>Exception Flow</strong></td><td>
+      E1. Offline: System saves locally, queues SMS for when connectivity returns<br>
+      E2. Printer unavailable: System marks card as "pending print"
+    </td></tr>
+    <tr><td><strong>Postcondition</strong></td><td>Member is registered with active status. Farmer has membership card and SMS.</td></tr>
+  </table>
+</div>
+
+<!-- UC-02 -->
+<div class="uc-box">
+  <h4>UC-02: Collect Produce</h4>
+  <table>
+    <tr><td><strong>Actor</strong></td><td>Clerk</td></tr>
+    <tr><td><strong>Precondition</strong></td><td>Active harvest season exists. Farmer is a registered member.</td></tr>
+    <tr><td><strong>Trigger</strong></td><td>Farmer arrives with produce at collection point.</td></tr>
+    <tr><td><strong>Main Flow</strong></td><td>
+      1. Clerk identifies farmer (Fayda scan / member ID / name search)<br>
+      2. System displays farmer profile, outstanding balance, and credit status<br>
+      3. Clerk weighs produce (digital scale auto-capture or manual entry)<br>
+      4. Clerk selects quality grade using visual photo reference<br>
+      5. System calculates estimated payment (weight &times; price per grade)<br>
+      6. System assigns lot/batch number (LOT-COOP-SEASON-NNNN)<br>
+      7. Clerk confirms transaction<br>
+      8. System saves record, prints Amharic receipt<br>
+      9. System sends SMS to farmer with delivery details
+    </td></tr>
+    <tr><td><strong>Alternative Flow</strong></td><td>
+      1a. Farmer not found: Clerk can register on the spot (invokes UC-01)<br>
+      3a. Scale not connected: Clerk enters weight manually<br>
+      4a. Grade disputed: Clerk logs dispute (invokes UC-11 dispute workflow)
+    </td></tr>
+    <tr><td><strong>Exception Flow</strong></td><td>
+      E1. Offline: Full workflow executes locally, receipt prints, SMS queued<br>
+      E2. Season closed: System blocks collection with message "Season not active"
+    </td></tr>
+    <tr><td><strong>Postcondition</strong></td><td>Produce recorded with lot number. Farmer has receipt and SMS. Inventory updated.</td></tr>
+    <tr><td><strong>Business Rules</strong></td><td>
+      BR-01: Weight must be &gt; 0 kg<br>
+      BR-02: Grade must be selected from predefined list<br>
+      BR-03: Only active members can deliver produce<br>
+      BR-04: Price applied is the current price at time of delivery (no retroactive changes)
+    </td></tr>
+  </table>
+</div>
+
+<!-- UC-04 -->
+<div class="uc-box">
+  <h4>UC-04: Pay Farmer</h4>
+  <table>
+    <tr><td><strong>Actor</strong></td><td>Accountant, Manager (approver)</td></tr>
+    <tr><td><strong>Precondition</strong></td><td>Farmers have delivered produce. Cooperative has funds available.</td></tr>
+    <tr><td><strong>Trigger</strong></td><td>Manager initiates payment cycle.</td></tr>
+    <tr><td><strong>Main Flow</strong></td><td>
+      1. Accountant selects payment period/season<br>
+      2. System calculates per farmer: produce value - input credits - loans - service charge = net payable<br>
+      3. System generates payment list with all farmers and amounts<br>
+      4. Accountant reviews and submits for approval<br>
+      5. Manager reviews and approves payment batch<br>
+      6. Accountant selects payment method per farmer (Telebirr / bank / cash)<br>
+      7. For Telebirr: System sends batch payment via API<br>
+      8. For bank: System generates bank payment file<br>
+      9. For cash: System generates cash voucher<br>
+      10. System records each payment with reference number<br>
+      11. System sends SMS to each farmer with amount paid<br>
+      12. System creates journal entries (Debit: Farmer Payable, Credit: Bank/Cash)
+    </td></tr>
+    <tr><td><strong>Alternative Flow</strong></td><td>
+      5a. Manager rejects: Returns to accountant with comments for adjustment<br>
+      7a. Telebirr API fails: System marks payment as "failed", retries later or falls back to bank/cash
+    </td></tr>
+    <tr><td><strong>Postcondition</strong></td><td>Farmers paid. Farmer accounts updated. Journal entries created. SMS sent.</td></tr>
+  </table>
+</div>
+
+<!-- UC-26 -->
+<div class="uc-box">
+  <h4>UC-26: Place Purchase Order (Buyer)</h4>
+  <table>
+    <tr><td><strong>Actor</strong></td><td>Buyer (Exporter or Local)</td></tr>
+    <tr><td><strong>Precondition</strong></td><td>Buyer is registered and approved. Stock is available.</td></tr>
+    <tr><td><strong>Trigger</strong></td><td>Buyer wants to purchase produce.</td></tr>
+    <tr><td><strong>Main Flow</strong></td><td>
+      1. Buyer browses available stock on buyer portal<br>
+      2. Buyer filters by: crop type, grade, quantity, location, certification<br>
+      3. Buyer selects desired product and quantity<br>
+      4. Buyer submits purchase order: quantity, offered price, payment terms, delivery date<br>
+      5. System notifies cooperative/union manager<br>
+      6. Manager reviews order<br>
+      7. Manager accepts, counter-offers, or rejects<br>
+      8. If counter-offer: Buyer receives notification, can accept/counter/reject<br>
+      9. Negotiation continues until agreement or cancellation<br>
+      10. Upon agreement: System generates sales contract<br>
+      11. Both parties confirm digitally
+    </td></tr>
+    <tr><td><strong>Postcondition</strong></td><td>Sales contract created. Stock reserved. Both parties notified.</td></tr>
+  </table>
+</div>
+
+<!-- UC-30 -->
+<div class="uc-box">
+  <h4>UC-30: Generate EUDR Traceability Report</h4>
+  <table>
+    <tr><td><strong>Actor</strong></td><td>Union Admin, Farm Manager, Buyer (can request)</td></tr>
+    <tr><td><strong>Precondition</strong></td><td>Export lot prepared with traceable lots linked to farm GPS data.</td></tr>
+    <tr><td><strong>Trigger</strong></td><td>Export shipment being prepared for EU destination.</td></tr>
+    <tr><td><strong>Main Flow</strong></td><td>
+      1. Actor selects export lot and requests EUDR report<br>
+      2. System identifies all warehouse lots in the export shipment<br>
+      3. For each lot, system traces back to collection records<br>
+      4. For each collection, system retrieves farmer's plot GPS coordinates<br>
+      5. System compiles: GPS polygons, quantities per location, chain of custody<br>
+      6. System generates EUDR due diligence statement with:<br>
+      &nbsp;&nbsp;&nbsp;- Exporter details<br>
+      &nbsp;&nbsp;&nbsp;- Product HS code and description<br>
+      &nbsp;&nbsp;&nbsp;- Country of production: Ethiopia<br>
+      &nbsp;&nbsp;&nbsp;- All GPS coordinates/polygons<br>
+      &nbsp;&nbsp;&nbsp;- Deforestation-free declaration<br>
+      &nbsp;&nbsp;&nbsp;- Risk assessment level<br>
+      7. Report generated as PDF and structured data (JSON/XML)
+    </td></tr>
+    <tr><td><strong>Exception Flow</strong></td><td>
+      E1. Missing GPS data for some farmers: System flags incomplete lots and lists farmers needing GPS capture
+    </td></tr>
+    <tr><td><strong>Postcondition</strong></td><td>EUDR report generated and available for download.</td></tr>
+  </table>
+</div>
+
+<!-- UC-32 -->
+<div class="uc-box">
+  <h4>UC-32: Check Balance via USSD (Farmer)</h4>
+  <table>
+    <tr><td><strong>Actor</strong></td><td>Farmer</td></tr>
+    <tr><td><strong>Precondition</strong></td><td>Farmer is registered member with phone number on record.</td></tr>
+    <tr><td><strong>Trigger</strong></td><td>Farmer dials USSD code (*123#) from their phone.</td></tr>
+    <tr><td><strong>Main Flow</strong></td><td>
+      1. Farmer dials *123#<br>
+      2. System presents language menu: 1.Amharic 2.Oromiffa 3.Tigrinya 4.English<br>
+      3. Farmer selects language<br>
+      4. System presents main menu: 1.Balance 2.Deliveries 3.Input Credit 4.Payment Status 5.Help<br>
+      5. Farmer selects "1. Balance"<br>
+      6. System identifies farmer by phone number<br>
+      7. System calculates net balance (total produce value - deductions - payments made)<br>
+      8. System returns USSD response: "Your balance is 4,500 Birr"
+    </td></tr>
+    <tr><td><strong>Alternative Flow</strong></td><td>
+      6a. Phone number not found: System returns "Phone not registered. Contact your cooperative."
+    </td></tr>
+    <tr><td><strong>Postcondition</strong></td><td>Farmer sees their balance on phone screen. No data modified.</td></tr>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                3. ACTIVITY DIAGRAMS                            -->
+<!-- ============================================================ -->
+<h1 id="activity">3. Activity Diagrams</h1>
+
+<h2>3.1 Produce Collection Activity</h2>
+<div class="diagram-box">
+                    ┌─────────┐
+                    │  Start  │
+                    └────┬────┘
+                         │
+                         ▼
+               ┌─────────────────┐
+               │ Farmer arrives  │
+               │ with produce    │
+               └────────┬────────┘
+                        │
+                        ▼
+               ┌─────────────────┐     ┌────────────────┐
+               │ Identify farmer │────►│ Not found?     │
+               │ (scan/search)   │     │ Register new   │
+               └────────┬────────┘     │ member (UC-01) │
+                        │              └────────┬───────┘
+                        │◄──────────────────────┘
+                        ▼
+               ┌─────────────────┐
+               │ Display farmer  │
+               │ profile & balance│
+               └────────┬────────┘
+                        │
+                        ▼
+               ┌─────────────────┐
+               │ Weigh produce   │
+               │ (scale/manual)  │
+               └────────┬────────┘
+                        │
+                        ▼
+               ┌─────────────────┐
+               │ Select quality  │
+               │ grade (1-5)     │
+               └────────┬────────┘
+                        │
+                        ▼
+               ┌─────────────────┐
+               │ System calculates│
+               │ estimated payment│
+               └────────┬────────┘
+                        │
+                        ▼
+               ┌─────────────────┐
+               │ Assign lot/batch│
+               │ number          │
+               └────────┬────────┘
+                        │
+                        ▼
+               ┌─────────────────┐        ┌────────────────┐
+               │ Clerk confirms? │───No──►│ Cancel / Edit  │
+               └────────┬────────┘        └────────────────┘
+                        │ Yes
+                        ▼
+              ┌──────────────────┐
+              │ Save transaction │
+              └────────┬─────────┘
+                       │
+            ┌──────────┼──────────┐
+            ▼          ▼          ▼
+     ┌────────────┐ ┌──────┐ ┌────────┐
+     │Print receipt│ │Update│ │Send SMS│
+     │(Amharic)   │ │stock │ │to farmer│
+     └────────────┘ └──────┘ └────────┘
+                       │
+                       ▼
+                  ┌─────────┐
+                  │   End   │
+                  └─────────┘
+</div>
+
+<h2>3.2 Farmer Payment Activity</h2>
+<div class="diagram-box">
+         ┌─────────┐
+         │  Start  │
+         └────┬────┘
+              │
+              ▼
+    ┌──────────────────┐
+    │ Accountant selects│
+    │ payment period    │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ System calculates │
+    │ per farmer:       │
+    │ produce value     │
+    │ - input credits   │
+    │ - loan repayments │
+    │ - service charge  │
+    │ = NET PAYABLE     │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ Generate payment  │
+    │ list              │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ Accountant reviews│
+    │ & submits         │
+    └────────┬─────────┘
+             │
+             ▼
+    ┌──────────────────┐          ┌──────────────────┐
+    │ Manager approves?│───No───►│ Return with       │
+    └────────┬─────────┘         │ comments          │
+             │ Yes               └──────────────────┘
+             │
+             ▼
+    ┌──────────────────┐
+    │ Select payment   │
+    │ method per farmer│
+    └────────┬─────────┘
+             │
+     ┌───────┼────────┬───────────┐
+     ▼       ▼        ▼           │
+┌─────────┐┌──────┐┌──────┐      │
+│Telebirr ││Bank  ││Cash  │      │
+│API call ││file  ││voucher│     │
+└────┬────┘└──┬───┘└──┬───┘      │
+     │        │       │           │
+     └────────┼───────┘           │
+              ▼                   │
+    ┌──────────────────┐          │
+    │ Record payment   │          │
+    │ with reference # │          │
+    └────────┬─────────┘          │
+             │                    │
+      ┌──────┼──────┐            │
+      ▼      ▼      ▼            │
+  ┌──────┐┌──────┐┌──────────┐   │
+  │SMS to││Update││Create    │   │
+  │farmer││farmer││journal   │   │
+  │      ││account││entries  │   │
+  └──────┘└──────┘└──────────┘   │
+              │                   │
+              ▼                   │
+         ┌─────────┐             │
+         │   End   │             │
+         └─────────┘
+</div>
+
+<h2>3.3 Export Process Activity</h2>
+<div class="diagram-box">
+    ┌─────────┐
+    │  Start  │
+    └────┬────┘
+         │
+         ▼
+┌──────────────────┐
+│ Select lots for  │
+│ export shipment  │
+└────────┬─────────┘
+         │
+         ▼
+┌──────────────────┐
+│ Quality sampling │
+│ & cupping        │
+└────────┬─────────┘
+         │
+         ▼
+┌──────────────────┐     ┌────────────────┐
+│ Quality meets    │─No─►│ Replace lots /  │
+│ contract specs?  │     │ renegotiate     │
+└────────┬─────────┘     └────────────────┘
+         │ Yes
+         ▼
+┌──────────────────────────────────────────────────────────┐
+│              PARALLEL DOCUMENT APPLICATIONS               │
+│                                                           │
+│  ┌────────────┐  ┌────────────┐  ┌────────────────────┐ │
+│  │Apply CLU   │  │Apply Phyto │  │Apply ICO           │ │
+│  │certificate │  │certificate │  │certificate         │ │
+│  └─────┬──────┘  └─────┬──────┘  └─────────┬──────────┘ │
+│        │               │                    │            │
+│  ┌─────┴──────┐  ┌─────┴──────┐  ┌─────────┴──────────┐ │
+│  │Chamber of  │  │Bank permit │  │Generate EUDR       │ │
+│  │Commerce    │  │            │  │traceability report  │ │
+│  └─────┬──────┘  └─────┬──────┘  └─────────┬──────────┘ │
+│        └───────────────┼────────────────────┘            │
+└────────────────────────┼─────────────────────────────────┘
+                         ▼
+               ┌──────────────────┐
+               │ All documents    │
+               │ received?        │──No──► Wait / Follow up
+               └────────┬─────────┘
+                        │ Yes
+                        ▼
+               ┌──────────────────┐
+               │ File customs     │
+               │ declaration      │
+               └────────┬─────────┘
+                        │
+                        ▼
+               ┌──────────────────┐
+               │ Book container   │
+               │ & transport      │
+               └────────┬─────────┘
+                        │
+                        ▼
+               ┌──────────────────┐
+               │ Load container   │
+               │ record seal #    │
+               └────────┬─────────┘
+                        │
+                        ▼
+               ┌──────────────────┐
+               │ Transport to     │
+               │ Djibouti port    │
+               └────────┬─────────┘
+                        │
+                        ▼
+               ┌──────────────────┐
+               │ Port clearance   │
+               │ & vessel loading │
+               └────────┬─────────┘
+                        │
+                        ▼
+               ┌──────────────────┐
+               │ Obtain Bill of   │
+               │ Lading           │
+               └────────┬─────────┘
+                        │
+                        ▼
+               ┌──────────────────┐
+               │ Send document    │
+               │ package to buyer │
+               └────────┬─────────┘
+                        │
+                        ▼
+               ┌──────────────────┐
+               │ Confirm shipment │
+               │ & close contract │
+               └────────┬─────────┘
+                        │
+                        ▼
+                   ┌─────────┐
+                   │   End   │
+                   └─────────┘
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                4. SEQUENCE DIAGRAMS                            -->
+<!-- ============================================================ -->
+<h1 id="sequence">4. Sequence Diagrams</h1>
+
+<h2>4.1 Produce Collection Sequence</h2>
+<div class="diagram-box">
+  Clerk          ClerkApp        LocalDB        SyncEngine      Server        SMS Gateway    Farmer
+    │               │               │               │              │              │            │
+    │─ Scan ID ────►│               │               │              │              │            │
+    │               │─ Find member ►│               │              │              │            │
+    │               │◄─ Member data─┤               │              │              │            │
+    │◄─ Show profile┤               │               │              │              │            │
+    │               │               │               │              │              │            │
+    │─ Enter weight►│               │               │              │              │            │
+    │─ Select grade►│               │               │              │              │            │
+    │               │─ Calc payment─┤               │              │              │            │
+    │◄─ Show est.$  │               │               │              │              │            │
+    │               │               │               │              │              │            │
+    │─ Confirm ────►│               │               │              │              │            │
+    │               │─ Save txn ───►│               │              │              │            │
+    │               │◄─ Saved ──────┤               │              │              │            │
+    │               │─ Print receipt │               │              │              │            │
+    │◄─ Receipt ────┤               │               │              │              │            │
+    │               │               │               │              │              │            │
+    │               │─ Queue sync ─►│               │              │              │            │
+    │               │               │─ When online ►│              │              │            │
+    │               │               │               │─ POST /txn ─►│              │            │
+    │               │               │               │◄─ 201 OK ───┤              │            │
+    │               │               │               │              │─ Send SMS ──►│            │
+    │               │               │               │              │              │─ Deliver ─►│
+    │               │               │               │              │              │            │
+</div>
+
+<h2>4.2 Farmer Payment Sequence</h2>
+<div class="diagram-box">
+  Accountant     Manager        Server          Database       Telebirr       SMS Gateway    Farmer
+    │               │              │               │              │              │            │
+    │─ Init payment cycle ────────►│               │              │              │            │
+    │               │              │─ Calc all ───►│              │              │            │
+    │               │              │  farmer       │              │              │            │
+    │               │              │  balances     │              │              │            │
+    │               │              │◄─ Payment list┤              │              │            │
+    │◄─ Payment list ──────────────┤               │              │              │            │
+    │               │              │               │              │              │            │
+    │─ Review & submit ───────────►│               │              │              │            │
+    │               │              │─ Notify ─────►│              │              │            │
+    │               │◄─ Approval request ──────────┤              │              │            │
+    │               │              │               │              │              │            │
+    │               │─ Approve ───►│               │              │              │            │
+    │               │              │               │              │              │            │
+    │               │              │═══════════════════════════════╗              │            │
+    │               │              │  FOR EACH farmer in batch    ║              │            │
+    │               │              │══════════════════════════╦════╝              │            │
+    │               │              │                         ║                   │            │
+    │               │              │─ Send payment ──────────╬────►│             │            │
+    │               │              │                         ║     │─ Process ──►│            │
+    │               │              │◄─ Payment confirmed ────╬─────┤             │            │
+    │               │              │─ Update farmer acct ───►│     │             │            │
+    │               │              │─ Create journal entry ─►│     │             │            │
+    │               │              │─ Send SMS notification ─╬─────┼────────────►│            │
+    │               │              │                         ║     │             │─ Deliver ─►│
+    │               │              │═══════════════════════════╝    │             │            │
+    │               │              │               │              │              │            │
+    │◄─ Payment complete report ───┤               │              │              │            │
+    │               │              │               │              │              │            │
+</div>
+
+<h2>4.3 Buyer Purchase Order Sequence</h2>
+<div class="diagram-box">
+  Buyer          BuyerPortal     Server          Database       Manager       Notification
+    │               │              │               │              │              │
+    │─ Browse stock►│              │               │              │              │
+    │               │─ GET /stock ►│               │              │              │
+    │               │              │─ Query ───────►│              │              │
+    │               │              │◄─ Stock list ──┤              │              │
+    │               │◄─ Stock list ┤               │              │              │
+    │◄─ Display ────┤              │               │              │              │
+    │               │              │               │              │              │
+    │─ Place order ►│              │               │              │              │
+    │  (qty, price, │              │               │              │              │
+    │   terms)      │              │               │              │              │
+    │               │─ POST /order►│               │              │              │
+    │               │              │─ Save order ──►│              │              │
+    │               │              │─ Notify ──────┼──────────────┼─────────────►│
+    │               │              │               │              │◄─ New order ─┤
+    │               │              │               │              │              │
+    │               │              │               │    ┌─────────┴──────┐       │
+    │               │              │               │    │ Review order   │       │
+    │               │              │               │    │ Accept/Counter │       │
+    │               │              │               │    │ /Reject        │       │
+    │               │              │               │    └─────────┬──────┘       │
+    │               │              │               │              │              │
+    │               │              │◄─ Counter-offer ─────────────┤              │
+    │               │              │─ Save ────────►│              │              │
+    │               │◄─ Counter ───┤               │              │              │
+    │◄─ Show counter┤              │               │              │              │
+    │               │              │               │              │              │
+    │─ Accept ─────►│              │               │              │              │
+    │               │─ PUT /order ►│               │              │              │
+    │               │              │─ Generate ────►│              │              │
+    │               │              │  contract     │              │              │
+    │               │◄─ Contract ──┤               │              │              │
+    │◄─ Contract ───┤              │               │              │              │
+    │               │              │               │              │              │
+</div>
+
+<h2>4.4 USSD Balance Check Sequence</h2>
+<div class="diagram-box">
+  Farmer         Phone          USSD Gateway     Server          Database
+    │               │               │              │               │
+    │─ Dial *123# ─►│               │              │               │
+    │               │─ USSD request►│              │               │
+    │               │               │─ Session init►│              │
+    │               │               │◄─ Menu: Lang ─┤              │
+    │               │◄─ Language ───┤               │              │
+    │◄─ Show menu ──┤               │              │               │
+    │               │               │              │               │
+    │─ Press "1" ──►│               │              │               │
+    │  (Amharic)    │─ Input "1" ──►│              │               │
+    │               │               │─ Lang=am ───►│               │
+    │               │               │◄─ Main menu ─┤               │
+    │               │◄─ Menu ───────┤              │               │
+    │◄─ Show menu ──┤               │              │               │
+    │               │               │              │               │
+    │─ Press "1" ──►│               │              │               │
+    │  (Balance)    │─ Input "1" ──►│              │               │
+    │               │               │─ Balance req►│               │
+    │               │               │              │─ Lookup phone►│
+    │               │               │              │◄─ Member data─┤
+    │               │               │              │─ Calc balance►│
+    │               │               │              │◄─ 4,500 ETB ──┤
+    │               │               │◄─ Response ──┤               │
+    │               │◄─ "ቀሪ ሒሳብ:  ─┤              │               │
+    │               │    4,500 ብር"  │              │               │
+    │◄─ Display ────┤               │              │               │
+    │               │               │              │               │
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                5. STATE DIAGRAMS                               -->
+<!-- ============================================================ -->
+<h1 id="state">5. State Diagrams</h1>
+
+<h2>5.1 Member Lifecycle State Diagram</h2>
+<div class="diagram-box">
+                        ┌────────────┐
+                        │ Registered │ (initial state)
+              ┌────────►│  (Pending) │
+              │         └─────┬──────┘
+              │               │ Admin approves
+              │               ▼
+              │         ┌────────────┐
+              │    ┌───►│   Active   │◄────────────────────┐
+              │    │    └─┬──┬───┬───┘                      │
+              │    │      │  │   │                          │
+              │    │      │  │   │ Manager suspends         │ Manager reinstates
+              │    │      │  │   ▼                          │
+              │    │      │  │ ┌────────────┐               │
+              │    │      │  │ │ Suspended  │───────────────┘
+              │    │      │  │ └────────────┘
+              │    │      │  │
+              │    │      │  │ Member leaves voluntarily
+              │    │      │  ▼
+              │    │      │ ┌────────────┐
+              │    │      │ │  Inactive  │
+              │    │      │ │ (Left)     │─── Rejoin ──► [Active]
+              │    │      │ └────────────┘
+              │    │      │
+              │    │      │ Death reported
+              │    │      ▼
+              │    │    ┌────────────┐         ┌────────────┐
+              │    │    │  Deceased  │────────►│ Transferred│ (to heir)
+              │    │    └────────────┘         └────────────┘
+              │    │                                  │
+              │    └──────────────────────────────────┘ (heir becomes Active member)
+              │
+         [New registration]
+</div>
+
+<h2>5.2 Produce Lot State Diagram</h2>
+<div class="diagram-box">
+    ┌──────────┐
+    │ Collected│ (farmer delivers to collection point)
+    └────┬─────┘
+         │ Transferred to warehouse
+         ▼
+    ┌──────────┐
+    │ Received │ (at warehouse, weight verified)
+    └────┬─────┘
+         │ Processing begins
+         ▼
+    ┌──────────┐
+    │Processing│ (pulping, fermenting, washing, drying, hulling)
+    │ In Progress│
+    └────┬─────┘
+         │ Processing complete, graded
+         ▼
+    ┌──────────┐
+    │ In Stock │ (graded green bean, available for sale)
+    └──┬───┬───┘
+       │   │
+       │   │ Allocated to sales contract
+       │   ▼
+       │ ┌──────────┐
+       │ │ Reserved │ (committed to buyer, not yet shipped)
+       │ └────┬─────┘
+       │      │ Quality approved, loaded
+       │      ▼
+       │ ┌──────────┐
+       │ │ Shipped  │ (on transport to port/buyer)
+       │ └────┬─────┘
+       │      │ Delivery confirmed
+       │      ▼
+       │ ┌──────────┐
+       │ │ Delivered│ (received by buyer, contract fulfilled)
+       │ └──────────┘
+       │
+       │ Stock count reveals loss
+       ▼
+    ┌──────────┐
+    │   Lost   │ (spoiled, stolen, damaged)
+    └──────────┘
+</div>
+
+<h2>5.3 Sales Contract State Diagram</h2>
+<div class="diagram-box">
+    ┌───────────┐
+    │   Draft   │ (buyer submitted purchase order)
+    └─────┬─────┘
+          │
+     ┌────┴────────────────────┐
+     │                         │
+     ▼                         ▼
+┌──────────┐            ┌───────────┐
+│ Rejected │            │Negotiating│ (counter-offers exchanged)
+└──────────┘            └─────┬─────┘
+                              │ Both parties agree
+                              ▼
+                        ┌───────────┐
+                        │  Agreed   │ (contract terms locked)
+                        └─────┬─────┘
+                              │ Both parties sign/confirm
+                              ▼
+                        ┌───────────┐
+                        │  Active   │ (contract in execution)
+                        └──┬──┬─────┘
+                           │  │
+                  Partial  │  │ Full delivery
+                  delivery │  │
+                           ▼  │
+                  ┌───────────┐│
+                  │ Partially ││
+                  │ Fulfilled ││
+                  └─────┬─────┘│
+                        │      │
+                        └──┬───┘
+                           ▼
+                     ┌───────────┐
+                     │ Fulfilled │ (all goods delivered)
+                     └─────┬─────┘
+                           │ Full payment received
+                           ▼
+                     ┌───────────┐
+                     │  Closed   │ (contract completed, archived)
+                     └───────────┘
+
+  Alternative terminal states:
+  ┌───────────┐
+  │ Cancelled │ (either party cancels before fulfillment)
+  └───────────┘
+  ┌───────────┐
+  │ Disputed  │ (quality or terms dispute, under resolution)
+  └───────────┘
+</div>
+
+<h2>5.4 Payment State Diagram</h2>
+<div class="diagram-box">
+    ┌───────────┐
+    │  Pending  │ (payment calculated but not yet initiated)
+    └─────┬─────┘
+          │ Accountant submits
+          ▼
+    ┌───────────┐
+    │ Awaiting  │ (sent to manager for approval)
+    │ Approval  │
+    └──┬──┬─────┘
+       │  │
+  Rejected│ Approved
+       │  │
+       ▼  ▼
+┌──────────┐  ┌───────────┐
+│ Returned │  │ Approved  │
+│(to accnt)│  └─────┬─────┘
+└──────────┘        │ Payment method selected & executed
+                    ▼
+              ┌───────────┐
+              │ Processing│ (API call to Telebirr / bank file submitted)
+              └──┬──┬─────┘
+                 │  │
+           Failed│  │ Success
+                 │  │
+                 ▼  ▼
+        ┌──────────┐ ┌───────────┐
+        │  Failed  │ │ Completed │
+        └────┬─────┘ └───────────┘
+             │ Retry
+             ▼
+        [Processing]
+</div>
+
+<h2>5.5 Export Document State Diagram</h2>
+<div class="diagram-box">
+    ┌─────────────┐
+    │ Not Started │ (document not yet applied for)
+    └──────┬──────┘
+           │ Application initiated
+           ▼
+    ┌─────────────┐
+    │   Applied   │ (submitted to issuing authority)
+    └──────┬──────┘
+           │ Authority processes
+           ▼
+    ┌─────────────┐        ┌─────────────┐
+    │  In Review  │───────►│  Rejected   │ (needs corrections)
+    └──────┬──────┘        └──────┬──────┘
+           │                      │ Resubmit
+           │ Approved             ▼
+           ▼                [Applied] again
+    ┌─────────────┐
+    │  Received   │ (document issued)
+    └──────┬──────┘
+           │ Attached to export package
+           ▼
+    ┌─────────────┐
+    │  Submitted  │ (included in buyer document package)
+    └─────────────┘
+
+  Special state for auto-generated documents (invoice, packing list, EUDR):
+    ┌─────────────┐
+    │   Ready     │ (auto-generated by system, no external approval needed)
+    └─────────────┘
+</div>
+
+<h2>5.6 Harvest Season State Diagram</h2>
+<div class="diagram-box">
+    ┌──────────┐
+    │ Planning │ (season dates set, prices configured)
+    └────┬─────┘
+         │ Manager opens season
+         ▼
+    ┌──────────┐
+    │   Open   │ (produce collection active)
+    └────┬─────┘
+         │ Manager closes collection
+         ▼
+    ┌──────────┐
+    │Collection│ (no new deliveries, processing continues)
+    │  Closed  │
+    └────┬─────┘
+         │ All payments completed, reports generated
+         ▼
+    ┌──────────┐
+    │  Closed  │ (season archived, read-only)
+    └──────────┘
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                6. SYSTEM ARCHITECTURE                          -->
+<!-- ============================================================ -->
+<h1 id="architecture">6. System Architecture</h1>
+
+<h2>6.1 High-Level Architecture</h2>
+<div class="diagram-box">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           CLIENT LAYER                                      │
+│                                                                             │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │
+│  │ Clerk App   │  │ Manager     │  │ Buyer       │  │ Farmer          │   │
+│  │ (Android)   │  │ Dashboard   │  │ Portal      │  │ (SMS/USSD/IVR) │   │
+│  │             │  │ (React Web) │  │ (React Web) │  │                 │   │
+│  │ ┌─────────┐ │  │             │  │             │  │                 │   │
+│  │ │Local DB │ │  │             │  │             │  │                 │   │
+│  │ │(SQLite) │ │  │             │  │             │  │                 │   │
+│  │ └─────────┘ │  │             │  │             │  │                 │   │
+│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └────────┬────────┘   │
+│         │                │                │                   │            │
+└─────────┼────────────────┼────────────────┼───────────────────┼────────────┘
+          │                │                │                   │
+          │ Sync API       │ REST API       │ REST API          │ USSD/SMS
+          │                │                │                   │
+┌─────────┼────────────────┼────────────────┼───────────────────┼────────────┐
+│         ▼                ▼                ▼                   ▼            │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                        API GATEWAY / LOAD BALANCER                  │   │
+│  │                    (NGINX / Traefik / Cloud LB)                     │   │
+│  └────────────────────────────┬────────────────────────────────────────┘   │
+│                               │                                           │
+│  ┌────────────────────────────┼────────────────────────────────────────┐   │
+│  │                     APPLICATION LAYER                               │   │
+│  │                                                                     │   │
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ │   │
+│  │  │ Auth     │ │ Member   │ │ Produce  │ │ Finance  │ │ Sales    │ │   │
+│  │  │ Service  │ │ Service  │ │ Service  │ │ Service  │ │ Service  │ │   │
+│  │  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘ │   │
+│  │                                                                     │   │
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ │   │
+│  │  │ Inventory│ │ Export   │ │ HR &     │ │ Farm     │ │ Report   │ │   │
+│  │  │ Service  │ │ Service  │ │ Payroll  │ │ Service  │ │ Service  │ │   │
+│  │  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘ │   │
+│  │                                                                     │   │
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐                           │   │
+│  │  │ Sync     │ │ Notif    │ │ GIS/GPS  │                           │   │
+│  │  │ Engine   │ │ Service  │ │ Service  │                           │   │
+│  │  └──────────┘ └──────────┘ └──────────┘                           │   │
+│  └─────────────────────────────┬───────────────────────────────────────┘   │
+│                                │                                           │
+│  ┌─────────────────────────────┼───────────────────────────────────────┐   │
+│  │                      DATA LAYER                                     │   │
+│  │                                                                     │   │
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐              │   │
+│  │  │ PostgreSQL   │  │ Redis        │  │ File Storage │              │   │
+│  │  │ (Primary DB) │  │ (Cache/Queue)│  │ (S3/MinIO)   │              │   │
+│  │  └──────────────┘  └──────────────┘  └──────────────┘              │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                           │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                   EXTERNAL INTEGRATIONS                             │   │
+│  │                                                                     │   │
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ │   │
+│  │  │ Telebirr │ │ CBE Birr │ │ SMS GW   │ │ USSD GW  │ │ ERCA     │ │   │
+│  │  │ API      │ │ API      │ │          │ │          │ │ (Tax)    │ │   │
+│  │  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘ │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                           │
+│                           SERVER LAYER                                     │
+└───────────────────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>6.2 Component Diagram</h2>
+<div class="diagram-box">
+┌──────────────────────────────────────────────────────────────────────┐
+│                        COMPONENT DIAGRAM                              │
+│                                                                       │
+│  ┌─────────────────┐     ┌─────────────────┐     ┌────────────────┐  │
+│  │  PRESENTATION   │     │   BUSINESS       │     │   DATA ACCESS  │  │
+│  │  COMPONENTS     │     │   LOGIC          │     │   LAYER        │  │
+│  │                 │     │   COMPONENTS     │     │                │  │
+│  │ ┌─────────────┐ │     │ ┌─────────────┐ │     │ ┌────────────┐ │  │
+│  │ │ClerkUI      │─┼────►│ │MemberMgmt   │─┼────►│ │MemberRepo  │ │  │
+│  │ └─────────────┘ │     │ └─────────────┘ │     │ └────────────┘ │  │
+│  │ ┌─────────────┐ │     │ ┌─────────────┐ │     │ ┌────────────┐ │  │
+│  │ │ManagerUI    │─┼────►│ │ProduceMgmt  │─┼────►│ │ProduceRepo │ │  │
+│  │ └─────────────┘ │     │ └─────────────┘ │     │ └────────────┘ │  │
+│  │ ┌─────────────┐ │     │ ┌─────────────┐ │     │ ┌────────────┐ │  │
+│  │ │BuyerUI      │─┼────►│ │FinanceMgmt  │─┼────►│ │FinanceRepo │ │  │
+│  │ └─────────────┘ │     │ └─────────────┘ │     │ └────────────┘ │  │
+│  │ ┌─────────────┐ │     │ ┌─────────────┐ │     │ ┌────────────┐ │  │
+│  │ │FarmerUSSD   │─┼────►│ │SalesMgmt    │─┼────►│ │SalesRepo   │ │  │
+│  │ └─────────────┘ │     │ └─────────────┘ │     │ └────────────┘ │  │
+│  │                 │     │ ┌─────────────┐ │     │ ┌────────────┐ │  │
+│  │                 │     │ │ExportMgmt   │─┼────►│ │ExportRepo  │ │  │
+│  │                 │     │ └─────────────┘ │     │ └────────────┘ │  │
+│  │                 │     │ ┌─────────────┐ │     │ ┌────────────┐ │  │
+│  │                 │     │ │PayrollMgmt  │─┼────►│ │PayrollRepo │ │  │
+│  │                 │     │ └─────────────┘ │     │ └────────────┘ │  │
+│  │                 │     │ ┌─────────────┐ │     │ ┌────────────┐ │  │
+│  │                 │     │ │InventoryMgmt│─┼────►│ │InventoryRepo│ │  │
+│  │                 │     │ └─────────────┘ │     │ └────────────┘ │  │
+│  │                 │     │ ┌─────────────┐ │     │                │  │
+│  │                 │     │ │EthCalendar  │ │     │                │  │
+│  │                 │     │ │TaxEngine    │ │     │                │  │
+│  │                 │     │ │SyncEngine   │ │     │                │  │
+│  │                 │     │ │GISService   │ │     │                │  │
+│  │                 │     │ └─────────────┘ │     │                │  │
+│  └─────────────────┘     └─────────────────┘     └────────────────┘  │
+└──────────────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>6.3 Deployment Diagram</h2>
+<div class="diagram-box">
+┌──────────────────────────────────────────────────────────────────────────┐
+│                          DEPLOYMENT DIAGRAM                               │
+│                                                                           │
+│  ┌─── FIELD (Collection Point) ──┐    ┌─── OFFICE (Cooperative) ────────┐│
+│  │                                │    │                                 ││
+│  │  ┌────────────────────┐       │    │  ┌────────────────────┐        ││
+│  │  │ Android Tablet     │       │    │  │ Laptop / Desktop   │        ││
+│  │  │ ┌────────────────┐ │       │    │  │ ┌────────────────┐ │        ││
+│  │  │ │ Clerk App      │ │       │    │  │ │ Web Browser    │ │        ││
+│  │  │ │ ┌────────────┐ │ │       │    │  │ │ (Manager      │ │        ││
+│  │  │ │ │ SQLite DB  │ │ │       │    │  │ │  Dashboard)   │ │        ││
+│  │  │ │ └────────────┘ │ │       │    │  │ └────────────────┘ │        ││
+│  │  │ └────────────────┘ │       │    │  └────────────────────┘        ││
+│  │  │ ┌────────────────┐ │       │    │  ┌────────────────────┐        ││
+│  │  │ │ Thermal Printer│ │       │    │  │ Receipt Printer    │        ││
+│  │  │ └────────────────┘ │       │    │  └────────────────────┘        ││
+│  │  │ ┌────────────────┐ │       │    │                                 ││
+│  │  │ │ Digital Scale  │ │       │    │                                 ││
+│  │  │ └────────────────┘ │       │    │                                 ││
+│  │  └────────────────────┘       │    └─────────────────────────────────┘│
+│  └────────────────────────────────┘                                      │
+│             │ 3G/4G (when available)                                     │
+│             ▼                                                            │
+│  ┌─── CLOUD (Server Infrastructure) ────────────────────────────────────┐│
+│  │                                                                       ││
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐               ││
+│  │  │ App Server 1 │  │ App Server 2 │  │ App Server N │  (Auto-scale) ││
+│  │  │ (Node.js)    │  │ (Node.js)    │  │ (Node.js)    │               ││
+│  │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘               ││
+│  │         └─────────────────┼──────────────────┘                       ││
+│  │                           │                                           ││
+│  │  ┌──────────────┐  ┌─────┴────────┐  ┌──────────────┐               ││
+│  │  │ PostgreSQL   │  │ Redis        │  │ MinIO/S3     │               ││
+│  │  │ Primary +    │  │ Cache +      │  │ File Storage │               ││
+│  │  │ Replica      │  │ Job Queue    │  │              │               ││
+│  │  └──────────────┘  └──────────────┘  └──────────────┘               ││
+│  └───────────────────────────────────────────────────────────────────────┘│
+│             │                                                            │
+│             ▼                                                            │
+│  ┌─── EXTERNAL SERVICES ────────────────────────────────────────────────┐│
+│  │                                                                       ││
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐               ││
+│  │  │ Telebirr │ │ CBE Birr │ │ SMS/USSD │ │ Ethio    │               ││
+│  │  │ API      │ │ API      │ │ Gateway  │ │ Telecom  │               ││
+│  │  └──────────┘ └──────────┘ └──────────┘ └──────────┘               ││
+│  └───────────────────────────────────────────────────────────────────────┘│
+└──────────────────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>6.4 Technology Stack</h2>
+<table>
+  <tr><th>Layer</th><th>Technology</th><th>Justification</th></tr>
+  <tr><td>Clerk Mobile App</td><td>React Native / Flutter</td><td>Cross-platform, offline SQLite support, icon-based UI components</td></tr>
+  <tr><td>Web Dashboard</td><td>React.js + Next.js</td><td>Server-side rendering, responsive, Amharic font support</td></tr>
+  <tr><td>Backend API</td><td>Node.js (Express/Fastify) or Django</td><td>Strong ecosystem, good for REST APIs, scalable</td></tr>
+  <tr><td>Database</td><td>PostgreSQL</td><td>Robust, supports JSON, full-text search in Amharic, multi-currency</td></tr>
+  <tr><td>Cache / Queue</td><td>Redis</td><td>Session cache, job queue for SMS/payment processing</td></tr>
+  <tr><td>Offline Sync</td><td>SQLite (client) + custom sync protocol</td><td>Reliable offline storage, conflict resolution</td></tr>
+  <tr><td>File Storage</td><td>MinIO (self-hosted S3)</td><td>Document, receipt, photo storage. Avoids forex for cloud storage</td></tr>
+  <tr><td>SMS Gateway</td><td>Africa's Talking / local provider</td><td>SMS and USSD service delivery</td></tr>
+  <tr><td>Authentication</td><td>JWT + RBAC</td><td>Stateless auth suitable for offline scenarios</td></tr>
+  <tr><td>Maps/GIS</td><td>OpenStreetMap + Leaflet</td><td>Free, no Google Maps API cost, works offline with tile caching</td></tr>
+  <tr><td>Reports/PDF</td><td>Puppeteer / WeasyPrint</td><td>Generate Amharic PDF reports from HTML templates</td></tr>
+  <tr><td>Hosting</td><td>Local cloud (Ethio Telecom) or AWS/Azure</td><td>Minimize latency, comply with data sovereignty</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                7. DATA FLOW DIAGRAMS                           -->
+<!-- ============================================================ -->
+<h1 id="dfd">7. Data Flow Diagrams (DFD)</h1>
+
+<h2>7.1 Context Diagram (Level 0)</h2>
+<div class="diagram-box">
+                         ┌─────────┐
+  Produce, ID ──────────►│         │──────────► Receipt, SMS
+  Balance request ──────►│         │──────────► Balance response
+                         │         │
+  Payment approval ─────►│AgriCoop │──────────► Payment (Telebirr)
+  Price, season config ─►│  ERP    │──────────► Payslips
+                         │ System  │
+  Purchase orders ──────►│         │──────────► Stock availability
+  Contract acceptance ──►│         │──────────► Invoices, contracts
+                         │         │
+  Tax inquiry ──────────►│         │──────────► VAT return, WHT certs
+                         │         │──────────► EUDR reports
+                         │         │──────────► Financial statements
+                         └─────────┘
+       ▲  ▲  ▲  ▲               │  │  │
+       │  │  │  │               │  │  │
+  Farmer │ Buyer│          Telebirr│ SMS│
+     Clerk  Manager         ERCA   USSD
+       Accountant
+       Government
+</div>
+
+<h2>7.2 Level 1 DFD</h2>
+<div class="diagram-box">
+┌────────┐                                                      ┌─────────┐
+│ Farmer │                                                      │  Buyer  │
+└───┬────┘                                                      └────┬────┘
+    │ Produce, ID                                    Purchase order  │
+    ▼                                                                ▼
+┌─────────────┐  Delivery record  ┌──────────────┐  Order    ┌─────────────┐
+│ 1.0         │─────────────────►│ D1: Members  │◄─────────│ 5.0         │
+│ Produce     │                   │ & Deliveries │           │ Sales &     │
+│ Collection  │  Member lookup    │              │  Stock    │ Contract    │
+│             │◄──────────────────┤              │─────────►│ Management  │
+└──────┬──────┘                   └──────┬───────┘           └──────┬──────┘
+       │ Stock update                    │                          │ Invoice
+       ▼                                │                          ▼
+┌─────────────┐                         │                   ┌─────────────┐
+│ 2.0         │  Processing data        │                   │ D4: Sales   │
+│ Inventory & │◄────────────────────────┘                   │ & Contracts │
+│ Warehouse   │                                             └──────┬──────┘
+└──────┬──────┘                                                    │
+       │ Cost data, lot info                                       │
+       ▼                                                           ▼
+┌─────────────┐  Tax data        ┌──────────────┐          ┌─────────────┐
+│ 3.0         │─────────────────►│ D3: Financial│          │ 6.0         │
+│ Financial   │                   │ Records      │          │ Export      │
+│ Management  │◄──────────────────┤              │◄─────────│ Management  │
+└──────┬──────┘  Journal entries  └──────────────┘  Forex   └──────┬──────┘
+       │                                                           │
+       │ Payment data                                    EUDR data │
+       ▼                                                           ▼
+┌─────────────┐                                             ┌─────────────┐
+│ 4.0         │──── SMS notification ───────────────────────►│  Farmer /   │
+│ Payment     │                                              │  Buyer      │
+│ Processing  │──── Telebirr API call ──►[Telebirr]          └─────────────┘
+└─────────────┘
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                8. ENTITY RELATIONSHIP DIAGRAM                  -->
+<!-- ============================================================ -->
+<h1 id="erd">8. Entity Relationship Diagram (ERD)</h1>
+
+<h2>8.1 Core ERD</h2>
+<div class="diagram-box">
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│   COOPERATIVE    │       │     MEMBER       │       │    LAND_PLOT     │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK coop_id       │       │ PK member_id     │       │ PK plot_id       │
+│    name          │1────M │ FK coop_id       │1────M │ FK member_id     │
+│    woreda        │       │    fayda_id      │       │    gps_polygon   │
+│    zone          │       │    full_name_am  │       │    area_hectares │
+│    region        │       │    full_name_en  │       │    crop_type     │
+│    phone         │       │    phone         │       │    altitude      │
+│    tin           │       │    kebele        │       │    soil_type     │
+│    established   │       │    status        │       │    created_at    │
+└──────────────────┘       │    share_amount  │       └──────────────────┘
+                           │    credit_limit  │
+                           │    joined_date_ec│
+                           └────────┬─────────┘
+                                    │
+                              1     │     M
+                                    │
+                           ┌────────┴─────────┐
+                           │    DELIVERY      │       ┌──────────────────┐
+                           ├──────────────────┤       │      LOT        │
+                           │ PK delivery_id   │       ├──────────────────┤
+                           │ FK member_id     │M────1 │ PK lot_id        │
+                           │ FK lot_id        │       │ FK coop_id       │
+                           │ FK season_id     │       │ FK warehouse_id  │
+                           │    weight_kg     │       │    lot_number    │
+                           │    grade         │       │    status        │
+                           │    unit_price    │       │    crop_type     │
+                           │    total_value   │       │    grade         │
+                           │    date_ec       │       │    total_weight  │
+                           │    receipt_no    │       │    processing    │
+                           └──────────────────┘       │    _stage        │
+                                                      └────────┬─────────┘
+                                                               │
+                                                         M     │     1
+                                                               │
+┌──────────────────┐       ┌──────────────────┐       ┌────────┴─────────┐
+│   SALES_CONTRACT │       │  SALES_ORDER     │       │   WAREHOUSE      │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK contract_id   │1────M │ PK order_id      │       │ PK warehouse_id  │
+│ FK buyer_id      │       │ FK contract_id   │       │ FK coop_id       │
+│ FK coop_id       │       │ FK lot_id        │       │    name          │
+│    status        │       │    quantity_kg   │       │    location      │
+│    total_value   │       │    unit_price    │       │    capacity      │
+│    currency      │       │    status        │       │    type          │
+│    payment_terms │       └──────────────────┘       └──────────────────┘
+│    delivery_terms│
+│    signed_date   │       ┌──────────────────┐
+└──────────────────┘       │      BUYER       │
+         │                 ├──────────────────┤
+         │ FK              │ PK buyer_id      │
+         └────────────────►│    company_name  │
+                           │    tin           │
+                           │    buyer_type    │  (exporter / local)
+                           │    contact_name  │
+                           │    phone         │
+                           │    email         │
+                           │    export_license│
+                           └──────────────────┘
+</div>
+
+<h2>8.2 Financial ERD</h2>
+<div class="diagram-box">
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│ CHART_OF_ACCOUNTS│       │ JOURNAL_ENTRY    │       │ JOURNAL_LINE     │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK account_id    │       │ PK entry_id      │1────M │ PK line_id       │
+│    account_code  │       │ FK coop_id       │       │ FK entry_id      │
+│    name_am       │       │    date_ec       │       │ FK account_id    │
+│    name_en       │       │    description   │       │    debit_amount  │
+│    type          │       │    reference     │       │    credit_amount │
+│    parent_id     │       │    status        │       │    currency      │
+│    is_active     │       │    created_by    │       └──────────────────┘
+└──────────────────┘       └──────────────────┘
+
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│ FARMER_ACCOUNT   │       │    PAYMENT       │       │    INVOICE       │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK faccount_id   │       │ PK payment_id    │       │ PK invoice_id    │
+│ FK member_id     │1────M │ FK faccount_id   │       │ FK contract_id   │
+│    produce_value │       │    amount        │       │ FK buyer_id      │
+│    input_credits │       │    method        │       │    subtotal      │
+│    loan_balance  │       │    reference     │       │    vat_amount    │
+│    service_charge│       │    status        │       │    wht_amount    │
+│    net_balance   │       │    telebirr_ref  │       │    total         │
+│    season_id     │       │    date_ec       │       │    currency      │
+└──────────────────┘       └──────────────────┘       │    status        │
+                                                      │    due_date_ec   │
+┌──────────────────┐       ┌──────────────────┐       └──────────────────┘
+│    EMPLOYEE      │       │    PAYROLL       │
+├──────────────────┤       ├──────────────────┤       ┌──────────────────┐
+│ PK employee_id   │       │ PK payroll_id    │       │    TAX_REPORT    │
+│ FK coop_id       │1────M │ FK employee_id   │       ├──────────────────┤
+│    full_name_am  │       │    period_ec     │       │ PK report_id     │
+│    position      │       │    gross_salary  │       │ FK coop_id       │
+│    department    │       │    taxable_income│       │    type (VAT/WHT)│
+│    salary        │       │    income_tax    │       │    period_ec     │
+│    hire_date_ec  │       │    pension_ee    │       │    total_amount  │
+│    bank_account  │       │    pension_er    │       │    status        │
+│    status        │       │    deductions    │       │    filed_date    │
+└──────────────────┘       │    net_pay       │       └──────────────────┘
+                           │    payment_status│
+                           └──────────────────┘
+</div>
+
+<h2>8.3 Export &amp; Traceability ERD</h2>
+<div class="diagram-box">
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│  EXPORT_SHIPMENT │       │ EXPORT_DOCUMENT  │       │  EUDR_REPORT     │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK shipment_id   │1────M │ PK doc_id        │       │ PK report_id     │
+│ FK contract_id   │       │ FK shipment_id   │       │ FK shipment_id   │
+│    destination    │       │    doc_type      │       │    generated_date│
+│    container_no   │       │    status        │       │    hs_code       │
+│    seal_no        │       │    applied_date  │       │    declaration   │
+│    vessel_name    │       │    received_date │       │    risk_level    │
+│    departure_date │       │    doc_number    │       │    report_data   │ (JSON)
+│    arrival_date   │       │    file_path     │       └──────────────────┘
+│    status         │       └──────────────────┘
+│    bill_of_lading │
+└──────────────────┘       ┌──────────────────┐
+         │                 │  SHIPMENT_LOT    │  (junction table)
+         │           M     ├──────────────────┤     M
+         └────────────────►│ FK shipment_id   │◄──────── LOT
+                           │ FK lot_id        │
+                           │    quantity_kg   │
+                           └──────────────────┘
+
+ TRACEABILITY CHAIN:
+ EUDR_REPORT ──► SHIPMENT ──► SHIPMENT_LOT ──► LOT ──► DELIVERY ──► MEMBER ──► LAND_PLOT (GPS)
+</div>
+
+<h2>8.4 Farm Mode ERD (Commercial)</h2>
+<div class="diagram-box">
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│      FARM        │       │   FARM_PLOT      │       │  FARM_ACTIVITY   │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK farm_id       │1────M │ PK fplot_id      │1────M │ PK activity_id   │
+│    name          │       │ FK farm_id       │       │ FK fplot_id      │
+│    location      │       │    name          │       │ FK worker_id     │
+│    total_hectares│       │    gps_polygon   │       │    activity_type │
+│    elevation     │       │    area_hectares │       │    date_ec       │
+│    climate_zone  │       │    soil_type     │       │    input_type    │
+└──────────────────┘       │    current_crop  │       │    input_qty     │
+                           │    variety       │       │    labor_hours   │
+                           └──────────────────┘       │    notes         │
+                                    │                 └──────────────────┘
+                              1     │     M
+                                    │
+                           ┌────────┴─────────┐       ┌──────────────────┐
+                           │   HARVEST        │       │    WORKER        │
+                           ├──────────────────┤       ├──────────────────┤
+                           │ PK harvest_id    │       │ PK worker_id     │
+                           │ FK fplot_id      │       │ FK farm_id       │
+                           │    date_ec       │       │    full_name     │
+                           │    quantity_kg   │       │    worker_type   │
+                           │    workers_count │       │    daily_rate    │
+                           │    yield_per_ha  │       │    piece_rate    │
+                           └──────────────────┘       │    status        │
+                                                      └──────────────────┘
+
+┌──────────────────┐       ┌──────────────────┐
+│   EQUIPMENT      │       │ CERTIFICATION    │
+├──────────────────┤       ├──────────────────┤
+│ PK equip_id      │       │ PK cert_id       │
+│ FK farm_id       │       │ FK farm_id       │
+│    name          │       │    cert_type     │  (Organic, FairTrade, RA)
+│    type          │       │    issuing_body  │
+│    purchase_date │       │    issue_date    │
+│    purchase_cost │       │    expiry_date   │
+│    status        │       │    status        │
+│    next_maint    │       │    audit_date    │
+└──────────────────┘       └──────────────────┘
+</div>
+
+<h2>8.5 Credit, Insurance &amp; Complaints ERD</h2>
+<div class="diagram-box">
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│  CREDIT_ACCOUNT  │       │  CREDIT_ADVANCE  │       │ CREDIT_DEDUCTION │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK credit_id     │1────M │ PK advance_id    │1────M │ PK deduction_id  │
+│ FK member_id     │       │ FK credit_id     │       │ FK advance_id    │
+│    credit_score  │       │    amount        │       │ FK delivery_id   │
+│    credit_limit  │       │    type          │       │    amount        │
+│    outstanding   │       │    interest_rate │       │    date_ec       │
+│    status        │       │    issued_date   │       └──────────────────┘
+│    last_scored   │       │    due_date      │
+└──────────────────┘       │    status        │
+                           │    approved_by   │
+                           └──────────────────┘
+
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│ INSURANCE_POLICY │       │ INSURANCE_CLAIM  │       │   COMPLAINT      │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK policy_id     │1────M │ PK claim_id      │       │ PK complaint_id  │
+│ FK member_id     │       │ FK policy_id     │       │ FK member_id     │
+│ FK provider_id   │       │    claim_type    │       │ FK coop_id       │
+│    product_type  │       │    loss_estimate │       │    category      │
+│    premium_amount│       │    evidence_urls │       │    description   │
+│    coverage_amt  │       │    status        │       │    status        │
+│    start_date    │       │    payout_amount │       │    assigned_to   │
+│    end_date      │       │    filed_date    │       │    submitted_date│
+│    status        │       │    resolved_date │       │    resolved_date │
+└──────────────────┘       └──────────────────┘       │    resolution    │
+                                                      │    escalation_lvl│
+                                                      └──────────────────┘
+</div>
+
+<h2>8.6 Transport, Quality &amp; Market ERD</h2>
+<div class="diagram-box">
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│    VEHICLE       │       │      TRIP        │       │ LOADING_MANIFEST │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK vehicle_id    │1────M │ PK trip_id       │1────M │ PK manifest_id   │
+│ FK coop_id       │       │ FK vehicle_id    │       │ FK trip_id       │
+│    plate_number  │       │ FK driver_id     │       │ FK lot_id        │
+│    type          │       │    origin        │       │    weight_loaded │
+│    capacity_kg   │       │    destination   │       │    weight_recvd  │
+│    fuel_type     │       │    depart_time   │       │    seal_number   │
+│    status        │       │    arrival_time  │       │    discrepancy   │
+│    next_maint    │       │    fuel_used     │       └──────────────────┘
+└──────────────────┘       │    distance_km   │
+                           │    status        │
+                           └──────────────────┘
+
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│ QUALITY_SAMPLE   │       │  CUPPING_SCORE   │       │  MARKET_PRICE    │
+├──────────────────┤       ├──────────────────┤       ├──────────────────┤
+│ PK sample_id     │1────M │ PK cupping_id    │       │ PK price_id      │
+│ FK lot_id        │       │ FK sample_id     │       │    commodity     │
+│ FK member_id     │       │    cupper_name   │       │    grade         │
+│    sample_date   │       │    fragrance     │       │    source        │
+│    moisture_pct  │       │    aroma         │       │    price         │
+│    defect_primary│       │    flavor        │       │    currency      │
+│    defect_second │       │    aftertaste    │       │    date_ec       │
+│    screen_size   │       │    acidity       │       │    date_gc       │
+│    ecx_grade     │       │    body          │       └──────────────────┘
+│    status        │       │    balance       │
+└──────────────────┘       │    uniformity    │
+                           │    clean_cup     │
+                           │    sweetness     │
+                           │    overall       │
+                           │    total_score   │
+                           └──────────────────┘
+
+┌──────────────────┐       ┌──────────────────┐
+│  CARBON_CREDIT   │       │    DOCUMENT      │
+├──────────────────┤       ├──────────────────┤
+│ PK carbon_id     │       │ PK document_id   │
+│ FK coop_id       │       │ FK member_id     │
+│ FK plot_id       │       │ FK coop_id       │
+│    tree_count    │       │    doc_type      │
+│    canopy_pct    │       │    file_path     │
+│    co2_tons      │       │    file_size     │
+│    credit_status │       │    expiry_date   │
+│    verified_date │       │    reference_no  │
+│    credit_value  │       │    description   │
+└──────────────────┘       │    uploaded_date │
+                           │    synced        │
+                           └──────────────────┘
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                9. CLASS DIAGRAMS                               -->
+<!-- ============================================================ -->
+<h1 id="class">9. Class Diagrams</h1>
+
+<h2>9.1 Core Domain Classes</h2>
+<div class="diagram-box">
+┌─────────────────────────────┐
+│        Cooperative          │
+├─────────────────────────────┤
+│ - id: UUID                  │
+│ - name: String              │
+│ - woreda: String            │
+│ - zone: String              │
+│ - tin: String               │
+│ - mode: Enum{COOP, FARM}    │
+├─────────────────────────────┤
+│ + getMembers(): Member[]    │
+│ + getSeasons(): Season[]    │
+│ + getFinancials(): Finance  │
+│ + getDashboard(): Dashboard │
+└──────────┬──────────────────┘
+           │ 1
+           │
+           │ has many
+           │
+           │ M
+┌──────────┴──────────────────┐       ┌────────────────────────────┐
+│          Member             │       │        LandPlot            │
+├─────────────────────────────┤       ├────────────────────────────┤
+│ - id: UUID                  │1───M  │ - id: UUID                 │
+│ - faydaId: String           │       │ - memberId: UUID           │
+│ - fullNameAm: String        │       │ - gpsPolygon: GeoJSON      │
+│ - fullNameEn: String        │       │ - areaHectares: Decimal    │
+│ - phone: String             │       │ - cropType: String         │
+│ - kebele: String            │       │ - altitude: Integer        │
+│ - status: MemberStatus      │       ├────────────────────────────┤
+│ - shareAmount: Decimal      │       │ + getCoordinates(): LatLng │
+│ - creditLimit: Decimal      │       │ + getArea(): Decimal       │
+│ - joinedDateEc: EthDate     │       └────────────────────────────┘
+├─────────────────────────────┤
+│ + getDeliveries(): Delivery[]│
+│ + getBalance(): Decimal     │
+│ + getInputCredits(): Decimal│
+│ + canDeliver(): Boolean     │
+│ + changeStatus(s): void     │
+└──────────┬──────────────────┘
+           │ 1
+           │ M
+┌──────────┴──────────────────┐       ┌────────────────────────────┐
+│         Delivery            │       │           Lot              │
+├─────────────────────────────┤       ├────────────────────────────┤
+│ - id: UUID                  │M───1  │ - id: UUID                 │
+│ - memberId: UUID            │       │ - lotNumber: String        │
+│ - lotId: UUID               │       │ - status: LotStatus        │
+│ - seasonId: UUID            │       │ - cropType: String         │
+│ - weightKg: Decimal         │       │ - grade: Integer           │
+│ - grade: Integer            │       │ - totalWeight: Decimal     │
+│ - unitPrice: Decimal        │       │ - processingStage: String  │
+│ - totalValue: Decimal       │       │ - warehouseId: UUID        │
+│ - dateEc: EthDate           │       ├────────────────────────────┤
+│ - receiptNo: String         │       │ + getDeliveries(): []      │
+├─────────────────────────────┤       │ + getTraceability(): Trace │
+│ + calculateValue(): Decimal │       │ + advanceStage(): void     │
+│ + generateReceipt(): PDF    │       │ + reserve(): void          │
+│ + sendSmsConfirm(): void    │       └────────────────────────────┘
+└─────────────────────────────┘
+
+┌─────────────────────────────┐       ┌────────────────────────────┐
+│       SalesContract         │       │          Buyer             │
+├─────────────────────────────┤       ├────────────────────────────┤
+│ - id: UUID                  │M───1  │ - id: UUID                 │
+│ - buyerId: UUID             │       │ - companyName: String      │
+│ - coopId: UUID              │       │ - tin: String              │
+│ - status: ContractStatus    │       │ - buyerType: BuyerType     │
+│ - totalValue: Decimal       │       │ - exportLicense: String    │
+│ - currency: CurrencyCode    │       ├────────────────────────────┤
+│ - paymentTerms: String      │       │ + getContracts(): []       │
+│ - deliveryTerms: String     │       │ + getAvailableStock(): []  │
+├─────────────────────────────┤       │ + placeOrder(): Order      │
+│ + accept(): void            │       └────────────────────────────┘
+│ + counterOffer(p): void     │
+│ + reject(): void            │
+│ + generateInvoice(): Invoice│
+│ + fulfill(): void           │
+│ + close(): void             │
+└─────────────────────────────┘
+</div>
+
+<h2>9.2 Enumerations</h2>
+<div class="diagram-box">
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌──────────────────┐
+│  MemberStatus   │  │   LotStatus     │  │ ContractStatus  │  │  PaymentStatus   │
+├─────────────────┤  ├─────────────────┤  ├─────────────────┤  ├──────────────────┤
+│ PENDING         │  │ COLLECTED       │  │ DRAFT           │  │ PENDING          │
+│ ACTIVE          │  │ RECEIVED        │  │ NEGOTIATING     │  │ AWAITING_APPROVAL│
+│ SUSPENDED       │  │ PROCESSING      │  │ AGREED          │  │ APPROVED         │
+│ INACTIVE        │  │ IN_STOCK        │  │ ACTIVE          │  │ PROCESSING       │
+│ DECEASED        │  │ RESERVED        │  │ PARTIALLY_FILLED│  │ COMPLETED        │
+│ TRANSFERRED     │  │ SHIPPED         │  │ FULFILLED       │  │ FAILED           │
+└─────────────────┘  │ DELIVERED       │  │ CLOSED          │  │ RETURNED         │
+                     │ LOST            │  │ CANCELLED       │  └──────────────────┘
+                     └─────────────────┘  │ DISPUTED        │
+                                          └─────────────────┘
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│   BuyerType     │  │  DocStatus      │  │ SeasonStatus    │
+├─────────────────┤  ├─────────────────┤  ├─────────────────┤
+│ EXPORTER        │  │ NOT_STARTED     │  │ PLANNING        │
+│ LOCAL           │  │ APPLIED         │  │ OPEN            │
+└─────────────────┘  │ IN_REVIEW       │  │ COLLECTION_CLOSED│
+                     │ RECEIVED        │  │ CLOSED          │
+                     │ REJECTED        │  └─────────────────┘
+                     │ READY (auto)    │
+                     └─────────────────┘
+</div>
+
+<h2>9.3 Service Classes</h2>
+<div class="diagram-box">
+┌─────────────────────────────┐  ┌─────────────────────────────┐
+│     EthiopianCalendar       │  │       TaxEngine             │
+├─────────────────────────────┤  ├─────────────────────────────┤
+│ + toEthiopian(greg): EthDate│  │ + calcIncomeTax(gross): Tax │
+│ + toGregorian(eth): Date    │  │ + calcVAT(amount): Decimal  │
+│ + getCurrentEthDate(): Date │  │ + calcWHT(amount): Decimal  │
+│ + getFiscalYear(): Period   │  │ + calcPension(gross): Pen   │
+│ + getMonthName(m): String   │  │ + generateVATReturn(): PDF  │
+│ + isLeapYear(y): Boolean    │  │ + generateWHTCerts(): PDF[] │
+└─────────────────────────────┘  └─────────────────────────────┘
+
+┌─────────────────────────────┐  ┌─────────────────────────────┐
+│       SyncEngine            │  │     NotificationService     │
+├─────────────────────────────┤  ├─────────────────────────────┤
+│ - pendingQueue: Queue       │  │ + sendSMS(phone, msg): void │
+│ - conflictStrategy: Strategy│  │ + sendUSSD(session): resp   │
+│ + queueTransaction(t): void │  │ + sendBulkSMS(list): void   │
+│ + sync(): SyncResult        │  │ + sendPaymentNotif(p): void │
+│ + resolveConflict(c): Txn   │  │ + sendDeliveryConfirm(): v  │
+│ + getStatus(): SyncStatus   │  └─────────────────────────────┘
+└─────────────────────────────┘
+
+┌─────────────────────────────┐  ┌─────────────────────────────┐
+│     PaymentService          │  │     EUDRService             │
+├─────────────────────────────┤  ├─────────────────────────────┤
+│ + payViaTelebirr(p): Result │  │ + generateReport(s): Report │
+│ + payViaBank(p): Result     │  │ + traceToFarm(lot): Trace[] │
+│ + generateCashVoucher(): PDF│  │ + getGPSData(lots): GeoJSON │
+│ + batchPay(list): Result[]  │  │ + validateCompleteness(): B │
+│ + checkStatus(ref): Status  │  │ + exportAsJSON(): String    │
+└─────────────────────────────┘  │ + exportAsPDF(): PDF        │
+                                 └─────────────────────────────┘
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                10. DATA DICTIONARY                             -->
+<!-- ============================================================ -->
+<h1 id="data">10. Data Dictionary</h1>
+
+<h2>10.1 Core Tables</h2>
+
+<h3>members</h3>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Null</th><th>Description</th></tr>
+  <tr><td>id</td><td>UUID</td><td>NO</td><td>Primary key</td></tr>
+  <tr><td>coop_id</td><td>UUID FK</td><td>NO</td><td>Reference to cooperative</td></tr>
+  <tr><td>fayda_id</td><td>VARCHAR(12)</td><td>YES</td><td>National digital ID (12-digit)</td></tr>
+  <tr><td>full_name_am</td><td>NVARCHAR(200)</td><td>NO</td><td>Full name in Amharic (Ge'ez script)</td></tr>
+  <tr><td>full_name_en</td><td>VARCHAR(200)</td><td>YES</td><td>Full name in Latin script</td></tr>
+  <tr><td>phone</td><td>VARCHAR(15)</td><td>NO</td><td>Phone number (for SMS/USSD)</td></tr>
+  <tr><td>kebele</td><td>NVARCHAR(100)</td><td>NO</td><td>Kebele (smallest admin unit)</td></tr>
+  <tr><td>woreda</td><td>NVARCHAR(100)</td><td>NO</td><td>Woreda (district)</td></tr>
+  <tr><td>zone</td><td>NVARCHAR(100)</td><td>YES</td><td>Zone</td></tr>
+  <tr><td>status</td><td>ENUM</td><td>NO</td><td>PENDING, ACTIVE, SUSPENDED, INACTIVE, DECEASED, TRANSFERRED</td></tr>
+  <tr><td>share_amount</td><td>DECIMAL(12,2)</td><td>NO</td><td>Total share/equity in ETB. Default 0</td></tr>
+  <tr><td>credit_limit</td><td>DECIMAL(12,2)</td><td>NO</td><td>Max input credit allowed in ETB</td></tr>
+  <tr><td>joined_date_ec</td><td>VARCHAR(10)</td><td>NO</td><td>Join date in Ethiopian calendar (YYYY-MM-DD EC)</td></tr>
+  <tr><td>joined_date_gc</td><td>DATE</td><td>NO</td><td>Join date in Gregorian calendar</td></tr>
+  <tr><td>created_at</td><td>TIMESTAMP</td><td>NO</td><td>Record creation timestamp</td></tr>
+  <tr><td>updated_at</td><td>TIMESTAMP</td><td>NO</td><td>Last update timestamp</td></tr>
+  <tr><td>created_by</td><td>UUID FK</td><td>NO</td><td>User who created the record</td></tr>
+</table>
+
+<h3>deliveries</h3>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Null</th><th>Description</th></tr>
+  <tr><td>id</td><td>UUID</td><td>NO</td><td>Primary key</td></tr>
+  <tr><td>member_id</td><td>UUID FK</td><td>NO</td><td>Reference to delivering farmer</td></tr>
+  <tr><td>lot_id</td><td>UUID FK</td><td>NO</td><td>Reference to assigned lot</td></tr>
+  <tr><td>season_id</td><td>UUID FK</td><td>NO</td><td>Reference to harvest season</td></tr>
+  <tr><td>weight_kg</td><td>DECIMAL(10,2)</td><td>NO</td><td>Weight in kilograms</td></tr>
+  <tr><td>grade</td><td>INTEGER</td><td>NO</td><td>Quality grade (1-5)</td></tr>
+  <tr><td>crop_type</td><td>VARCHAR(50)</td><td>NO</td><td>e.g., coffee_cherry, coffee_dried, sesame</td></tr>
+  <tr><td>unit_price</td><td>DECIMAL(10,2)</td><td>NO</td><td>Price per kg in ETB at time of delivery</td></tr>
+  <tr><td>total_value</td><td>DECIMAL(12,2)</td><td>NO</td><td>weight_kg * unit_price</td></tr>
+  <tr><td>date_ec</td><td>VARCHAR(10)</td><td>NO</td><td>Delivery date (Ethiopian calendar)</td></tr>
+  <tr><td>date_gc</td><td>DATE</td><td>NO</td><td>Delivery date (Gregorian)</td></tr>
+  <tr><td>receipt_no</td><td>VARCHAR(20)</td><td>NO</td><td>Printed receipt number</td></tr>
+  <tr><td>sms_sent</td><td>BOOLEAN</td><td>NO</td><td>Whether SMS confirmation was sent</td></tr>
+  <tr><td>synced</td><td>BOOLEAN</td><td>NO</td><td>Whether record has been synced to server</td></tr>
+  <tr><td>created_by</td><td>UUID FK</td><td>NO</td><td>Clerk who recorded the delivery</td></tr>
+  <tr><td>created_at</td><td>TIMESTAMP</td><td>NO</td><td>Record creation timestamp</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                11. API SPECIFICATION                            -->
+<!-- ============================================================ -->
+<h1 id="api">11. API Specification</h1>
+
+<h2>11.1 API Design Principles</h2>
+<ul>
+  <li>RESTful JSON API with versioning: <code>/api/v1/...</code></li>
+  <li>Authentication: JWT Bearer token</li>
+  <li>All dates accept both Ethiopian (ec) and Gregorian (gc) formats</li>
+  <li>Pagination: <code>?page=1&amp;limit=50</code></li>
+  <li>Filtering: <code>?status=active&amp;grade=1</code></li>
+  <li>Responses include both <code>date_ec</code> and <code>date_gc</code> fields</li>
+</ul>
+
+<h2>11.2 Core Endpoints</h2>
+
+<h3>Members</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>GET</td><td>/api/v1/members</td><td>List members (paginated, filterable)</td><td>Clerk, Manager</td></tr>
+  <tr><td>POST</td><td>/api/v1/members</td><td>Register new member</td><td>Clerk</td></tr>
+  <tr><td>GET</td><td>/api/v1/members/:id</td><td>Get member details</td><td>Clerk, Manager</td></tr>
+  <tr><td>PUT</td><td>/api/v1/members/:id</td><td>Update member info</td><td>Clerk, Manager</td></tr>
+  <tr><td>PATCH</td><td>/api/v1/members/:id/status</td><td>Change member status</td><td>Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/members/:id/deliveries</td><td>Get member's delivery history</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/members/:id/balance</td><td>Get member's financial balance</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/members/:id/plots</td><td>Get member's land plots</td><td>Clerk, Manager</td></tr>
+</table>
+
+<h3>Deliveries</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/deliveries</td><td>Record new produce delivery</td><td>Clerk</td></tr>
+  <tr><td>GET</td><td>/api/v1/deliveries</td><td>List deliveries (filter by season, date, member)</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/deliveries/:id</td><td>Get delivery details</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/deliveries/daily-summary</td><td>Get daily collection summary</td><td>Clerk, Manager</td></tr>
+</table>
+
+<h3>Sales &amp; Contracts</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>GET</td><td>/api/v1/stock/available</td><td>List available stock for buyers</td><td>Buyer</td></tr>
+  <tr><td>POST</td><td>/api/v1/orders</td><td>Place purchase order</td><td>Buyer</td></tr>
+  <tr><td>PATCH</td><td>/api/v1/orders/:id/respond</td><td>Accept/counter/reject order</td><td>Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/contracts</td><td>List contracts</td><td>Manager, Buyer</td></tr>
+  <tr><td>POST</td><td>/api/v1/contracts/:id/invoice</td><td>Generate invoice</td><td>Accountant</td></tr>
+</table>
+
+<h3>Payments</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/payments/batch</td><td>Create farmer payment batch</td><td>Accountant</td></tr>
+  <tr><td>PATCH</td><td>/api/v1/payments/batch/:id/approve</td><td>Approve payment batch</td><td>Manager</td></tr>
+  <tr><td>POST</td><td>/api/v1/payments/batch/:id/execute</td><td>Execute approved payments</td><td>Accountant</td></tr>
+  <tr><td>GET</td><td>/api/v1/payments/batch/:id/status</td><td>Check batch payment status</td><td>Accountant</td></tr>
+</table>
+
+<h3>Export</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/exports</td><td>Create export shipment</td><td>Union Admin</td></tr>
+  <tr><td>GET</td><td>/api/v1/exports/:id/documents</td><td>List export documents with status</td><td>Union Admin, Buyer</td></tr>
+  <tr><td>PATCH</td><td>/api/v1/exports/:id/documents/:docId</td><td>Update document status</td><td>Union Admin</td></tr>
+  <tr><td>GET</td><td>/api/v1/exports/:id/eudr-report</td><td>Generate/download EUDR report</td><td>Union Admin, Buyer</td></tr>
+</table>
+
+<h3>Sync (Offline Mobile)</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/sync/push</td><td>Push offline transactions to server</td><td>Clerk</td></tr>
+  <tr><td>GET</td><td>/api/v1/sync/pull?since=timestamp</td><td>Pull new data since last sync</td><td>Clerk</td></tr>
+  <tr><td>GET</td><td>/api/v1/sync/status</td><td>Check sync status and pending count</td><td>Clerk</td></tr>
+</table>
+
+<h3>USSD</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr>
+  <tr><td>POST</td><td>/api/v1/ussd/callback</td><td>Handle USSD session from gateway</td><td>API Key</td></tr>
+</table>
+
+<h3>Credit &amp; Advances</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>GET</td><td>/api/v1/credits/:memberId</td><td>Get farmer's credit account and score</td><td>Clerk, Manager</td></tr>
+  <tr><td>POST</td><td>/api/v1/credits/advance</td><td>Create advance payment request</td><td>Clerk</td></tr>
+  <tr><td>PATCH</td><td>/api/v1/credits/advance/:id/approve</td><td>Approve/reject advance request</td><td>Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/credits/portfolio</td><td>Get credit portfolio summary and aging</td><td>Manager, Accountant</td></tr>
+</table>
+
+<h3>Transport &amp; Logistics</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>GET</td><td>/api/v1/vehicles</td><td>List registered vehicles</td><td>Manager</td></tr>
+  <tr><td>POST</td><td>/api/v1/trips</td><td>Create a transport trip with manifest</td><td>Warehouse, Manager</td></tr>
+  <tr><td>PATCH</td><td>/api/v1/trips/:id/confirm</td><td>Confirm delivery with weight verification</td><td>Warehouse</td></tr>
+  <tr><td>GET</td><td>/api/v1/trips/:id/manifest</td><td>Get loading manifest for a trip</td><td>Warehouse, Manager</td></tr>
+</table>
+
+<h3>Quality Lab</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/quality/samples</td><td>Register new quality sample</td><td>Processing Mgr</td></tr>
+  <tr><td>POST</td><td>/api/v1/quality/samples/:id/cupping</td><td>Submit cupping score</td><td>Processing Mgr</td></tr>
+  <tr><td>GET</td><td>/api/v1/quality/samples/:id/certificate</td><td>Generate quality certificate</td><td>Manager, Buyer</td></tr>
+  <tr><td>GET</td><td>/api/v1/quality/trends</td><td>Get quality trend analytics</td><td>Manager</td></tr>
+</table>
+
+<h3>Market Intelligence</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>GET</td><td>/api/v1/market/prices</td><td>Get current and historical commodity prices</td><td>Manager</td></tr>
+  <tr><td>POST</td><td>/api/v1/market/alerts</td><td>Configure price alert thresholds</td><td>Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/market/margin/:lotId</td><td>Calculate margin for a lot at current prices</td><td>Manager, Accountant</td></tr>
+</table>
+
+<h3>Union Management</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>GET</td><td>/api/v1/union/dashboard</td><td>Get aggregated metrics across all cooperatives</td><td>Union Admin</td></tr>
+  <tr><td>GET</td><td>/api/v1/union/inventory</td><td>Get combined inventory across cooperatives</td><td>Union Admin</td></tr>
+  <tr><td>POST</td><td>/api/v1/union/transfers</td><td>Create inter-cooperative produce transfer</td><td>Union Admin</td></tr>
+  <tr><td>GET</td><td>/api/v1/union/rankings</td><td>Get cooperative performance rankings</td><td>Union Admin</td></tr>
+</table>
+
+<h3>Complaints</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/complaints</td><td>Submit new complaint (USSD or clerk entry)</td><td>Clerk, API Key</td></tr>
+  <tr><td>GET</td><td>/api/v1/complaints</td><td>List complaints (filterable by status, category)</td><td>Manager, Clerk</td></tr>
+  <tr><td>PATCH</td><td>/api/v1/complaints/:id/resolve</td><td>Submit resolution for a complaint</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/complaints/analytics</td><td>Get complaint volume, trends, resolution stats</td><td>Manager</td></tr>
+</table>
+
+<h3>Sustainability &amp; Carbon</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/sustainability/plots/:id</td><td>Record tree count, canopy, practices for a plot</td><td>Clerk, Farm Mgr</td></tr>
+  <tr><td>GET</td><td>/api/v1/sustainability/carbon/:coopId</td><td>Get carbon footprint summary</td><td>Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/sustainability/report/:lotId</td><td>Generate sustainability report for a lot</td><td>Manager, Buyer</td></tr>
+</table>
+
+<h3>Insurance</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/insurance/enroll</td><td>Enroll farmers in insurance (bulk)</td><td>Manager</td></tr>
+  <tr><td>POST</td><td>/api/v1/insurance/claims</td><td>Submit crop loss claim</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/insurance/claims/:id</td><td>Get claim status and details</td><td>Manager</td></tr>
+  <tr><td>POST</td><td>/api/v1/insurance/webhook/payout</td><td>Receive automatic payout from provider</td><td>API Key</td></tr>
+</table>
+
+<h3>Documents</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Role</th></tr>
+  <tr><td>POST</td><td>/api/v1/documents</td><td>Upload document (ID, certificate, contract)</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/documents</td><td>Search documents by type, member, date</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/documents/:id</td><td>Download/view a document</td><td>Clerk, Manager</td></tr>
+  <tr><td>GET</td><td>/api/v1/documents/expiring</td><td>List documents expiring within N days</td><td>Manager</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                12. TEST PLAN                                   -->
+<!-- ============================================================ -->
+<h1 id="testing">12. Test Plan</h1>
+
+<h2>12.1 Testing Strategy</h2>
+<table>
+  <tr><th>Test Level</th><th>Scope</th><th>Tools</th></tr>
+  <tr><td>Unit Tests</td><td>Individual functions: tax calculation, calendar conversion, price calculation, payment logic</td><td>Jest / Pytest</td></tr>
+  <tr><td>Integration Tests</td><td>API endpoints, database operations, payment gateway integration</td><td>Supertest, Postman</td></tr>
+  <tr><td>System Tests</td><td>End-to-end workflows: collection &rarr; payment, order &rarr; export</td><td>Cypress / Playwright</td></tr>
+  <tr><td>Performance Tests</td><td>Concurrent users, sync throughput, large dataset queries</td><td>k6, Artillery</td></tr>
+  <tr><td>Offline Tests</td><td>Offline operation, sync conflict resolution, data integrity after reconnect</td><td>Manual + automated</td></tr>
+  <tr><td>Security Tests</td><td>RBAC enforcement, injection prevention, data encryption verification</td><td>OWASP ZAP</td></tr>
+  <tr><td>UAT</td><td>Real cooperative staff testing actual workflows</td><td>Manual with test scripts</td></tr>
+</table>
+
+<h2>12.2 Critical Test Cases</h2>
+<table>
+  <tr><th>ID</th><th>Test Case</th><th>Expected Result</th></tr>
+  <tr><td>TC-01</td><td>Ethiopian calendar conversion for all 13 months including Pagume</td><td>Correct Gregorian &harr; Ethiopian conversion for edge cases (month 13, leap year)</td></tr>
+  <tr><td>TC-02</td><td>Produce collection while completely offline for 48 hours</td><td>All transactions saved locally, receipts printed, sync completes without data loss when reconnected</td></tr>
+  <tr><td>TC-03</td><td>Two clerks edit same member offline, sync simultaneously</td><td>Conflict detected, last-write-wins with audit trail of both changes, no data corruption</td></tr>
+  <tr><td>TC-04</td><td>Farmer payment with all deductions applied</td><td>Net payment = produce value - input credits - loans - service charge. All values correct to 2 decimal places.</td></tr>
+  <tr><td>TC-05</td><td>Income tax calculation for salary of 14,001 ETB</td><td>Tax = 0 + 300 + 400 + 750 + 1,500 + 0.35 = correct progressive calculation</td></tr>
+  <tr><td>TC-06</td><td>EUDR report with 500 farmers across 3 cooperatives</td><td>Report contains all GPS coordinates, no missing plots, valid GeoJSON, PDF generated under 30 seconds</td></tr>
+  <tr><td>TC-07</td><td>USSD balance check by farmer with Amharic response</td><td>Correct balance displayed in Amharic with Ge'ez numerals option, response under 3 seconds</td></tr>
+  <tr><td>TC-08</td><td>Telebirr batch payment for 1,000 farmers</td><td>All payments processed, failures identified, SMS sent for successful payments, retry mechanism for failures</td></tr>
+  <tr><td>TC-09</td><td>VAT return generation for a month with 500 transactions</td><td>Correct totals, all invoices included, ERCA-compatible format, matching journal entries</td></tr>
+  <tr><td>TC-10</td><td>Lot traceability from export shipment back to individual farm plots</td><td>Complete chain: shipment &rarr; lots &rarr; deliveries &rarr; members &rarr; plots with GPS, no broken links</td></tr>
+  <tr><td>TC-11</td><td>Role-based access: Clerk tries to access financial reports</td><td>Access denied with appropriate error message</td></tr>
+  <tr><td>TC-12</td><td>Buyer places order, negotiates, signs contract, receives invoice</td><td>Full workflow completes with all status transitions logged</td></tr>
+  <tr><td>TC-13</td><td>Farmer advance payment with automatic deduction at next delivery</td><td>Advance issued, deducted correctly from next produce payment, farmer SMS shows gross/deduction/net</td></tr>
+  <tr><td>TC-14</td><td>Transport trip with loading manifest and destination weight verification</td><td>Manifest generated, weight discrepancy flagged when destination weight differs by &gt;1%, cost allocated to lots</td></tr>
+  <tr><td>TC-15</td><td>Full coffee cupping session with SCA scorecard and ECX grade assignment</td><td>All 11 attributes scored, total calculated correctly, ECX grade auto-assigned, quality certificate generated</td></tr>
+  <tr><td>TC-16</td><td>ECX price import and price alert SMS trigger</td><td>Daily prices imported automatically, SMS sent to managers when price crosses configured threshold</td></tr>
+  <tr><td>TC-17</td><td>Union aggregated inventory across 5 cooperatives</td><td>Combined stock view correct, inter-cooperative transfer tracked, union export allocation works</td></tr>
+  <tr><td>TC-18</td><td>Farmer complaint via USSD with escalation and resolution</td><td>Complaint created via USSD, auto-assigned, escalated after 48hr, resolution SMS sent to farmer</td></tr>
+  <tr><td>TC-19</td><td>Carbon footprint calculation for an export lot</td><td>CO2 calculation includes farm + transport + processing stages, sustainability report generated</td></tr>
+  <tr><td>TC-20</td><td>Weather index insurance automatic payout to 50 farmers</td><td>Payout received via webhook, credited to all affected farmer accounts, SMS notifications sent</td></tr>
+  <tr><td>TC-21</td><td>Document upload offline and sync with expiry alerts</td><td>Document stored locally, synced on reconnect, expiry alert triggered at 90/60/30 days</td></tr>
+  <tr><td>TC-22</td><td>AI fraud detection flags unusual weight spike for a farmer</td><td>System detects delivery weight 3x historical average, generates alert for manager review</td></tr>
+</table>
+
+<h2>12.3 Acceptance Criteria</h2>
+<ul>
+  <li>All unit tests pass with &gt;90% code coverage</li>
+  <li>All critical test cases (TC-01 through TC-22) pass</li>
+  <li>System handles 500 concurrent users without degradation</li>
+  <li>Offline sync resolves 100% of conflicts without data loss</li>
+  <li>Ethiopian calendar conversion is accurate for dates from 1900 to 2100 EC</li>
+  <li>All Amharic text renders correctly in UI, receipts, and PDF reports</li>
+  <li>Payment processing has &lt;1% failure rate (excluding network issues)</li>
+  <li>EUDR report passes EU information system validation schema</li>
+  <li>No OWASP Top 10 vulnerabilities detected</li>
+  <li>UAT sign-off from at least 2 cooperative managers and 3 clerks</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- APPENDIX -->
+<h1>Appendix A: Ethiopian Calendar Reference</h1>
+<table>
+  <tr><th>#</th><th>Month (Amharic)</th><th>Month (English)</th><th>Days</th><th>Gregorian Approx</th></tr>
+  <tr><td>1</td><td>መስከረም</td><td>Meskerem</td><td>30</td><td>Sep 11 - Oct 10</td></tr>
+  <tr><td>2</td><td>ጥቅምት</td><td>Tikimt</td><td>30</td><td>Oct 11 - Nov 9</td></tr>
+  <tr><td>3</td><td>ኅዳር</td><td>Hidar</td><td>30</td><td>Nov 10 - Dec 9</td></tr>
+  <tr><td>4</td><td>ታኅሣሥ</td><td>Tahsas</td><td>30</td><td>Dec 10 - Jan 8</td></tr>
+  <tr><td>5</td><td>ጥር</td><td>Tir</td><td>30</td><td>Jan 9 - Feb 7</td></tr>
+  <tr><td>6</td><td>የካቲት</td><td>Yekatit</td><td>30</td><td>Feb 8 - Mar 9</td></tr>
+  <tr><td>7</td><td>መጋቢት</td><td>Megabit</td><td>30</td><td>Mar 10 - Apr 8</td></tr>
+  <tr><td>8</td><td>ሚያዝያ</td><td>Miyazya</td><td>30</td><td>Apr 9 - May 8</td></tr>
+  <tr><td>9</td><td>ግንቦት</td><td>Ginbot</td><td>30</td><td>May 9 - Jun 7</td></tr>
+  <tr><td>10</td><td>ሰኔ</td><td>Sene</td><td>30</td><td>Jun 8 - Jul 7</td></tr>
+  <tr><td>11</td><td>ሐምሌ</td><td>Hamle</td><td>30</td><td>Jul 8 - Aug 6</td></tr>
+  <tr><td>12</td><td>ነሐሴ</td><td>Nehase</td><td>30</td><td>Aug 7 - Sep 5</td></tr>
+  <tr><td>13</td><td>ጳጉሜ</td><td>Pagume</td><td>5/6</td><td>Sep 6 - Sep 10/11</td></tr>
+</table>
+
+<h1>Appendix B: Ethiopian Tax Brackets (July 2025)</h1>
+<table>
+  <tr><th>Bracket</th><th>Monthly Income (ETB)</th><th>Rate</th><th>Deduction</th></tr>
+  <tr><td>1</td><td>0 &ndash; 2,000</td><td>0%</td><td>0</td></tr>
+  <tr><td>2</td><td>2,001 &ndash; 4,000</td><td>15%</td><td>300</td></tr>
+  <tr><td>3</td><td>4,001 &ndash; 6,000</td><td>20%</td><td>500</td></tr>
+  <tr><td>4</td><td>6,001 &ndash; 9,000</td><td>25%</td><td>800</td></tr>
+  <tr><td>5</td><td>9,001 &ndash; 14,000</td><td>30%</td><td>1,250</td></tr>
+  <tr><td>6</td><td>Above 14,000</td><td>35%</td><td>1,950</td></tr>
+</table>
+<p>Pension: Employee 7% + Employer 11% on gross salary up to ETB 15,000/month</p>
+
+<br><br>
+<hr>
+<p style="text-align: center; color: #888; font-size: 13px;">
+  AgriCoop ERP &mdash; SDLC Documentation v1.0<br>
+  Ginbot 12, 2018 E.C. (May 20, 2026 G.C.)<br>
+  CONFIDENTIAL
+</p>
+
+</body>
+</html>

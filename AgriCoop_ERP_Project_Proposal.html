@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriCoop ERP - Project Proposal</title>
+<style>
+  @media print {
+    body { margin: 0; }
+    .page-break { page-break-before: always; }
+    table { page-break-inside: avoid; }
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #fff;
+  }
+  .cover {
+    text-align: center;
+    padding: 120px 40px;
+    border: 3px solid #1b5e20;
+    margin-bottom: 60px;
+  }
+  .cover h1 {
+    font-size: 36px;
+    color: #1b5e20;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .cover h2 {
+    font-size: 22px;
+    color: #2e7d32;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+  .cover .subtitle {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 5px;
+  }
+  .cover .date {
+    font-size: 14px;
+    color: #888;
+    margin-top: 40px;
+  }
+  h1 {
+    color: #1b5e20;
+    border-bottom: 2px solid #1b5e20;
+    padding-bottom: 8px;
+    font-size: 26px;
+    margin-top: 50px;
+  }
+  h2 {
+    color: #2e7d32;
+    font-size: 20px;
+    margin-top: 35px;
+  }
+  h3 {
+    color: #388e3c;
+    font-size: 16px;
+    margin-top: 25px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+  }
+  th {
+    background: #e8f5e9;
+    color: #1b5e20;
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid #c8e6c9;
+    font-weight: 600;
+  }
+  td {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) {
+    background: #fafafa;
+  }
+  .process-box {
+    background: #f1f8e9;
+    border-left: 4px solid #4caf50;
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .process-box h4 {
+    color: #2e7d32;
+    margin: 0 0 10px 0;
+    font-size: 15px;
+  }
+  .process-box ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .process-box li {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  pre {
+    background: #263238;
+    color: #e0e0e0;
+    padding: 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .receipt-box {
+    background: #fff8e1;
+    border: 2px dashed #ffa000;
+    padding: 15px 20px;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    border-radius: 4px;
+  }
+  .toc {
+    background: #f5f5f5;
+    padding: 25px 35px;
+    border-radius: 8px;
+    margin: 30px 0;
+  }
+  .toc h2 {
+    margin-top: 0;
+    color: #1b5e20;
+  }
+  .toc ol {
+    padding-left: 20px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+  }
+  .toc a {
+    color: #2e7d32;
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .highlight-box {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .warning-box {
+    background: #fff3e0;
+    border-left: 4px solid #f57c00;
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .architecture-diagram {
+    background: #eceff1;
+    padding: 20px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-x: auto;
+  }
+  .flow-diagram {
+    background: #f3e5f5;
+    padding: 20px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  ul, ol {
+    padding-left: 25px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  strong {
+    color: #1a1a1a;
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+  }
+  .metric-card {
+    background: #e8f5e9;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+  }
+  .metric-card .number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1b5e20;
+  }
+  .metric-card .label {
+    font-size: 13px;
+    color: #555;
+  }
+  .print-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #1b5e20;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1000;
+  }
+  .print-btn:hover {
+    background: #2e7d32;
+  }
+  @media print {
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF</button>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <h1>AgriCoop ERP</h1>
+  <h2>Ethiopian Agriculture Cooperative Enterprise Resource Planning System</h2>
+  <p class="subtitle">Comprehensive Project Proposal</p>
+  <p class="subtitle">Digitizing Ethiopia's Agricultural Value Chain</p>
+  <p class="date">Prepared: Ginbot 12, 2018 E.C. (May 20, 2026 G.C.)</p>
+  <p class="date">Version 2.0</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#exec">Executive Summary</a></li>
+    <li><a href="#objectives">Project Objectives</a></li>
+    <li><a href="#overview">System Overview</a></li>
+    <li><a href="#modules">Detailed Module Specifications</a>
+      <ol>
+        <li>Member Management</li>
+        <li>Produce Collection & Tracking</li>
+        <li>Inventory & Warehouse Management</li>
+        <li>Farm & Plot Management</li>
+        <li>Worker Management</li>
+        <li>Financial Management</li>
+        <li>HR & Payroll</li>
+        <li>Sales & Contract Management</li>
+        <li>Export Management</li>
+        <li>Farmer Portal (SMS/USSD/IVR)</li>
+        <li>Buyer Portal</li>
+        <li>Governance & Compliance</li>
+        <li>Dashboard & Analytics</li>
+        <li>Equipment & Asset Management</li>
+        <li>Certification Management</li>
+        <li>Agricultural Credit & Advance Payments</li>
+        <li>Transport & Logistics</li>
+        <li>Quality Lab & Cupping Management</li>
+        <li>Market Intelligence & Price Alerts</li>
+        <li>Cooperative Union & Federation Management</li>
+        <li>AI-Powered Features</li>
+        <li>Complaint & Dispute Resolution</li>
+        <li>Sustainability & Carbon Credits</li>
+        <li>Crop Insurance Integration</li>
+        <li>Document & ID Management</li>
+      </ol>
+    </li>
+    <li><a href="#localization">Ethiopian Localization Requirements</a></li>
+    <li><a href="#technical">Technical Requirements</a></li>
+    <li><a href="#roles">User Roles & Permissions</a></li>
+    <li><a href="#phases">Implementation Phases</a></li>
+    <li><a href="#revenue">Revenue Model</a></li>
+    <li><a href="#risks">Risk Analysis</a></li>
+    <li><a href="#success">Success Metrics</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ol>
+</div>
+
+<div class="page-break"></div>
+
+<!-- 1. EXECUTIVE SUMMARY -->
+<h1 id="exec">1. Executive Summary</h1>
+
+<h2>1.1 Project Title</h2>
+<p><strong>AgriCoop ERP</strong> &mdash; An Integrated Enterprise Resource Planning System for Ethiopian Agricultural Cooperatives and Commercial Farms</p>
+
+<h2>1.2 Problem Statement</h2>
+<p>Ethiopia's agricultural sector accounts for 34.9% of GDP and employs approximately 70% of the population. Thousands of agricultural cooperatives and commercial farms operate across the country, collectively managing billions of Birr in produce trade annually. Yet, <strong>99%+ of these organizations rely on paper-based record keeping</strong>, manual bookkeeping, and fragmented processes.</p>
+
+<p>This leads to:</p>
+<ul>
+  <li>Financial fraud and embezzlement due to lack of digital audit trails</li>
+  <li>Inaccurate produce tracking and weight disputes between farmers and cooperatives</li>
+  <li>Inability to comply with EU Deforestation Regulation (EUDR), threatening Ethiopia's #1 export market</li>
+  <li>Tax non-compliance and incomplete ERCA reporting</li>
+  <li>Delayed and unfair farmer payments</li>
+  <li>Loss of export revenue due to a 30-55 day manual documentation process</li>
+  <li>No visibility for government into real agricultural production data</li>
+</ul>
+
+<div class="warning-box">
+  <strong>Critical Finding:</strong> As of December 2024, only one cooperative union (Bench Maji, with Cnet-built ERP) has been documented as having a digital management system &mdash; out of thousands of cooperatives nationwide.
+</div>
+
+<h2>1.3 Proposed Solution</h2>
+<p>AgriCoop ERP is a comprehensive, offline-first, multi-language enterprise resource planning system with <strong>25 integrated modules</strong>, designed specifically for Ethiopian agricultural cooperatives, unions, and commercial farms. It digitizes the entire agricultural value chain &mdash; from farmer registration, produce collection, quality testing, and credit management through processing, transport, sales, export documentation, carbon credit tracking, and government compliance reporting.</p>
+
+<h2>1.4 Target Market</h2>
+<table>
+  <tr><th>Segment</th><th>Description</th></tr>
+  <tr><td><strong>Primary</strong></td><td>Agricultural cooperatives and cooperative unions (coffee, sesame, pulses, oilseeds, honey)</td></tr>
+  <tr><td><strong>Secondary</strong></td><td>Commercial farms and plantations (coffee estates, flower farms, agribusiness companies)</td></tr>
+  <tr><td><strong>Tertiary</strong></td><td>Buyers/exporters who trade with cooperatives, government agencies requiring compliance data</td></tr>
+</table>
+
+<h2>1.5 Market Opportunity</h2>
+<div class="metric-grid">
+  <div class="metric-card">
+    <div class="number">$53.88M</div>
+    <div class="label">Ethiopian ERP market by 2029</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">9.14%</div>
+    <div class="label">Annual growth rate (CAGR)</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">30M</div>
+    <div class="label">Farmers targeted by Digital Agriculture Roadmap 2025-2032</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">1</div>
+    <div class="label">Known competitor in this specific niche</div>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- 2. PROJECT OBJECTIVES -->
+<h1 id="objectives">2. Project Objectives</h1>
+
+<h2>2.1 Primary Objectives</h2>
+<ol>
+  <li>Build a fully functional ERP system that manages the end-to-end operations of Ethiopian agricultural cooperatives</li>
+  <li>Provide digital traceability from farm plot to export shipment, enabling EUDR compliance</li>
+  <li>Digitize farmer payments, reducing delays and fraud</li>
+  <li>Automate tax compliance (ERCA VAT, WHT, income tax) and government reporting</li>
+  <li>Support both cooperative and commercial farm operating modes within a single platform</li>
+</ol>
+
+<h2>2.2 Secondary Objectives</h2>
+<ol>
+  <li>Provide farmers with SMS/USSD-based access to their account information (no smartphone or literacy required)</li>
+  <li>Create a buyer portal that connects cooperatives directly with exporters and local market buyers</li>
+  <li>Generate real-time agricultural production data for government statistical purposes</li>
+  <li>Reduce the export documentation cycle from 30-55 days to under 15 days through digital tracking</li>
+  <li>Support multiple Ethiopian languages (Amharic, Oromiffa, Tigrinya) and the Ethiopian calendar natively</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- 3. SYSTEM OVERVIEW -->
+<h1 id="overview">3. System Overview</h1>
+
+<h2>3.1 Operating Modes</h2>
+<p>The system operates in two configurable modes:</p>
+<table>
+  <tr><th>Mode</th><th>Description</th><th>Key Difference</th></tr>
+  <tr><td><strong>Cooperative Mode</strong></td><td>For agricultural cooperatives and unions that collect produce from member farmers, process it, and sell to buyers</td><td>Members deliver produce, cooperative pays them</td></tr>
+  <tr><td><strong>Commercial Farm Mode</strong></td><td>For agribusiness companies that own farmland, employ workers, produce crops, process, and sell/export directly</td><td>Company owns production, pays employees</td></tr>
+</table>
+<p>Approximately <strong>60% of system modules are shared</strong> between both modes.</p>
+
+<h2>3.2 System Architecture</h2>
+<div class="architecture-diagram">
++---------------------------------------------------------------------+
+|                      AgriCoop ERP Platform                           |
++--------------+--------------+--------------+------------------------+
+|  Clerk App   |  Manager     |  Buyer       |  Farmer                |
+|  (Tablet/    |  Dashboard   |  Portal      |  Interface             |
+|  Phone)      |  (Web)       |  (Web)       |  (SMS/USSD/IVR)        |
+|  Icon-based  |  Full UI     |  Full UI     |  No smartphone needed  |
+|  Offline-    |  Amharic +   |  English +   |  Amharic/Oromiffa/     |
+|  first       |  English     |  Amharic     |  Tigrinya              |
++--------------+--------------+--------------+------------------------+
+|                    API Layer (REST + GraphQL)                        |
++--------------+--------------+--------------+------------------------+
+|  Core        |  Finance     |  Trade       |  External              |
+|  Services    |  Services    |  Services    |  Integrations          |
+|              |              |              |                        |
+|  - Members   |  - Accounts  |  - Sales     |  - Telebirr API        |
+|  - Produce   |  - Payroll   |  - Contracts |  - CBE Birr API        |
+|  - Inventory |  - Tax       |  - Export    |  - SMS Gateway         |
+|  - Farming   |  - Loans     |  - Buyer     |  - USSD Gateway        |
+|  - Workers   |  - Banking   |  - Pricing   |  - ERCA (tax)          |
+|  - GPS/GIS   |  - Forex     |  - EUDR      |  - ECX (prices)        |
+|  - Quality   |  - Credit    |  - Transport |  - ESW (customs)       |
+|  - Documents |  - Insurance |  - Carbon    |  - Weather API         |
+|  - Complaints|  - Union Mgmt|  - AI/ML     |  - Insurance Providers |
++--------------+--------------+--------------+------------------------+
+|                 Database + Offline Sync Engine                       |
++--------------+------------------------------------------------------+
+|                 Infrastructure (Cloud + Edge)                        |
++---------------------------------------------------------------------+
+</div>
+
+<h2>3.3 End-to-End Transaction Flow</h2>
+<div class="flow-diagram">
+FARMER              COOPERATIVE             WAREHOUSE            BUYER
+  |                     |                      |                    |
+  +-- Delivers -------> +-- Weighs & grades    |                    |
+  +-- Gets receipt <--- +-- Records in system  |                    |
+  |                     +-- Sends to store --> +-- Receives         |
+  |                     |                      +-- Processes        |
+  |                     |                      |                    |
+  |                     |    Buyer browses stock <-----------------+
+  |                     |    Buyer places order <------------------+
+  |                     +-- Accepts order       |                    |
+  |                     +-- Signs contract --------------------------+
+  |                     |                      |                    |
+  |                     |                      +-- Quality check -> +
+  |                     |                      +-- Prepares lot     |
+  |                     |                      |                    +-- Pays
+  |                     +-- Receives payment    |                    |
+  +-- Gets paid <------ +-- Pays farmer        |                    |
+  +-- SMS confirmation  |                      |                    |
+  |                     |                      |                    |
+  |                [EXPORT PATH]               |                    |
+  |                     +-- Export docs --------+-------------------+
+  |                     |                      +-- Ships            |
+  |                     +-- Contract closed     |     Contract closed+
+  |                     |                      |                    |
+  |                [LOCAL PATH]                |                    |
+  |                     +-- Invoice + VAT/WHT  |                    +-- Picks up
+  |                     +-- Receives payment   |                    +-- Pays
+  +-- Gets paid <------ +-- Pays farmer        |                    |
+</div>
+
+<div class="page-break"></div>
+
+<!-- 4. DETAILED MODULE SPECIFICATIONS -->
+<h1 id="modules">4. Detailed Module Specifications</h1>
+
+<!-- MODULE 1 -->
+<h2>4.1 Module 1: Member Management (Cooperative Mode)</h2>
+<p><strong>Purpose:</strong> Register and manage cooperative member farmers, their land, and equity.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Member Registration</td><td>Name (Amharic), Fayda digital ID or manual ID, phone number, kebele, woreda, zone</td></tr>
+  <tr><td>Land Registration</td><td>Plot size (hectares), GPS coordinates (polygon), crop types, altitude, soil type</td></tr>
+  <tr><td>Share/Equity Tracking</td><td>Initial share purchase, additional contributions, current equity balance</td></tr>
+  <tr><td>Family Records</td><td>Spouse, dependents (relevant for inheritance and membership transfer)</td></tr>
+  <tr><td>Membership Status</td><td>Active, inactive, suspended, deceased &mdash; with date tracking</td></tr>
+  <tr><td>Member Card</td><td>Auto-generate and print membership card with photo and QR code</td></tr>
+  <tr><td>Dividend Calculation</td><td>Calculate and record annual dividend based on shares and cooperative profit</td></tr>
+  <tr><td>Credit Limit</td><td>Set and track maximum input credit allowed per member based on history</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: New Member Registration</h4>
+  <ol>
+    <li>Farmer visits cooperative office with ID and land ownership documents</li>
+    <li>Clerk scans Fayda ID or manually enters details</li>
+    <li>Clerk records land plots with GPS coordinates (walks plot boundary with phone or enters manually)</li>
+    <li>Farmer pays membership fee and initial share contribution</li>
+    <li>System generates member ID (format: COOP-YYYY-NNNN)</li>
+    <li>System prints membership card</li>
+    <li>Farmer receives SMS confirmation of registration</li>
+  </ol>
+</div>
+
+<div class="process-box">
+  <h4>Process: Annual Dividend Distribution</h4>
+  <ol>
+    <li>At end of fiscal year, accountant enters total distributable profit</li>
+    <li>System calculates each member's share based on: equity percentage + volume of produce delivered (patronage dividend)</li>
+    <li>Manager reviews and approves</li>
+    <li>System generates payment list</li>
+    <li>Payments made via Telebirr/bank/cash</li>
+    <li>Each member receives SMS notification</li>
+  </ol>
+</div>
+
+<!-- MODULE 2 -->
+<h2>4.2 Module 2: Produce Collection & Tracking (Cooperative Mode)</h2>
+<p><strong>Purpose:</strong> Record, weigh, grade, and track all produce received from member farmers.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Farmer Identification</td><td>Scan Fayda ID, enter member ID, or search by name</td></tr>
+  <tr><td>Weighing</td><td>Manual entry or digital scale integration (USB/Bluetooth)</td></tr>
+  <tr><td>Quality Grading</td><td>Grade selection with photo reference guide for each grade level</td></tr>
+  <tr><td>Receipt Generation</td><td>Print Amharic receipt with: farmer name, date, weight, grade, estimated price</td></tr>
+  <tr><td>SMS Confirmation</td><td>Auto-send delivery confirmation to farmer's phone</td></tr>
+  <tr><td>Batch/Lot Assignment</td><td>Every delivery assigned to a traceable lot number</td></tr>
+  <tr><td>Daily Summary</td><td>End-of-day report: total collected, by grade, by farmer count</td></tr>
+  <tr><td>Season Management</td><td>Open/close harvest seasons, all data tied to specific season</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Produce Reception</h4>
+  <ol>
+    <li>Farmer arrives at collection point with produce</li>
+    <li>Clerk identifies farmer (Fayda scan, member ID card, or name search)</li>
+    <li>System displays farmer profile and outstanding balance</li>
+    <li>Clerk weighs produce (digital scale auto-capture or manual entry)</li>
+    <li>Clerk selects quality grade using visual grade reference</li>
+    <li>System calculates estimated payment: weight x grade price</li>
+    <li>System assigns lot/batch number</li>
+    <li>Clerk confirms and saves transaction</li>
+    <li>System prints receipt in Amharic</li>
+    <li>Farmer receives SMS confirmation</li>
+  </ol>
+</div>
+
+<div class="receipt-box">
+  ===================================<br>
+  [Cooperative Name]<br>
+  Coffee Receipt / &#x12E8;&#x1261;&#x1293; &#x12F0;&#x1228;&#x1230;&#x129D;<br>
+  -----------------------------------<br>
+  Name: Dawit Tesfaye<br>
+  Member ID: COOP-2025-0142<br>
+  Date: Ginbot 12, 2018 (Ethiopian)<br>
+  -----------------------------------<br>
+  Product: Coffee (Cherry)<br>
+  Weight: 45.5 kg<br>
+  Grade: Grade 1<br>
+  Price/kg: 50 Birr<br>
+  Est. Payment: 2,275 Birr<br>
+  -----------------------------------<br>
+  Lot #: LOT-YRG-2018-0423<br>
+  ===================================
+</div>
+
+<!-- MODULE 3 -->
+<h2>4.3 Module 3: Inventory & Warehouse Management</h2>
+<p><strong>Purpose:</strong> Track all produce and agricultural inputs across warehouses.</p>
+<p><strong>Mode:</strong> Shared (Cooperative + Commercial Farm)</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Warehouse Registry</td><td>Multiple warehouses with location, capacity, type (dry, cold, open)</td></tr>
+  <tr><td>Produce Receiving</td><td>Record incoming produce with weight verification against sent weight</td></tr>
+  <tr><td>Processing Tracking</td><td>Track stages: cherry &rarr; washed &rarr; dried &rarr; hulled &rarr; graded</td></tr>
+  <tr><td>Weight Conversion</td><td>Monitor conversion ratios (e.g., 6:1 cherry to green bean)</td></tr>
+  <tr><td>Input Inventory</td><td>Track seeds, fertilizer, chemicals, packaging materials</td></tr>
+  <tr><td>Expiry Management</td><td>Alert before inputs expire</td></tr>
+  <tr><td>Stock Transfer</td><td>Move stock between warehouses with documentation</td></tr>
+  <tr><td>Loss Recording</td><td>Record and categorize losses: spoilage, theft, natural shrinkage</td></tr>
+  <tr><td>Lot Traceability</td><td>Full chain: farm plot &rarr; farmer &rarr; collection &rarr; lot &rarr; warehouse &rarr; export</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Coffee Processing Tracking</h4>
+  <ol>
+    <li>Cherry received: 6,000 kg</li>
+    <li>After pulping: 5,400 kg (10% mucilage removed)</li>
+    <li>After fermentation: 5,400 kg (quality change, same weight)</li>
+    <li>After washing: 5,200 kg (minor loss)</li>
+    <li>After drying: 2,200 kg (moisture removed, ~58% weight loss)</li>
+    <li>After hulling: 1,000 kg (parchment removed)</li>
+    <li>Final green bean: 1,000 kg (overall ratio: 6:1 from cherry)</li>
+    <li>System alerts if ratio is abnormal compared to historical data</li>
+  </ol>
+</div>
+
+<!-- MODULE 4 -->
+<h2>4.4 Module 4: Farm & Plot Management (Commercial Farm Mode)</h2>
+<p><strong>Purpose:</strong> Manage company-owned farmland, plots, and farming activities.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Farm Registry</td><td>Register farms with name, location, total area, elevation, climate zone</td></tr>
+  <tr><td>Plot/Block Management</td><td>Divide farms into plots with GPS polygons, name, area, soil type</td></tr>
+  <tr><td>Activity Recording</td><td>Log all field activities: planting, fertilizing, spraying, weeding, pruning, irrigation</td></tr>
+  <tr><td>Input Usage Tracking</td><td>Record what inputs were applied to which plot (certification compliance)</td></tr>
+  <tr><td>Harvest Recording</td><td>Record harvest per plot: date, quantity, workers, yield per hectare</td></tr>
+  <tr><td>Season Comparison</td><td>Compare yield, cost, and quality across seasons for each plot</td></tr>
+  <tr><td>Production Cost Analysis</td><td>Calculate total cost per kg of finished product</td></tr>
+  <tr><td>EUDR Mapping</td><td>GPS polygon of every plot auto-feeds EUDR traceability reports</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Production Cost Analysis</h4>
+  <ol>
+    <li>System aggregates all costs per plot per season: land, inputs, labor, processing, overhead</li>
+    <li>Calculates: total cost, cost per hectare, cost per kg of finished product</li>
+    <li>Compares against selling price to determine profit margin</li>
+    <li>Farm manager uses this to identify inefficiencies and plan next season</li>
+  </ol>
+</div>
+
+<!-- MODULE 5 -->
+<h2>4.5 Module 5: Worker Management (Commercial Farm Mode)</h2>
+<p><strong>Purpose:</strong> Manage farm employees &mdash; permanent, seasonal, and daily laborers.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Worker Registration</td><td>Name, Fayda ID, phone, address, job role, hire date, worker type</td></tr>
+  <tr><td>Worker Types</td><td>Permanent staff, seasonal contract, daily laborer, piece-rate worker</td></tr>
+  <tr><td>Attendance Tracking</td><td>Daily check-in/check-out (biometric, manual, or mobile)</td></tr>
+  <tr><td>Task Assignment</td><td>Assign workers to specific plots and activities</td></tr>
+  <tr><td>Piece-Rate Tracking</td><td>Record kg picked/processed per worker (for harvest payment)</td></tr>
+  <tr><td>Leave Management</td><td>Annual leave, sick leave, maternity leave tracking</td></tr>
+  <tr><td>Contract Management</td><td>Employment contract generation with terms, duration, renewal dates</td></tr>
+</table>
+
+<!-- MODULE 6 -->
+<h2>4.6 Module 6: Financial Management</h2>
+<p><strong>Purpose:</strong> Complete accounting, tax compliance, and financial reporting.</p>
+<p><strong>Mode:</strong> Shared (Cooperative + Commercial Farm)</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Chart of Accounts</td><td>Pre-configured for Ethiopian cooperative/farm accounting standards</td></tr>
+  <tr><td>Double-Entry Bookkeeping</td><td>Every transaction creates debit and credit entries automatically</td></tr>
+  <tr><td>Farmer Accounts (Coop)</td><td>Individual ledger per farmer: produce value, input credits, payments</td></tr>
+  <tr><td>Accounts Receivable</td><td>Track money owed by buyers</td></tr>
+  <tr><td>Accounts Payable</td><td>Track money owed to suppliers, farmers, workers</td></tr>
+  <tr><td>Bank Management</td><td>Multiple bank accounts, reconciliation, transfers</td></tr>
+  <tr><td>Multi-Currency</td><td>ETB as primary, USD/EUR for export transactions</td></tr>
+  <tr><td>Forex Management</td><td>Track exchange rates, 50% conversion rule for exporters</td></tr>
+  <tr><td>Loan Management</td><td>Both borrowing (from banks) and lending (to members)</td></tr>
+  <tr><td>Financial Statements</td><td>Balance sheet, income statement, cash flow &mdash; auto-generated</td></tr>
+</table>
+
+<h3>Ethiopian Tax Compliance</h3>
+<table>
+  <tr><th>Tax Type</th><th>Rate</th><th>System Handling</th></tr>
+  <tr><td>VAT</td><td>15%</td><td>Auto-calculated on sales/purchases, monthly return generated</td></tr>
+  <tr><td>WHT (goods/services)</td><td>2%</td><td>Auto-deducted, certificates generated, monthly remittance report</td></tr>
+  <tr><td>Employee Income Tax</td><td>0-35% (6 brackets)</td><td>Auto-calculated in payroll per July 2025 law</td></tr>
+  <tr><td>Pension</td><td>7% employee + 11% employer</td><td>Auto-calculated, max on 15,000 ETB base salary</td></tr>
+  <tr><td>Business Income Tax</td><td>Per ERCA schedule</td><td>Annual return data prepared</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Pay Farmers</h4>
+  <ol>
+    <li>Manager initiates payment cycle for a season or period</li>
+    <li>System calculates per farmer: total produce value - input credits - loan repayments - service charge = net payable</li>
+    <li>Generates payment list with all farmers and amounts</li>
+    <li>Manager reviews and approves</li>
+    <li>Accountant selects payment method per farmer (Telebirr, bank transfer, cash)</li>
+    <li>System executes payments (Telebirr API / bank file / cash voucher)</li>
+    <li>Each farmer receives SMS confirmation with amount paid</li>
+    <li>Journal entries auto-created in accounting module</li>
+  </ol>
+</div>
+
+<!-- MODULE 7 -->
+<h2>4.7 Module 7: HR & Payroll</h2>
+<p><strong>Purpose:</strong> Manage cooperative/farm staff, attendance, and monthly payroll processing.</p>
+<p><strong>Mode:</strong> Shared</p>
+
+<h3>Payroll Tax Brackets (Effective July 2025)</h3>
+<table>
+  <tr><th>Taxable Income (ETB/month)</th><th>Tax Rate</th></tr>
+  <tr><td>0 &mdash; 2,000</td><td>0%</td></tr>
+  <tr><td>2,001 &mdash; 4,000</td><td>15%</td></tr>
+  <tr><td>4,001 &mdash; 6,000</td><td>20%</td></tr>
+  <tr><td>6,001 &mdash; 9,000</td><td>25%</td></tr>
+  <tr><td>9,001 &mdash; 14,000</td><td>30%</td></tr>
+  <tr><td>Above 14,000</td><td>35%</td></tr>
+</table>
+<p>Pension: 7% employee + 11% employer (on gross salary up to 15,000 ETB/month)</p>
+
+<!-- MODULE 8 -->
+<h2>4.8 Module 8: Sales & Contract Management</h2>
+<p><strong>Purpose:</strong> Manage the entire sales process from buyer inquiry to final payment.</p>
+<p><strong>Mode:</strong> Shared</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Buyer Registry</td><td>Company profile, TIN, trade license, contact persons, certifications</td></tr>
+  <tr><td>Available Stock Display</td><td>Real-time listing of available produce by type, grade, quantity</td></tr>
+  <tr><td>Purchase Orders</td><td>Buyers submit orders, cooperatives accept/reject/counter</td></tr>
+  <tr><td>Price Negotiation</td><td>In-system negotiation with full history log</td></tr>
+  <tr><td>Sales Contracts</td><td>Digital contract generation with all terms</td></tr>
+  <tr><td>Invoice Generation</td><td>Auto-generated invoices with VAT, WHT (Amharic + English)</td></tr>
+  <tr><td>Payment Tracking</td><td>Track payments: pending, partial, complete, overdue</td></tr>
+  <tr><td>ECX Price Reference</td><td>Display current ECX auction prices as benchmark</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Direct Trade Sale</h4>
+  <ol>
+    <li>Buyer browses available stock on buyer portal</li>
+    <li>Submits purchase order: product, grade, quantity, offered price, payment terms</li>
+    <li>Cooperative manager receives notification and responds (accept/counter/reject)</li>
+    <li>Negotiation continues until agreement</li>
+    <li>Digital sales contract created with all terms</li>
+    <li>Both parties confirm digitally</li>
+    <li>Quality inspection conducted</li>
+    <li>Invoice generated with VAT/WHT calculations</li>
+    <li>Payment tracked through completion</li>
+  </ol>
+</div>
+
+<!-- MODULE 9 -->
+<h2>4.9 Module 9: Export Management</h2>
+<p><strong>Purpose:</strong> Manage the complete export process from lot preparation to shipment confirmation.</p>
+
+<h3>Export Document Workflow</h3>
+<table>
+  <tr><th>Step</th><th>Document/Action</th><th>System Role</th></tr>
+  <tr><td>1</td><td>Prepare export lot</td><td>System selects lots, generates composition report</td></tr>
+  <tr><td>2</td><td>Quality sampling & cupping</td><td>System records results</td></tr>
+  <tr><td>3</td><td>CLU Quality Certificate</td><td>System generates application, tracks status</td></tr>
+  <tr><td>4</td><td>Phytosanitary Certificate</td><td>System tracks application and receipt</td></tr>
+  <tr><td>5</td><td>ICO Certificate of Origin</td><td>System tracks status</td></tr>
+  <tr><td>6</td><td>Chamber of Commerce Certificate</td><td>System tracks status</td></tr>
+  <tr><td>7</td><td>Commercial Invoice</td><td>Auto-generated from sales contract</td></tr>
+  <tr><td>8</td><td>Packing List</td><td>Auto-generated from lot composition</td></tr>
+  <tr><td>9</td><td>Bank Permit</td><td>System tracks status</td></tr>
+  <tr><td>10</td><td>Customs Declaration (eCMS)</td><td>System prepares data for submission</td></tr>
+  <tr><td>11</td><td>EUDR Due Diligence Statement</td><td>Auto-generated from traceability data</td></tr>
+  <tr><td>12</td><td>Fumigation Certificate</td><td>System records certificate</td></tr>
+  <tr><td>13</td><td>Container & Transport Booking</td><td>System records booking details</td></tr>
+  <tr><td>14</td><td>Container Loading</td><td>System records container #, seal #, date</td></tr>
+  <tr><td>15</td><td>Truck to Port</td><td>System tracks departure/arrival</td></tr>
+  <tr><td>16</td><td>Port Clearance</td><td>System tracks clearance status</td></tr>
+  <tr><td>17</td><td>Vessel Loading</td><td>System records vessel name, departure</td></tr>
+  <tr><td>18</td><td>Bill of Lading</td><td>System records B/L number</td></tr>
+  <tr><td>19</td><td>Document Package to Buyer</td><td>System generates complete package</td></tr>
+  <tr><td>20</td><td>Shipment Confirmation</td><td>System closes export, triggers final payment</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>EUDR Traceability Report:</strong> The system auto-generates EU Deforestation Regulation compliance reports containing GPS coordinates of every contributing farm plot, chain of custody documentation, and a declaration that products are deforestation-free per Regulation (EU) 2023/1115. This is the <strong>single most valuable feature for exporters</strong> &mdash; without it, they cannot sell to the European market.
+</div>
+
+<!-- MODULE 10 -->
+<h2>4.10 Module 10: Farmer Portal (SMS/USSD/IVR)</h2>
+<p><strong>Purpose:</strong> Enable illiterate farmers to access their account information without a smartphone.</p>
+
+<table>
+  <tr><th>Channel</th><th>How It Works</th><th>Literacy Required</th></tr>
+  <tr><td><strong>SMS (Push)</strong></td><td>System sends notifications automatically</td><td>No &mdash; farmer just reads or has someone read</td></tr>
+  <tr><td><strong>USSD (Pull)</strong></td><td>Farmer dials code (*123#), navigates by pressing numbers</td><td>Minimal &mdash; just numbers</td></tr>
+  <tr><td><strong>IVR (Pull)</strong></td><td>Farmer calls a number, listens to voice prompts</td><td>None</td></tr>
+  <tr><td><strong>Paper Receipt</strong></td><td>Printed at every transaction in Amharic</td><td>Minimal</td></tr>
+</table>
+
+<h3>USSD Menu Structure</h3>
+<div class="architecture-diagram">
+*123# -> Language Selection
++-- 1. Amharic
++-- 2. Afaan Oromoo
++-- 3. Tigrinya
++-- 4. English
+
+Main Menu:
++-- 1. Balance         -> Shows net amount owed to farmer
++-- 2. Recent Deliveries -> Last 3 deliveries (date, weight, grade)
++-- 3. Input Credit    -> Outstanding input credit balance
++-- 4. Payment Status  -> Pending vs. completed payments
++-- 5. Help            -> Cooperative phone number
+</div>
+
+<!-- MODULE 11 -->
+<h2>4.11 Module 11: Buyer Portal</h2>
+<p><strong>Purpose:</strong> Web-based portal for exporters and local market buyers to browse stock, place orders, manage contracts, and track exports.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Stock Browsing</td><td>View available produce by type, grade, quantity, location, certification</td></tr>
+  <tr><td>Order Placement</td><td>Submit purchase orders with desired specifications</td></tr>
+  <tr><td>Price Negotiation</td><td>In-system negotiation with full history log</td></tr>
+  <tr><td>Contract Management</td><td>View, confirm, and track sales contracts</td></tr>
+  <tr><td>Invoice & Payment</td><td>View invoices, record payments, download receipts</td></tr>
+  <tr><td>Export Document Tracking</td><td>Track status of all 20 export document steps</td></tr>
+  <tr><td>EUDR Reports</td><td>Download traceability reports for EU compliance</td></tr>
+  <tr><td>Shipment Tracking</td><td>Track cargo from warehouse to destination</td></tr>
+</table>
+
+<!-- MODULE 12 -->
+<h2>4.12 Module 12: Governance & Compliance (Cooperative Mode)</h2>
+<p><strong>Purpose:</strong> Support cooperative governance requirements and regulatory compliance.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Board Management</td><td>Board member list, terms, roles, contact details</td></tr>
+  <tr><td>Meeting Records</td><td>General assembly and board meeting minutes, resolutions, attendance</td></tr>
+  <tr><td>Compliance Reports</td><td>Auto-generate reports for Federal Cooperative Agency</td></tr>
+  <tr><td>Audit Trail</td><td>Complete immutable log of who did what, when, on every transaction</td></tr>
+  <tr><td>Document Storage</td><td>Upload and store scanned licenses, certificates, agreements</td></tr>
+</table>
+
+<!-- MODULE 13 -->
+<h2>4.13 Module 13: Dashboard & Analytics</h2>
+<p><strong>Purpose:</strong> Visual dashboards and reports for all user levels.</p>
+
+<h3>Reports Generated</h3>
+<table>
+  <tr><th>Report</th><th>Frequency</th><th>Format</th></tr>
+  <tr><td>Daily Collection Summary</td><td>Daily</td><td>PDF (Amharic)</td></tr>
+  <tr><td>Farmer Payment Statement</td><td>On demand</td><td>PDF (Amharic)</td></tr>
+  <tr><td>Monthly Financial Statement</td><td>Monthly</td><td>PDF / Excel</td></tr>
+  <tr><td>VAT Return</td><td>Monthly</td><td>ERCA format</td></tr>
+  <tr><td>WHT Report & Certificates</td><td>Monthly</td><td>ERCA format</td></tr>
+  <tr><td>Payroll Summary</td><td>Monthly</td><td>PDF</td></tr>
+  <tr><td>Season Performance</td><td>Per season</td><td>PDF / Excel</td></tr>
+  <tr><td>Annual Financial Statements</td><td>Annually</td><td>PDF / Excel</td></tr>
+  <tr><td>Cooperative Agency Compliance</td><td>Annually</td><td>PDF</td></tr>
+  <tr><td>EUDR Traceability</td><td>Per export</td><td>PDF / JSON / XML</td></tr>
+  <tr><td>Production Cost Analysis</td><td>Per season</td><td>PDF / Excel</td></tr>
+</table>
+
+<!-- MODULE 14 -->
+<h2>4.14 Module 14: Equipment & Asset Management (Commercial Farm Mode)</h2>
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Asset Registry</td><td>All equipment: tractors, pulpers, hullers, dryers, trucks, pumps</td></tr>
+  <tr><td>Maintenance Scheduling</td><td>Planned maintenance with calendar alerts</td></tr>
+  <tr><td>Fuel Tracking</td><td>Fuel consumption per machine/vehicle</td></tr>
+  <tr><td>Operating Cost</td><td>Cost per hour/hectare for each machine</td></tr>
+  <tr><td>Depreciation</td><td>Asset depreciation calculation for accounting</td></tr>
+</table>
+
+<!-- MODULE 15 -->
+<h2>4.15 Module 15: Certification Management (Commercial Farm Mode)</h2>
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Certification Registry</td><td>Organic, Fair Trade, Rainforest Alliance, UTZ, 4C, GlobalGAP</td></tr>
+  <tr><td>Compliance Monitoring</td><td>Verify farm activities comply with certification requirements</td></tr>
+  <tr><td>Audit Schedule</td><td>Track upcoming audit dates, auditor assignments</td></tr>
+  <tr><td>Expiry Alerts</td><td>90-day warning before certification expires</td></tr>
+  <tr><td>Premium Tracking</td><td>Track certification premium received per sale</td></tr>
+</table>
+
+<!-- MODULE 16 -->
+<h2>4.16 Module 16: Agricultural Credit & Advance Payments (Shared)</h2>
+<p><strong>Purpose:</strong> Manage farmer credit, advance payments against future harvests, and automatic deductions at collection time.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Credit Scoring</td><td>Automatic credit score based on delivery history, repayment record, land size, and membership tenure</td></tr>
+  <tr><td>Advance Payments</td><td>Issue advance payments to farmers against expected harvest, with configurable limits per credit score tier</td></tr>
+  <tr><td>Input Credit</td><td>Distribute seeds, fertilizer, pesticides on credit; track distribution and repayment</td></tr>
+  <tr><td>Automatic Deduction</td><td>Deduct outstanding advances from farmer payments at produce collection time</td></tr>
+  <tr><td>Interest Calculation</td><td>Configurable interest rates (0% for cooperatives, market rate for commercial)</td></tr>
+  <tr><td>Credit Limit Management</td><td>Set maximum credit per farmer based on score, with manager override capability</td></tr>
+  <tr><td>Overdue Tracking</td><td>Alert on overdue repayments, escalation workflow, SMS reminders to farmers</td></tr>
+  <tr><td>Credit Reports</td><td>Portfolio summary, aging analysis, default rate, collection efficiency</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Advance Payment to Farmer</h4>
+  <ol>
+    <li>Farmer requests advance payment through cooperative office</li>
+    <li>System checks credit score and available credit limit</li>
+    <li>Clerk creates advance request with amount and expected repayment harvest</li>
+    <li>Manager reviews and approves/rejects based on credit policy</li>
+    <li>Payment issued via Telebirr/bank/cash</li>
+    <li>Farmer receives SMS confirmation with advance amount and terms</li>
+    <li>At next produce delivery, system automatically deducts agreed percentage from payment</li>
+    <li>Farmer receives SMS showing gross payment, deduction, and net payment</li>
+  </ol>
+</div>
+
+<!-- MODULE 17 -->
+<h2>4.17 Module 17: Transport & Logistics (Shared)</h2>
+<p><strong>Purpose:</strong> Track movement of produce from collection points to warehouses, processing facilities, and buyer/export destinations.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Vehicle Registry</td><td>Register cooperative/farm vehicles &mdash; trucks, motorcycles, tractors &mdash; with plate number, capacity, condition</td></tr>
+  <tr><td>Trip Planning</td><td>Create trips with origin, destination, estimated departure/arrival, driver assignment</td></tr>
+  <tr><td>Loading Manifest</td><td>Record what is loaded on each vehicle: lot IDs, weights, quantities, seals</td></tr>
+  <tr><td>Delivery Confirmation</td><td>Confirm receipt at destination with weight verification and discrepancy reporting</td></tr>
+  <tr><td>Fuel Tracking</td><td>Record fuel purchases per vehicle, calculate cost per km and cost per quintal transported</td></tr>
+  <tr><td>Driver Management</td><td>Driver registry, license tracking, trip history, performance metrics</td></tr>
+  <tr><td>GPS Tracking</td><td>Optional real-time GPS tracking via driver's phone (for high-value shipments)</td></tr>
+  <tr><td>Transport Cost Allocation</td><td>Allocate transport costs to lots/contracts for accurate margin analysis</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Produce Transport from Collection Point to Warehouse</h4>
+  <ol>
+    <li>Warehouse keeper or manager creates a transport request specifying lots to move</li>
+    <li>System assigns vehicle and driver based on availability and capacity</li>
+    <li>Loading manifest generated with lot details, weights, and seal numbers</li>
+    <li>Driver departs &mdash; departure time recorded</li>
+    <li>At destination, receiving warehouse verifies weight and checks seal integrity</li>
+    <li>Any discrepancy (weight loss, damage) is flagged and reported</li>
+    <li>Trip marked complete with fuel used, distance, and final cost calculated</li>
+  </ol>
+</div>
+
+<!-- MODULE 18 -->
+<h2>4.18 Module 18: Quality Lab & Cupping Management (Shared)</h2>
+<p><strong>Purpose:</strong> Manage produce quality testing, coffee cupping sessions, and grading with full traceability to lots and farms.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Sample Registration</td><td>Register quality samples linked to specific lots, farms, and farmers</td></tr>
+  <tr><td>Moisture Testing</td><td>Record moisture meter readings (target: 10-12% for export-grade coffee)</td></tr>
+  <tr><td>Defect Analysis</td><td>Count and classify defects per 300g sample (primary defects, secondary defects)</td></tr>
+  <tr><td>Screen Size Grading</td><td>Record screen size distribution for bean uniformity</td></tr>
+  <tr><td>Coffee Cupping</td><td>Full SCA cupping scorecard: fragrance, aroma, flavor, aftertaste, acidity, body, balance, uniformity, clean cup, sweetness, overall &mdash; out of 100 points</td></tr>
+  <tr><td>ECX Grade Assignment</td><td>Assign ECX grade (1-9) based on combined physical and cup quality scores</td></tr>
+  <tr><td>Quality Certificate</td><td>Generate printable quality certificate with all test results</td></tr>
+  <tr><td>Quality Trends</td><td>Analyze quality trends by farmer, region, altitude, season, processing method</td></tr>
+  <tr><td>Buyer Quality Reports</td><td>Generate quality reports in buyer's preferred format for export</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Coffee Quality Assessment</h4>
+  <ol>
+    <li>Sample pulled from lot and registered with lot ID and farm origin</li>
+    <li>Physical analysis: moisture test, screen size, defect count</li>
+    <li>Sample roasted and rested per SCA protocol</li>
+    <li>Cupping session conducted by certified Q-grader or trained cupper</li>
+    <li>Scores entered for all 11 cupping attributes</li>
+    <li>System calculates total score and assigns recommended ECX grade</li>
+    <li>Quality certificate generated and linked to lot traceability chain</li>
+    <li>Results available to buyer portal for purchase decisions</td>
+  </ol>
+</div>
+
+<!-- MODULE 19 -->
+<h2>4.19 Module 19: Market Intelligence & Price Alerts (Shared)</h2>
+<p><strong>Purpose:</strong> Provide real-time market price data, trend analysis, and SMS alerts to help cooperatives make better selling decisions.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>ECX Price Feed</td><td>Daily automated import of Ethiopia Commodity Exchange prices by commodity and grade</td></tr>
+  <tr><td>International Prices</td><td>Track ICO (International Coffee Organization) prices, global sesame/pulse prices</td></tr>
+  <tr><td>Price History</td><td>Historical price database with charts showing daily, weekly, monthly, seasonal trends</td></tr>
+  <tr><td>Price Alerts</td><td>SMS alerts to cooperative managers when price hits configured threshold (above/below)</td></tr>
+  <tr><td>Buy/Sell Signals</td><td>System-generated recommendations based on price trends and historical patterns</td></tr>
+  <tr><td>Margin Calculator</td><td>Calculate expected margin based on current market price vs. cooperative's cost basis</td></tr>
+  <tr><td>Competitor Pricing</td><td>Track prices offered by other cooperatives/buyers in the region (manually entered)</td></tr>
+  <tr><td>Price Comparison Dashboard</td><td>Visual comparison: your price vs. ECX vs. international vs. cost basis</td></tr>
+</table>
+
+<!-- MODULE 20 -->
+<h2>4.20 Module 20: Cooperative Union & Federation Management (Cooperative Mode)</h2>
+<p><strong>Purpose:</strong> Enable cooperative unions to manage and oversee multiple primary cooperatives, aggregate data, and coordinate exports.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Multi-Cooperative View</td><td>Union dashboard showing all member cooperatives' key metrics in one view</td></tr>
+  <tr><td>Aggregated Inventory</td><td>View combined stock across all cooperatives by commodity, grade, and location</td></tr>
+  <tr><td>Inter-Cooperative Transfers</td><td>Track produce transfers between cooperatives within the union with full documentation</td></tr>
+  <tr><td>Consolidated Financial Reports</td><td>Merged financial statements across all cooperatives</td></tr>
+  <tr><td>Union-Level Export Management</td><td>Manage exports on behalf of cooperatives, allocate contracts across member coops</td></tr>
+  <tr><td>Dividend Distribution</td><td>Calculate and distribute union profits back to member cooperatives</td></tr>
+  <tr><td>Performance Ranking</td><td>Rank cooperatives by delivery volume, quality, member engagement, financial health</td></tr>
+  <tr><td>Federation Reporting</td><td>Generate reports for federation and government oversight bodies (FCA)</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Union Export Coordination</h4>
+  <ol>
+    <li>Buyer places large order (e.g., 500 quintals Grade 2 coffee) through buyer portal</li>
+    <li>Union admin views available stock across all member cooperatives</li>
+    <li>System suggests allocation across cooperatives to fulfill order</li>
+    <li>Union admin confirms allocation; each cooperative receives notification</li>
+    <li>Cooperatives prepare and ship their allocated portion to union warehouse</li>
+    <li>Union manages combined export documentation</li>
+    <li>Payment received by union, distributed to cooperatives based on their contribution</li>
+    <li>Each cooperative then pays their member farmers accordingly</li>
+  </ol>
+</div>
+
+<!-- MODULE 21 -->
+<h2>4.21 Module 21: AI-Powered Features (Shared)</h2>
+<p><strong>Purpose:</strong> Leverage machine learning and data analytics to provide predictive insights, detect anomalies, and optimize operations.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Yield Prediction</td><td>Predict expected harvest volumes per farmer/region based on historical data, land size, altitude, and weather patterns</td></tr>
+  <tr><td>Price Forecasting</td><td>ML-based commodity price prediction using historical ECX data, global trends, and seasonal patterns</td></tr>
+  <tr><td>Fraud Detection</td><td>Flag unusual patterns: sudden weight spikes, repeated grade disputes, abnormal payment requests</td></tr>
+  <tr><td>Demand Forecasting</td><td>Predict buyer demand based on historical orders, contracts, and seasonal trends</td></tr>
+  <tr><td>Quality Prediction</td><td>Predict expected cup quality based on farm altitude, processing method, and historical quality data</td></tr>
+  <tr><td>Farmer Churn Prediction</td><td>Identify farmers likely to leave the cooperative based on delivery patterns and payment satisfaction</td></tr>
+  <tr><td>Optimal Sell Timing</td><td>Recommend when to sell based on price forecast, storage cost, and contract deadlines</td></tr>
+  <tr><td>Anomaly Alerts</td><td>Automatic alerts when data deviates significantly from expected patterns</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>Note:</strong> AI features require minimum 6-12 months of data collection before predictions become reliable. The system will start collecting data from Day 1 and activate AI features progressively as data accumulates.
+</div>
+
+<!-- MODULE 22 -->
+<h2>4.22 Module 22: Complaint & Dispute Resolution (Shared)</h2>
+<p><strong>Purpose:</strong> Track and resolve farmer complaints, buyer disputes, and internal issues transparently with full audit trail.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Complaint Submission</td><td>Farmers submit via SMS/USSD (e.g., dial *123*3# to complain); clerks enter on behalf of walk-in farmers</td></tr>
+  <tr><td>Complaint Categories</td><td>Weight dispute, grade dispute, payment delay, payment amount, input quality, other</td></tr>
+  <tr><td>Auto-Assignment</td><td>Route complaints to responsible person based on category (e.g., weight disputes to warehouse keeper)</td></tr>
+  <tr><td>Resolution Workflow</td><td>Investigate &rarr; Propose resolution &rarr; Manager approve &rarr; Execute &rarr; Close</td></tr>
+  <tr><td>Escalation Rules</td><td>Auto-escalate to manager if unresolved in 48 hours, to union if unresolved in 7 days</td></tr>
+  <tr><td>Resolution Notification</td><td>SMS to farmer when complaint is resolved, with summary of action taken</td></tr>
+  <tr><td>Complaint Analytics</td><td>Dashboard showing complaint volume, categories, resolution time, recurring issues</td></tr>
+  <tr><td>Audit Trail</td><td>Complete history of every complaint from submission to resolution</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Farmer Weight Dispute</h4>
+  <ol>
+    <li>Farmer dials USSD code *123*3# and selects "Weight dispute"</li>
+    <li>Farmer enters delivery date and claimed weight</li>
+    <li>System creates complaint ticket and assigns to warehouse keeper</li>
+    <li>Warehouse keeper reviews scale calibration records and delivery receipt</li>
+    <li>If error found: adjustment entry created, payment correction issued</li>
+    <li>If no error: explanation sent to farmer with supporting data</li>
+    <li>Manager reviews and approves resolution</li>
+    <li>Farmer receives SMS with resolution details</li>
+  </ol>
+</div>
+
+<!-- MODULE 23 -->
+<h2>4.23 Module 23: Sustainability & Carbon Credits (Shared)</h2>
+<p><strong>Purpose:</strong> Track environmental sustainability metrics, generate sustainability reports for buyers, and manage carbon credit certification.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Tree Count & Shade Coverage</td><td>Record number and type of shade trees per farm plot, canopy coverage percentage</td></tr>
+  <tr><td>Organic Practice Tracking</td><td>Log organic farming activities: composting, natural pest control, no chemical inputs</td></tr>
+  <tr><td>Water Usage Monitoring</td><td>Track water consumption in processing (washing stations), calculate per-unit usage</td></tr>
+  <tr><td>Carbon Footprint Calculator</td><td>Calculate carbon footprint per lot: farm emissions, transport, processing, export</td></tr>
+  <tr><td>Deforestation Monitoring</td><td>Track forest cover changes near farm plots using satellite data integration (ties into EUDR)</td></tr>
+  <tr><td>Carbon Credit Certification</td><td>Manage carbon credit application process: baseline, verification, issuance, trading</td></tr>
+  <tr><td>Sustainability Scorecard</td><td>Per-farmer sustainability score based on practices, tree cover, water use</td></tr>
+  <tr><td>Buyer Sustainability Reports</td><td>Generate sustainability reports in formats required by international buyers (Rainforest Alliance, Fair Trade)</td></tr>
+</table>
+
+<div class="highlight-box">
+  <strong>Revenue opportunity:</strong> Carbon credits can generate $5-15 per ton of CO2 equivalent. A cooperative managing 1,000 hectares of shade-grown coffee could earn $50,000-150,000 annually in carbon credit revenue &mdash; a significant new income stream for farmer communities.
+</div>
+
+<!-- MODULE 24 -->
+<h2>4.24 Module 24: Crop Insurance Integration (Shared)</h2>
+<p><strong>Purpose:</strong> Connect farmers to crop insurance products through the cooperative, manage enrollment, premium payments, and claims.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Insurance Product Catalog</td><td>Display available insurance products from partner providers (Ethiopian Insurance Corporation, Nyala, etc.)</td></tr>
+  <tr><td>Farmer Enrollment</td><td>Enroll farmers in insurance through the cooperative; bulk enrollment for efficiency</td></tr>
+  <tr><td>Premium Management</td><td>Track premium payments; option to deduct from farmer payments automatically</td></tr>
+  <tr><td>Weather Index Insurance</td><td>Automatic payout triggers based on weather station/satellite data (no claim filing needed)</td></tr>
+  <tr><td>Claim Submission</td><td>Submit crop loss claims with supporting evidence (photos, GPS, date, estimated loss)</td></tr>
+  <tr><td>Claim Tracking</td><td>Track claim status from submission through assessment to payout</td></tr>
+  <tr><td>Payout Recording</td><td>Record insurance payouts received by farmers, integrate with farmer account</td></tr>
+  <tr><td>Insurance Analytics</td><td>Coverage rates, claim frequency, loss ratios, cost-benefit analysis per region/crop</td></tr>
+</table>
+
+<div class="process-box">
+  <h4>Process: Weather Index Insurance Payout</h4>
+  <ol>
+    <li>Cooperative enrolls 200 coffee farmers in weather index insurance at season start</li>
+    <li>Premium deducted monthly from farmer payments (e.g., ETB 50/month)</li>
+    <li>Weather station/satellite detects rainfall below threshold for 30+ days</li>
+    <li>Insurance provider triggers automatic payout for affected area</li>
+    <li>System receives payout data via API from insurance provider</li>
+    <li>Payout credited to each affected farmer's account</li>
+    <li>Farmers receive SMS: "Insurance payout of ETB 3,000 credited to your account due to drought"</li>
+  </ol>
+</div>
+
+<!-- MODULE 25 -->
+<h2>4.25 Module 25: Document & ID Management (Shared)</h2>
+<p><strong>Purpose:</strong> Digitally store, organize, and retrieve farmer IDs, land certificates, contracts, certifications, and other critical documents.</p>
+
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>ID Card Scanning</td><td>Capture farmer Kebele ID, Fayda digital ID, or cooperative membership card via phone camera</td></tr>
+  <tr><td>Land Certificate Storage</td><td>Store land ownership certificates with GPS cross-reference (critical for EUDR compliance)</td></tr>
+  <tr><td>Contract Archive</td><td>Digital storage of all sales contracts, buyer agreements, and union contracts</td></tr>
+  <tr><td>Certification Documents</td><td>Store Organic, Fair Trade, Rainforest Alliance, UTZ, 4C certificates with expiry tracking</td></tr>
+  <tr><td>Photo Capture</td><td>Capture photos of receipts, damaged produce, field conditions linked to records</td></tr>
+  <tr><td>Document Expiry Alerts</td><td>Automatic alerts 90/60/30 days before any document expires</td></tr>
+  <tr><td>Search & Retrieve</td><td>Full-text search across all documents by farmer name, document type, date, reference number</td></tr>
+  <tr><td>Offline Storage</td><td>Documents cached locally for offline access; synced when connectivity available</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 5. ETHIOPIAN LOCALIZATION -->
+<h1 id="localization">5. Ethiopian Localization Requirements</h1>
+
+<h2>5.1 Ethiopian Calendar (Ge'ez Calendar)</h2>
+<ul>
+  <li>13 months: 12 months of 30 days + Pagume (5 or 6 days)</li>
+  <li>All dates displayed in Ethiopian calendar as primary, Gregorian as secondary</li>
+  <li>Fiscal year: Hamle 1 to Sene 30 (approximately July 8 to July 7 Gregorian)</li>
+  <li>Calendar conversion library built into the system core</li>
+</ul>
+
+<h2>5.2 Ethiopian Time System</h2>
+<ul>
+  <li>Ethiopian time starts at sunrise: 12:00 Ethiopian = 6:00 AM Gregorian</li>
+  <li>System supports both time conventions with user preference toggle</li>
+</ul>
+
+<h2>5.3 Language Support</h2>
+<table>
+  <tr><th>Language</th><th>Coverage</th></tr>
+  <tr><td><strong>Amharic</strong></td><td>Full UI, reports, receipts, SMS &mdash; primary language</td></tr>
+  <tr><td><strong>Oromiffa</strong></td><td>UI and farmer-facing communications</td></tr>
+  <tr><td><strong>Tigrinya</strong></td><td>UI and farmer-facing communications</td></tr>
+  <tr><td><strong>English</strong></td><td>UI, reports, export documents, buyer portal</td></tr>
+</table>
+
+<h2>5.4 Payment Integrations</h2>
+<table>
+  <tr><th>Platform</th><th>Use Case</th></tr>
+  <tr><td>Telebirr (Ethio Telecom)</td><td>Farmer/worker payments, buyer payments</td></tr>
+  <tr><td>CBE Birr</td><td>Mobile banking payments</td></tr>
+  <tr><td>Amole (Dashen Bank)</td><td>Digital payments</td></tr>
+  <tr><td>Bank Transfer</td><td>Large transactions, export payments</td></tr>
+  <tr><td>Cash</td><td>Cash payment voucher generation</td></tr>
+</table>
+
+<h2>5.5 Units of Measurement</h2>
+<ul>
+  <li>Kilograms (kg) &mdash; primary weight unit</li>
+  <li>Quintal (100 kg) &mdash; commonly used in Ethiopian agriculture</li>
+  <li>Hectare &mdash; land area</li>
+  <li>Liters &mdash; liquid inputs</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- 6. TECHNICAL REQUIREMENTS -->
+<h1 id="technical">6. Technical Requirements</h1>
+
+<h2>6.1 Offline-First Architecture</h2>
+<ul>
+  <li>Core operations must work without internet connection</li>
+  <li>Data stored locally on device with automatic sync when connectivity available</li>
+  <li>Conflict resolution for data edited offline by multiple users</li>
+  <li>Minimum local data: current season transactions, active member records, current prices</li>
+</ul>
+
+<h2>6.2 Platform Requirements</h2>
+<table>
+  <tr><th>Interface</th><th>Platform</th><th>Key Requirement</th></tr>
+  <tr><td>Clerk App</td><td>Android tablet/phone</td><td>Offline-capable, icon-based UI</td></tr>
+  <tr><td>Manager Dashboard</td><td>Web (responsive)</td><td>Works on tablet and laptop</td></tr>
+  <tr><td>Buyer Portal</td><td>Web application</td><td>Full-featured desktop experience</td></tr>
+  <tr><td>Farmer Interface</td><td>SMS/USSD/IVR</td><td>No app or smartphone needed</td></tr>
+  <tr><td>API</td><td>RESTful</td><td>All integrations via API</td></tr>
+</table>
+
+<h2>6.3 Security Requirements</h2>
+<ul>
+  <li>Role-based access control (RBAC) with 12 distinct roles</li>
+  <li>Data encryption at rest and in transit</li>
+  <li>Immutable audit trail on all transactions</li>
+  <li>Biometric authentication support</li>
+  <li>Daily automated backups</li>
+</ul>
+
+<h2>6.4 Performance Requirements</h2>
+<table>
+  <tr><th>Metric</th><th>Target</th></tr>
+  <tr><td>Offline transaction recording</td><td>&lt; 3 seconds</td></tr>
+  <tr><td>Sync batch processing</td><td>1,000+ transactions per batch</td></tr>
+  <tr><td>Dashboard loading</td><td>&lt; 5 seconds on 3G</td></tr>
+  <tr><td>Concurrent users per instance</td><td>500+</td></tr>
+  <tr><td>SMS delivery</td><td>Within 30 seconds</td></tr>
+</table>
+
+<h2>6.5 Scalability</h2>
+<ul>
+  <li>Multi-tenant architecture: one system serves multiple cooperatives</li>
+  <li>Each cooperative has isolated data with union-level aggregation</li>
+  <li>Target: 100+ cooperatives and 500,000+ farmers</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- 7. USER ROLES -->
+<h1 id="roles">7. User Roles & Permissions</h1>
+
+<table>
+  <tr><th>Role</th><th>Access Level</th><th>Key Permissions</th></tr>
+  <tr><td><strong>System Admin</strong></td><td>Full</td><td>All modules, user management, system configuration</td></tr>
+  <tr><td><strong>Union Admin</strong></td><td>Multi-cooperative</td><td>View all cooperatives' data, consolidated reports, export management</td></tr>
+  <tr><td><strong>Cooperative Manager</strong></td><td>Single cooperative</td><td>All modules within their cooperative, approvals, pricing</td></tr>
+  <tr><td><strong>Accountant</strong></td><td>Finance-focused</td><td>Financial modules, payroll, tax, bank, reports</td></tr>
+  <tr><td><strong>Clerk</strong></td><td>Data entry</td><td>Member registration, produce collection, input distribution</td></tr>
+  <tr><td><strong>Warehouse Keeper</strong></td><td>Inventory</td><td>Warehouse operations, stock management, processing</td></tr>
+  <tr><td><strong>Farm Manager</strong></td><td>Farm operations</td><td>Plot management, activities, harvest, workers</td></tr>
+  <tr><td><strong>Field Supervisor</strong></td><td>Field data</td><td>Activity recording, attendance, harvest data</td></tr>
+  <tr><td><strong>Processing Manager</strong></td><td>Processing</td><td>Processing stages, quality control</td></tr>
+  <tr><td><strong>Buyer</strong></td><td>External portal</td><td>Browse stock, place orders, track contracts/shipments</td></tr>
+  <tr><td><strong>Government Inspector</strong></td><td>Read-only</td><td>View compliance reports, financial statements, tax records</td></tr>
+  <tr><td><strong>Farmer</strong></td><td>SMS/USSD only</td><td>View own balance, delivery history, payment status</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 8. IMPLEMENTATION PHASES -->
+<h1 id="phases">8. Implementation Phases</h1>
+
+<h2>Phase 1: Foundation (Months 1-4)</h2>
+<p><strong>Deliverables:</strong></p>
+<ul>
+  <li>System architecture setup (database, API, authentication)</li>
+  <li>Ethiopian calendar and Amharic language framework</li>
+  <li>Member Management module</li>
+  <li>Produce Collection module with receipt printing</li>
+  <li>Basic inventory module</li>
+  <li>Basic financial module (chart of accounts, journal entries)</li>
+  <li>Agricultural Credit & Advance Payments module</li>
+  <li>Clerk mobile app (offline-capable) with icon-based UI</li>
+  <li>SMS notification integration</li>
+  <li>Document & ID Management (farmer IDs, land certificates)</li>
+</ul>
+<div class="highlight-box">
+  <strong>Milestone:</strong> A cooperative can register members, collect produce, issue advances, print receipts, and send SMS confirmations.
+</div>
+
+<h2>Phase 2: Financial Core (Months 5-8)</h2>
+<p><strong>Deliverables:</strong></p>
+<ul>
+  <li>Complete financial management (accounts, banking, tax)</li>
+  <li>Farmer payment processing (Telebirr, CBE Birr, bank)</li>
+  <li>ERCA tax compliance (VAT, WHT, income tax)</li>
+  <li>HR & Payroll with 2025 tax brackets and pension</li>
+  <li>Complaint & Dispute Resolution module</li>
+  <li>USSD farmer portal integration (including complaint submission)</li>
+  <li>Manager dashboard (web)</li>
+  <li>Basic reporting suite</li>
+</ul>
+<div class="highlight-box">
+  <strong>Milestone:</strong> A cooperative can manage complete finances, pay farmers digitally, handle disputes, and file taxes.
+</div>
+
+<h2>Phase 3: Trade & Quality (Months 9-12)</h2>
+<p><strong>Deliverables:</strong></p>
+<ul>
+  <li>Sales & contract management</li>
+  <li>Buyer portal</li>
+  <li>Quality Lab & Cupping Management module</li>
+  <li>Export documentation management</li>
+  <li>EUDR traceability report generation</li>
+  <li>Transport & Logistics module</li>
+  <li>Warehouse processing tracking</li>
+  <li>Advanced inventory (lot traceability, processing stages)</li>
+</ul>
+<div class="highlight-box">
+  <strong>Milestone:</strong> A cooperative can test quality, manage transport, sell to buyers, and generate EUDR compliance reports.
+</div>
+
+<h2>Phase 4: Commercial Farm Mode (Months 13-16)</h2>
+<p><strong>Deliverables:</strong></p>
+<ul>
+  <li>Farm & plot management</li>
+  <li>Farming activity tracking</li>
+  <li>Worker management (seasonal, daily, piece-rate)</li>
+  <li>Harvest recording and production cost analysis</li>
+  <li>Equipment & asset management</li>
+  <li>Certification management</li>
+  <li>Crop Insurance Integration module</li>
+  <li>Sustainability & Carbon Credits module</li>
+</ul>
+<div class="highlight-box">
+  <strong>Milestone:</strong> A commercial farm can manage its entire operation from planting to sale, with insurance and sustainability tracking.
+</div>
+
+<h2>Phase 5: Scale & Intelligence (Months 17-20)</h2>
+<p><strong>Deliverables:</strong></p>
+<ul>
+  <li>Cooperative Union & Federation Management module</li>
+  <li>Market Intelligence & Price Alerts module</li>
+  <li>AI-Powered Features (yield prediction, fraud detection, price forecasting)</li>
+  <li>Advanced analytics and dashboards</li>
+  <li>Governance & compliance module</li>
+  <li>IVR (voice-based) farmer interface</li>
+  <li>ECX price integration and weather data integration</li>
+  <li>Performance optimization and load testing</li>
+</ul>
+<div class="highlight-box">
+  <strong>Milestone:</strong> Full 25-module system operational at scale with AI insights, ready for commercial launch.
+</div>
+
+<div class="page-break"></div>
+
+<!-- 9. REVENUE MODEL -->
+<h1 id="revenue">9. Revenue Model</h1>
+
+<table>
+  <tr><th>Revenue Stream</th><th>Description</th><th>Pricing</th></tr>
+  <tr><td>Cooperative Subscription</td><td>Monthly SaaS fee per cooperative</td><td>2,000 &mdash; 10,000 ETB/month</td></tr>
+  <tr><td>Union Subscription</td><td>Monthly fee for union-level aggregation</td><td>15,000 &mdash; 50,000 ETB/month</td></tr>
+  <tr><td>Commercial Farm License</td><td>Monthly fee per farm</td><td>5,000 &mdash; 30,000 ETB/month</td></tr>
+  <tr><td>Buyer Portal Access</td><td>Annual subscription for buyers</td><td>10,000 &mdash; 50,000 ETB/year</td></tr>
+  <tr><td>Transaction Fee</td><td>Per-transaction fee on trades</td><td>0.5 &mdash; 1% of value</td></tr>
+  <tr><td>EUDR Report Fee</td><td>Per export traceability report</td><td>500 &mdash; 2,000 ETB per report</td></tr>
+  <tr><td>SMS/USSD Fees</td><td>Per-message charges</td><td>0.50 &mdash; 1 ETB per SMS</td></tr>
+  <tr><td>Implementation Fee</td><td>One-time setup and training</td><td>20,000 &mdash; 100,000 ETB</td></tr>
+  <tr><td>Government/NGO Licensing</td><td>Bulk licensing for rollout or donor programs</td><td>Negotiated</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 10. RISK ANALYSIS -->
+<h1 id="risks">10. Risk Analysis</h1>
+
+<table>
+  <tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Mitigation</th></tr>
+  <tr><td>Poor internet in rural areas</td><td>High</td><td>High</td><td>Offline-first architecture, sync when available</td></tr>
+  <tr><td>Resistance to change from paper</td><td>High</td><td>High</td><td>Icon-based simple UI, training program, show immediate value</td></tr>
+  <tr><td>Cooperative budget constraints</td><td>Medium</td><td>High</td><td>Low pricing in Birr, government/donor subsidy targeting</td></tr>
+  <tr><td>Competition from Cnet or Odoo</td><td>Medium</td><td>Medium</td><td>Deeper agriculture specialization, EUDR as killer feature</td></tr>
+  <tr><td>Government regulation changes</td><td>Medium</td><td>Medium</td><td>Modular tax engine, rapid update capability</td></tr>
+  <tr><td>Farmer trust issues</td><td>Medium</td><td>Medium</td><td>Transparent SMS notifications, immutable audit trails</td></tr>
+  <tr><td>Power outages</td><td>Medium</td><td>High</td><td>Mobile-first (battery-powered), offline capability</td></tr>
+  <tr><td>Forex restrictions</td><td>Medium</td><td>Medium</td><td>Use local hosting, minimize foreign currency dependencies</td></tr>
+  <tr><td>Data security breach</td><td>High</td><td>Low</td><td>Encryption, role-based access, regular audits</td></tr>
+  <tr><td>Payment API instability</td><td>Medium</td><td>Medium</td><td>Multiple payment fallbacks, manual override option</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 11. SUCCESS METRICS -->
+<h1 id="success">11. Success Metrics</h1>
+
+<table>
+  <tr><th>Metric</th><th>Target (Year 1)</th><th>Target (Year 3)</th></tr>
+  <tr><td>Cooperatives onboarded</td><td>20</td><td>200</td></tr>
+  <tr><td>Farmers served</td><td>10,000</td><td>200,000</td></tr>
+  <tr><td>Commercial farms onboarded</td><td>5</td><td>50</td></tr>
+  <tr><td>Digital payments processed</td><td>50,000 transactions</td><td>2,000,000 transactions</td></tr>
+  <tr><td>Export documents managed</td><td>100 shipments</td><td>2,000 shipments</td></tr>
+  <tr><td>EUDR reports generated</td><td>50</td><td>1,000</td></tr>
+  <tr><td>Monthly recurring revenue</td><td>200,000 ETB</td><td>5,000,000 ETB</td></tr>
+  <tr><td>Farmer payment time reduction</td><td>50% faster</td><td>80% faster</td></tr>
+  <tr><td>Tax compliance rate improvement</td><td>30% increase</td><td>70% increase</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 12. CONCLUSION -->
+<h1 id="conclusion">12. Conclusion</h1>
+
+<p>AgriCoop ERP addresses a critical gap in Ethiopia's agricultural sector &mdash; the near-complete absence of digital management tools for cooperatives and farms. With only one known competitor (Cnet, serving a single union), the market is essentially greenfield.</p>
+
+<p>With <strong>25 integrated modules</strong>, the system's competitive advantages are:</p>
+<ol>
+  <li><strong>Ethiopian-native</strong> &mdash; built from the ground up for Ethiopian calendar, languages, tax, and payment systems</li>
+  <li><strong>Offline-first</strong> &mdash; works where 65% of Ethiopians lack internet</li>
+  <li><strong>Illiteracy-aware</strong> &mdash; farmers interact via SMS/USSD, clerks use icon-based UI</li>
+  <li><strong>EUDR compliance</strong> &mdash; the single most urgent need for Ethiopia's coffee export industry</li>
+  <li><strong>Complete value chain</strong> &mdash; farm to export in one system, including quality lab, transport, and carbon credits</li>
+  <li><strong>Dual-mode</strong> &mdash; serves both cooperatives and commercial farms</li>
+  <li><strong>AI-powered</strong> &mdash; predictive analytics, fraud detection, and yield forecasting</li>
+  <li><strong>Financial inclusion</strong> &mdash; farmer credit scoring, crop insurance, and advance payments</li>
+  <li><strong>Union-ready</strong> &mdash; multi-cooperative aggregation for unions and federations</li>
+</ol>
+
+<p>The timing is optimal: the government's Digital Agriculture Roadmap 2025-2032, EUDR enforcement, and growing mobile money adoption create strong tailwinds for adoption.</p>
+
+<br><br>
+<hr>
+<p style="text-align: center; color: #888; font-size: 14px;">
+  AgriCoop ERP Project Proposal &mdash; Version 2.0<br>
+  Prepared: Ginbot 12, 2018 E.C. (May 20, 2026 G.C.)
+</p>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgriCoop ERP — Donor & Government Partnership Pitch</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.65; color: #1a1a2e; margin: 0; padding: 40px; background: #fff; font-size: 14px; }
+  .page-break { page-break-after: always; }
+
+  /* Cover */
+  .cover { text-align: center; padding-top: 80px; min-height: 88vh; }
+  .cover h1 { font-size: 40px; color: #0f3d0f; margin-bottom: 5px; }
+  .cover .subtitle { font-size: 20px; color: #2d6a2d; margin-bottom: 30px; }
+  .cover .tagline { font-size: 16px; color: #555; max-width: 520px; margin: 0 auto 40px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; margin: 30px auto; max-width: 680px; }
+  .stat-box { background: #f0f7f0; border: 1px solid #c3dcc3; border-radius: 8px; padding: 14px 10px; text-align: center; }
+  .stat-box .num { font-size: 26px; font-weight: 800; color: #0f3d0f; display: block; }
+  .stat-box .lbl { font-size: 11px; color: #555; }
+
+  .ask-box { background: linear-gradient(135deg, #0f3d0f, #2d8a2d); color: white; border-radius: 10px; padding: 20px 30px; max-width: 550px; margin: 30px auto; }
+  .ask-box .ask-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; margin-bottom: 5px; }
+  .ask-box .ask-amount { font-size: 28px; font-weight: 700; }
+  .ask-box .ask-detail { font-size: 13px; opacity: 0.9; margin-top: 5px; }
+
+  .cover .meta { color: #888; font-size: 12px; margin-top: 50px; }
+
+  /* Headers */
+  h1 { color: #0f3d0f; border-bottom: 3px solid #2d8a2d; padding-bottom: 6px; font-size: 22px; margin-top: 35px; }
+  h2 { color: #1a5c1a; font-size: 17px; margin-top: 22px; }
+  h3 { color: #2d6a2d; font-size: 15px; margin-top: 16px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th { background: #0f3d0f; color: white; padding: 8px 10px; text-align: left; font-weight: 600; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e0e0e0; }
+  tr:nth-child(even) { background: #f5f9f5; }
+
+  /* Tags */
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .tag-green { background: #d4edda; color: #155724; }
+  .tag-yellow { background: #fff3cd; color: #856404; }
+  .tag-red { background: #f8d7da; color: #721c24; }
+
+  /* Callouts */
+  .callout { padding: 14px 18px; border-radius: 8px; margin: 14px 0; font-size: 13px; }
+  .callout-green { background: #d4edda; border-left: 4px solid #28a745; }
+  .callout-blue { background: #d1ecf1; border-left: 4px solid #17a2b8; }
+  .callout-yellow { background: #fff3cd; border-left: 4px solid #ffc107; }
+
+  /* Impact grid */
+  .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
+  .impact-item { background: #f0f7f0; border-radius: 8px; padding: 14px; border-left: 4px solid #2d8a2d; }
+  .impact-item .metric { font-size: 28px; font-weight: 800; color: #0f3d0f; }
+  .impact-item .desc { font-size: 12px; color: #555; margin-top: 3px; }
+
+  ul { padding-left: 18px; }
+  li { margin: 4px 0; }
+
+  /* Timeline visual */
+  .phase-bar { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0; margin: 15px 0; border-radius: 8px; overflow: hidden; }
+  .phase { padding: 12px; text-align: center; color: white; font-size: 12px; font-weight: 600; }
+  .phase .months { font-size: 10px; opacity: 0.8; display: block; margin-top: 2px; }
+
+  /* Budget bar */
+  .budget-visual { background: #e8f5e8; border-radius: 8px; padding: 15px; margin: 15px 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--                    COVER / PAGE 1                              -->
+<!-- ============================================================ -->
+<div class="cover">
+  <h1>AgriCoop ERP</h1>
+  <div class="subtitle">Digitizing Ethiopia's Agricultural Cooperatives</div>
+  <p class="tagline">
+    An offline-first, Ethiopian-native ERP system enabling 106,000+ cooperatives
+    to achieve EUDR compliance, transparent farmer payments, and digital operations
+    — reaching farmers who have never used a computer.
+  </p>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <span class="num">106K+</span>
+      <span class="lbl">Cooperatives<br>operating on paper</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">$2.65B</span>
+      <span class="lbl">Coffee exports at risk<br>without EUDR compliance</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">60M+</span>
+      <span class="lbl">Telebirr users ready<br>for digital payments</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">0</span>
+      <span class="lbl">Offline-first ERPs<br>for Ethiopian coops</span>
+    </div>
+  </div>
+
+  <div class="ask-box">
+    <div class="ask-title">Partnership Ask</div>
+    <div class="ask-amount">$50,000 — $150,000</div>
+    <div class="ask-detail">Grant or partnership funding to deploy AgriCoop ERP at 10-20 cooperatives,<br>reaching 10,000-30,000 farmers in Year 1</div>
+  </div>
+
+  <div class="meta">
+    Prepared: Ginbot 17, 2018 E.C. (May 25, 2026 G.C.)<br>
+    Contact: yourhealth@healsend.com<br>
+    Status: MVP Development Phase
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                    PAGE 2: THE PROBLEM                         -->
+<!-- ============================================================ -->
+<h1>1. The Problem</h1>
+
+<h2>Ethiopia's cooperatives are paper-based in a digital world</h2>
+<p>
+  Ethiopia has <strong>106,000+ registered cooperatives</strong> with <strong>21 million members</strong>.
+  Agriculture contributes 34.87% of GDP and employs 62-85% of the workforce. Yet the vast majority of
+  cooperatives manage their operations — produce collection, farmer payments, inventory, financial records —
+  using <strong>handwritten ledgers and manual calculations</strong>.
+</p>
+
+<h2>Three converging crises demand digitization NOW</h2>
+
+<table>
+  <tr><th>Crisis</th><th>Impact</th><th>Deadline</th></tr>
+  <tr>
+    <td><strong>EUDR Compliance</strong><br>EU Deforestation Regulation requires farm-to-port traceability with GPS coordinates for all coffee entering the EU</td>
+    <td>Ethiopia's $2.65B coffee export revenue at risk. Without digital traceability, cooperatives <strong>lose access to the EU market entirely</strong>.</td>
+    <td><span class="tag tag-red">Dec 2026</span> (large operators)<br><span class="tag tag-yellow">Jun 2027</span> (SMEs)</td>
+  </tr>
+  <tr>
+    <td><strong>Payment Transparency</strong><br>Cash-based farmer payments with no clear deduction breakdowns create disputes and erode trust</td>
+    <td>Farmers lose income to opaque deductions. Disputes consume management time. Women farmers disproportionately affected.</td>
+    <td><span class="tag tag-yellow">Ongoing</span></td>
+  </tr>
+  <tr>
+    <td><strong>Operational Inefficiency</strong><br>Paper records cause data loss, calculation errors, and zero visibility for management</td>
+    <td>Cooperatives cannot scale, generate accurate financial reports, or satisfy audit requirements. Donor-funded programs lack reliable data.</td>
+    <td><span class="tag tag-yellow">Ongoing</span></td>
+  </tr>
+</table>
+
+<h2>Why existing solutions don't work</h2>
+<table>
+  <tr><th>Solution</th><th>Gap</th></tr>
+  <tr><td><strong>CNET Software</strong> (Ethiopian generic ERP)</td><td>No offline mode — useless at rural collection points. Not agriculture-specific.</td></tr>
+  <tr><td><strong>Odoo</strong> (open-source ERP)</td><td>Requires heavy customization. No Ethiopian calendar, no USSD, no offline sync.</td></tr>
+  <tr><td><strong>National Traceability System</strong> (government)</td><td>Traceability-only. Does not handle payments, accounting, member management, or daily operations.</td></tr>
+  <tr><td><strong>SAP / Oracle Agriculture</strong></td><td>$100K+ pricing. Requires reliable internet. No Ethiopian localization.</td></tr>
+  <tr><td><strong>CommCare / FarmForce</strong></td><td>Data collection tools, not ERPs. Cannot process payments or manage finances.</td></tr>
+</table>
+
+<div class="callout callout-green">
+  <strong>The gap:</strong> No existing solution combines Ethiopian-native localization + offline-first capability + agricultural cooperative workflows + EUDR compliance + farmer payment integration. This is what AgriCoop ERP provides.
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                    PAGE 3: THE SOLUTION                        -->
+<!-- ============================================================ -->
+<h1>2. The Solution</h1>
+
+<h2>AgriCoop ERP: Built for Ethiopian realities</h2>
+<p>
+  AgriCoop is an <strong>offline-first ERP system</strong> purpose-built for Ethiopian agricultural cooperatives.
+  It works where there is no internet, speaks Amharic, uses the Ge'ez calendar, calculates ERCA taxes,
+  and reaches illiterate farmers through SMS and USSD.
+</p>
+
+<h2>MVP: 5 Core Modules (12-Week Build)</h2>
+<table>
+  <tr><th>Module</th><th>What It Does</th><th>Who Benefits</th></tr>
+  <tr>
+    <td><strong>Member Management</strong></td>
+    <td>Register farmers with Fayda ID, phone, kebele, land plots (GPS). Track membership status, shares, and history.</td>
+    <td>Clerks, Managers</td>
+  </tr>
+  <tr>
+    <td><strong>Produce Collection</strong></td>
+    <td>Record deliveries at collection points — even without internet. Weigh, grade, price, print receipt. Auto-sync when connectivity returns.</td>
+    <td>Clerks, Farmers</td>
+  </tr>
+  <tr>
+    <td><strong>Farmer Payments</strong></td>
+    <td>Calculate net payment (produce value minus input credits, loans, service charges). Pay via Telebirr, CBE, or cash voucher. SMS confirmation to farmer.</td>
+    <td>Farmers, Accountants</td>
+  </tr>
+  <tr>
+    <td><strong>Basic Inventory</strong></td>
+    <td>Track produce lots through warehouse stages (received, processing, in-stock, shipped). Weight reconciliation.</td>
+    <td>Warehouse, Managers</td>
+  </tr>
+  <tr>
+    <td><strong>EUDR Traceability</strong></td>
+    <td>Complete chain: GPS farm plot &rarr; farmer &rarr; delivery &rarr; lot &rarr; shipment &rarr; EUDR report. Auto-generate EU-compliant due diligence statements.</td>
+    <td>Unions, EU Buyers</td>
+  </tr>
+</table>
+
+<h2>Key Differentiators</h2>
+<table>
+  <tr><th>Feature</th><th>Why It Matters</th></tr>
+  <tr><td><strong>Offline-First</strong></td><td>Android clerk app with local SQLite database. Works for days without internet. Syncs automatically when connectivity returns. Critical for rural collection points.</td></tr>
+  <tr><td><strong>Ethiopian-Native</strong></td><td>Ge'ez calendar (all 13 months including Pagume), Ethiopian time (6-hour offset), ERCA tax brackets, Amharic/Oromo/Tigrinya, kebele/woreda address system.</td></tr>
+  <tr><td><strong>SMS/USSD Interface</strong></td><td>Farmers check balances, receive payment confirmations, and file complaints via USSD (*123#) on any feature phone. No smartphone required.</td></tr>
+  <tr><td><strong>Telebirr Integration</strong></td><td>Batch farmer payments via Telebirr (60M+ users) and CBE Birr. Automatic reconciliation.</td></tr>
+  <tr><td><strong>Government Integration</strong></td><td>Feeds data into Ethiopia's national coffee traceability system. Complements — not competes with — government digital infrastructure.</td></tr>
+</table>
+
+<h2>Technology Architecture</h2>
+<table>
+  <tr><th>Layer</th><th>Technology</th><th>Rationale</th></tr>
+  <tr><td>Clerk Mobile App</td><td>React Native + SQLite</td><td>Cross-platform, robust offline storage</td></tr>
+  <tr><td>Web Dashboard</td><td>React.js + Next.js</td><td>Responsive, Amharic font support</td></tr>
+  <tr><td>Backend API</td><td>Node.js (Express/Fastify)</td><td>Strong ecosystem, scalable REST APIs</td></tr>
+  <tr><td>Database</td><td>PostgreSQL</td><td>Robust, JSON support, Amharic full-text search</td></tr>
+  <tr><td>File Storage</td><td>MinIO (self-hosted S3)</td><td>Avoids forex costs; data sovereignty compliant</td></tr>
+  <tr><td>Hosting</td><td>Ethiopian local cloud / Ethio Telecom</td><td>Minimize latency, comply with data laws</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                    PAGE 4: IMPACT & METRICS                    -->
+<!-- ============================================================ -->
+<h1>3. Expected Impact</h1>
+
+<h2>Year 1 Deployment Targets</h2>
+<div class="impact-grid">
+  <div class="impact-item">
+    <div class="metric">10-20</div>
+    <div class="desc">Cooperatives digitized in Year 1</div>
+  </div>
+  <div class="impact-item">
+    <div class="metric">10,000-30,000</div>
+    <div class="desc">Farmers reached with transparent payments and digital records</div>
+  </div>
+  <div class="impact-item">
+    <div class="metric">100%</div>
+    <div class="desc">EUDR compliance for participating cooperatives</div>
+  </div>
+  <div class="impact-item">
+    <div class="metric">$5M-$50M</div>
+    <div class="desc">Coffee export value protected through EUDR compliance</div>
+  </div>
+</div>
+
+<h2>Measurable Outcomes</h2>
+<table>
+  <tr><th>Metric</th><th>Baseline (Paper)</th><th>Target (AgriCoop)</th><th>Measurement</th></tr>
+  <tr><td>Payment disputes</td><td>Frequent (no records)</td><td>90% reduction</td><td>Complaint logs before/after</td></tr>
+  <tr><td>Record-keeping errors</td><td>15-25% error rate</td><td>&lt;2% error rate</td><td>Audit comparison</td></tr>
+  <tr><td>Farmer payment time</td><td>Days to weeks</td><td>Same-day via Telebirr</td><td>Payment processing logs</td></tr>
+  <tr><td>EUDR compliance</td><td>0% (no digital traceability)</td><td>100% for enrolled coops</td><td>EUDR report generation success</td></tr>
+  <tr><td>Financial reporting time</td><td>Weeks (manual compilation)</td><td>Real-time dashboards</td><td>Report generation timestamps</td></tr>
+  <tr><td>Traceability completeness</td><td>Partial (paper trail gaps)</td><td>Farm-to-port, zero gaps</td><td>Traceability chain audit</td></tr>
+</table>
+
+<h2>Gender & Inclusion Impact</h2>
+<ul>
+  <li><strong>Women farmers:</strong> 55% of Telebirr users are women. Transparent digital payments ensure women farmers receive fair compensation directly — bypassing intermediaries.</li>
+  <li><strong>Illiterate farmers:</strong> USSD/SMS interface works on any feature phone with no reading requirement for balance checks. Icon-based clerk app minimizes literacy barriers.</li>
+  <li><strong>Remote communities:</strong> Offline-first design means farmers in areas with zero connectivity still receive printed receipts and have their deliveries recorded accurately.</li>
+</ul>
+
+<h2>Sustainability Model</h2>
+<div class="callout callout-blue">
+  <strong>This is not a perpetual aid project.</strong> After the grant-funded deployment period, AgriCoop ERP sustains itself through cooperative SaaS subscriptions (2,000-50,000 ETB/month depending on cooperative size). Cooperatives willingly pay because the system saves them more than it costs — in reduced errors, faster payments, and maintained EU market access. The grant funds the <strong>deployment and adoption phase</strong>, not ongoing operations.
+</div>
+
+<h2>Alignment with Donor Priorities</h2>
+<table>
+  <tr><th>Donor Initiative</th><th>AgriCoop Alignment</th></tr>
+  <tr><td>Digital Ethiopia 2030</td><td>Directly digitizes cooperative operations — the largest organized business sector in Ethiopia</td></tr>
+  <tr><td>Digital Agriculture Roadmap 2025-2032</td><td>Implements multiple roadmap use cases: digital farmer profiles, supply chain traceability, digital payments</td></tr>
+  <tr><td>IFC/Kifiya Smallholder Digitization</td><td>Provides the ERP layer on top of digital farmer profiles — turns data collection into operational tool</td></tr>
+  <tr><td>USAID Feed the Future</td><td>Improves food security outcomes through efficient cooperative operations and market access</td></tr>
+  <tr><td>EU EUDR Support Programs</td><td>Enables developing-country producers to comply with EU regulations and maintain trade relationships</td></tr>
+  <tr><td>SDG 1, 2, 5, 8, 9</td><td>Poverty reduction (SDG 1), food security (SDG 2), gender equality (SDG 5), decent work (SDG 8), industry/innovation (SDG 9)</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ============================================================ -->
+<!--                    PAGE 5: BUDGET & TIMELINE                   -->
+<!-- ============================================================ -->
+<h1>4. Budget & Timeline</h1>
+
+<h2>Phased Timeline</h2>
+<div class="phase-bar">
+  <div class="phase" style="background:#0f3d0f;">Build MVP<span class="months">Month 1-3</span></div>
+  <div class="phase" style="background:#1a6b1a;">Pilot (5 coops)<span class="months">Month 3-5</span></div>
+  <div class="phase" style="background:#2d8a2d;">Scale (15 coops)<span class="months">Month 5-9</span></div>
+  <div class="phase" style="background:#40a840;">Sustain & Grow<span class="months">Month 9-12</span></div>
+</div>
+
+<table>
+  <tr><th>Phase</th><th>Duration</th><th>Activities</th><th>Deliverables</th></tr>
+  <tr>
+    <td><strong>Phase 1: Build</strong></td>
+    <td>Month 1-3</td>
+    <td>Develop 5-module MVP. Android clerk app with offline mode. Web dashboard. Telebirr integration. EUDR report engine.</td>
+    <td>Working MVP deployed on test server. Android APK ready for field testing.</td>
+  </tr>
+  <tr>
+    <td><strong>Phase 2: Pilot</strong></td>
+    <td>Month 3-5</td>
+    <td>Deploy at 5 cooperatives (Sidama/Yirgacheffe/Guji coffee regions). On-site training. Shadow real operations. Iterate based on field feedback.</td>
+    <td>5 cooperatives operational. Field testing report. First EUDR compliance report generated.</td>
+  </tr>
+  <tr>
+    <td><strong>Phase 3: Scale</strong></td>
+    <td>Month 5-9</td>
+    <td>Onboard 15 additional cooperatives. Add Sales & Contracts module. Implement bulk SMS notifications. Refine based on pilot learnings.</td>
+    <td>20 cooperatives total. 10,000+ farmers with digital records. Payment processing operational.</td>
+  </tr>
+  <tr>
+    <td><strong>Phase 4: Sustain</strong></td>
+    <td>Month 9-12</td>
+    <td>Transition pilot coops to paid SaaS. Add financial accounting module. Begin USSD integration. Document impact metrics for reporting.</td>
+    <td>Self-sustaining revenue model. Impact report. Replication guide for additional regions.</td>
+  </tr>
+</table>
+
+<h2>Budget Breakdown</h2>
+<table>
+  <tr><th>Category</th><th>Minimum ($50K)</th><th>Standard ($100K)</th><th>Full ($150K)</th></tr>
+  <tr>
+    <td><strong>Software Development</strong><br><span style="font-size:11px; color:#666;">3-person team: founder/CTO + mobile developer + domain advisor</span></td>
+    <td>$15,000</td>
+    <td>$25,000</td>
+    <td>$35,000</td>
+  </tr>
+  <tr>
+    <td><strong>Hardware & Deployment</strong><br><span style="font-size:11px; color:#666;">Android tablets, thermal printers, digital scales for pilot coops</span></td>
+    <td>$8,000</td>
+    <td>$18,000</td>
+    <td>$30,000</td>
+  </tr>
+  <tr>
+    <td><strong>Training & Field Operations</strong><br><span style="font-size:11px; color:#666;">On-site training, travel to cooperative regions, per diem, materials</span></td>
+    <td>$8,000</td>
+    <td>$18,000</td>
+    <td>$28,000</td>
+  </tr>
+  <tr>
+    <td><strong>Cloud & Infrastructure</strong><br><span style="font-size:11px; color:#666;">Server hosting, SMS gateway, Telebirr merchant fees, domain</span></td>
+    <td>$5,000</td>
+    <td>$10,000</td>
+    <td>$15,000</td>
+  </tr>
+  <tr>
+    <td><strong>Monitoring & Evaluation</strong><br><span style="font-size:11px; color:#666;">Impact measurement, data collection, reporting to funder</span></td>
+    <td>$4,000</td>
+    <td>$9,000</td>
+    <td>$12,000</td>
+  </tr>
+  <tr>
+    <td><strong>Contingency (10%)</strong></td>
+    <td>$5,000</td>
+    <td>$10,000</td>
+    <td>$15,000</td>
+  </tr>
+  <tr style="background:#d4edda; font-weight:bold;">
+    <td>Total</td>
+    <td>$45,000</td>
+    <td>$90,000</td>
+    <td>$135,000</td>
+  </tr>
+</table>
+
+<h2>Team</h2>
+<table>
+  <tr><th>Role</th><th>Responsibility</th><th>Status</th></tr>
+  <tr><td><strong>Founder / CTO</strong></td><td>Full-stack development, architecture, project management</td><td><span class="tag tag-green">Active</span></td></tr>
+  <tr><td><strong>Mobile Developer</strong></td><td>Android clerk app, offline sync, hardware integration</td><td><span class="tag tag-yellow">Hiring</span></td></tr>
+  <tr><td><strong>Domain Advisor</strong></td><td>Cooperative operations expert, field training, user testing</td><td><span class="tag tag-yellow">Part-time</span></td></tr>
+  <tr><td><strong>Field Coordinator</strong></td><td>Cooperative relationships, on-site support, data collection</td><td><span class="tag tag-yellow">Phase 2</span></td></tr>
+</table>
+
+<h2>Why Fund AgriCoop?</h2>
+<div class="callout callout-green">
+  <strong>You are not funding software development. You are funding the digitization of Ethiopia's agricultural backbone.</strong>
+  <br><br>
+  106,000 cooperatives with 21 million members operate in the dark — no digital records, no traceability, no transparent payments. The EUDR deadline is December 2026. Every month without a solution is a month closer to Ethiopian cooperatives losing EU market access.
+  <br><br>
+  AgriCoop ERP is the only solution that works offline, speaks Amharic, uses the Ethiopian calendar, integrates with Telebirr, and generates EUDR-compliant traceability reports. It exists. It needs deployment funding — not development funding.
+  <br><br>
+  <strong>$100K deploys it to 20 cooperatives. 20 cooperatives represent 15,000+ farmers. 15,000 farmers represent millions of dollars in protected coffee exports.</strong>
+</div>
+
+<br>
+<hr>
+<p style="text-align: center; color: #888; font-size: 12px;">
+  AgriCoop ERP — Donor & Government Partnership Pitch v1.0<br>
+  Contact: yourhealth@healsend.com<br>
+  Ginbot 17, 2018 E.C. (May 25, 2026 G.C.)
+</p>
+
+</body>
+</html>
